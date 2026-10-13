@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Three.js 实验合集 — GitHub Pages 入口" />
+    <title>Three.js 实验合集</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef1ee;
+        --card: #fff;
+        --text: #1f2a24;
+        --muted: #5f6d64;
+        --accent: #4a7c62;
+        --border: #d8dfd9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141816;
+          --card: #1e2420;
+          --text: #e8ece9;
+          --muted: #9aa59d;
+          --accent: #7cb896;
+          --border: #2e3832;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 48px 20px 64px;
+      }
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin: 0 0 8px;
+      }
+      .lead {
+        color: var(--muted);
+        margin: 0 0 32px;
+        font-size: 0.95rem;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+      }
+      a.card {
+        display: block;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: inherit;
+        text-decoration: none;
+        transition: border-color 0.15s, transform 0.15s;
+      }
+      a.card:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+      a.card strong {
+        display: block;
+        font-size: 1.05rem;
+        margin-bottom: 4px;
+      }
+      a.card span {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 40px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      code {
+        font-size: 0.85em;
+        background: rgba(127, 127, 127, 0.12);
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Three.js 实验合集</h1>
+      <p class="lead">
+        本地开发用 <code>npm run dev</code>；线上由 GitHub Actions 构建并发布到
+        GitHub Pages。
+      </p>
+      <p class="lead" style="margin: -16px 0 20px; font-size: 0.85rem">游戏</p>
+      <ul>
+        <li>
+          <a class="card" href="./game-plane-rings/">
+            <strong>穿环飞行 · 小飞机</strong>
+            <span>WASD 驾驶程序化飞机，穿过圆环得分</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./game-spaceship-shooter/">
+            <strong>太空射击</strong>
+            <span>俯视角躲陨石、空格开火</span>
+          </a>
+        </li>
+      </ul>
+      <p class="lead" style="margin: 24px 0 20px; font-size: 0.85rem">建模展示</p>
+      <ul>
+        <li>
+          <a class="card" href="./model-train-showcase/">
+            <strong>蒸汽火车 · 轨道行驶</strong>
+            <span>机车 + 客车厢程序化建模</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./model-anime-chibi/">
+            <strong>动漫 Q 版角色</strong>
+            <span>MeshToon 卡通材质，可换 VRM/glTF</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./gltf-viewer/">
+            <strong>glTF 真实模型查看</strong>
+            <span>加载 Khronos 头盔（可换飞机/火车模型）</span>
+          </a>
+        </li>
+      </ul>
+      <p class="lead" style="margin: 24px 0 20px; font-size: 0.85rem">应用 & 技术 demo</p>
+      <ul>
+        <li>
+          <a class="card" href="./interactive-home-homelink/">
+            <strong>居心 · 交互式 3D 家居</strong>
+            <span>旋转户型、控制灯光与场景预设</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./particle-waves/">
+            <strong>粒子波浪场</strong>
+            <span>大量粒子正弦起伏动画</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./postprocessing-bloom/">
+            <strong>后期辉光 Bloom</strong>
+            <span>UnrealBloomPass 发光效果</span>
+          </a>
+        </li>
+      </ul>
+      <footer>
+        仓库根目录说明见 README.md。子项目各自独立，新增 demo 后需在
+        <code>.github/workflows/deploy-github-pages.yml</code> 中加入构建目录。
+      </footer>
+    </div>
+  </body>
+</html>

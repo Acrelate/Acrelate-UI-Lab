@@ -1,0 +1,8 @@
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #ffe8f0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+#overlay {
+  position: fixed; left: 16px; top: 16px; z-index: 2; pointer-events: none;
+  padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.82);
+  color: #4a3040; font-size: 13px; line-height: 1.5;
+}
+#overlay h1 { font-size: 15px; margin-bottom: 4px; }
