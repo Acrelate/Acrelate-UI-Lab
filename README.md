@@ -50,17 +50,17 @@ npm run dev
 ## 与个人博客（主站）的关系
 
 - **主入口**：[`LinJJ12.github.io`](https://linjj12.github.io/)（仓库 `LinJJ12/LinJJ12.github.io`，本地路径 `E:\programs\1\LinJJ`）
-- **对外展示**：仅 **居心**（`interactive-home-homelink`）发布到 Pages
+- **对外展示**：仅 **云栖小筑**（`interactive-home-homelink`）发布到 Pages
 - **线上地址**：`https://linjj12.github.io/threejs/interactive-home-homelink/`
-- 博客顶栏 **「居心」** 菜单直链上述路径（同域，不经过 `/en/` 等多语言前缀）
+- 博客 **关于** 页链到上述路径（同域，不经过 `/en/` 等多语言前缀）
 - 其余子文件夹仅供本地练习，不参与 Pages 构建
 
 ## 部署到 GitHub Pages（github.io）
 
 | 线上路径 | 内容 |
 | --- | --- |
-| `/` | 自动跳转到居心 |
-| `/interactive-home-homelink/` | 居心 · 交互式 3D 家居 |
+| `/` | 自动跳转到云栖小筑 |
+| `/interactive-home-homelink/` | 云栖小筑 · 交互式 3D 家居 |
 
 ### 一次性配置（GitHub 网页上）
 
