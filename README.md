@@ -47,9 +47,15 @@ npm run dev
 
 浏览器打开终端里的 `http://localhost:5173/`。
 
+## 与个人博客（主站）的关系
+
+- **主入口**：[`LinJJ12.github.io`](https://linjj12.github.io/)（仓库 `LinJJ12/LinJJ12.github.io`，本地路径 `E:\programs\1\LinJJ`）
+- **本仓库**：作为 **项目 Pages** 发布在 **`https://linjj12.github.io/threejs/`**
+- 博客顶栏已添加 **「3D 实验」** 菜单，指向 `/threejs/`（同域跳转，不经过 `/en/` 等多语言前缀）
+
 ## 部署到 GitHub Pages（github.io）
 
-适合把整个仓库发布为：**`https://<你的用户名>.github.io/<仓库名>/`**
+适合把整个仓库发布为：**`https://linjj12.github.io/threejs/`**
 
 各子 demo 在子路径下，例如：
 

@@ -27,30 +27,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: |
-            interactive-home-homelink/package-lock.json
-            gltf-viewer/package-lock.json
-            particle-waves/package-lock.json
-            postprocessing-bloom/package-lock.json
-            game-plane-rings/package-lock.json
-            game-spaceship-shooter/package-lock.json
-            model-train-showcase/package-lock.json
-            model-anime-chibi/package-lock.json
 
       - name: Build site
-        run: |
-          set -e
-          mkdir -p site
-          cp pages/index.html site/index.html
-          touch site/.nojekyll
-          for dir in interactive-home-homelink gltf-viewer particle-waves postprocessing-bloom game-plane-rings game-spaceship-shooter model-train-showcase model-anime-chibi; do
-            echo "Building $dir ..."
-            npm ci --prefix "$dir"
-            npm run build --prefix "$dir"
-            mkdir -p "site/$dir"
-            cp -r "$dir/dist/"* "site/$dir/"
-          done
+        run: bash scripts/build-pages-site.sh
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
