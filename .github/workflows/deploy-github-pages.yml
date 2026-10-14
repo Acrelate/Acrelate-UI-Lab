@@ -1,5 +1,5 @@
-# 将多个 Vite 子项目合并构建后发布到 GitHub Pages。
-# 访问地址：https://<用户名>.github.io/<仓库名>/
+# 仅发布「居心」interactive-home-homelink 到 GitHub Pages。
+# 访问：https://<用户名>.github.io/<仓库名>/interactive-home-homelink/
 name: Deploy GitHub Pages
 
 on:
@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: interactive-home-homelink/package-lock.json
 
       - name: Build site
         run: bash scripts/build-pages-site.sh

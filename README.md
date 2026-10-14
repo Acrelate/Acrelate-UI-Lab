@@ -50,22 +50,17 @@ npm run dev
 ## 与个人博客（主站）的关系
 
 - **主入口**：[`LinJJ12.github.io`](https://linjj12.github.io/)（仓库 `LinJJ12/LinJJ12.github.io`，本地路径 `E:\programs\1\LinJJ`）
-- **本仓库**：作为 **项目 Pages** 发布在 **`https://linjj12.github.io/threejs/`**
-- 博客顶栏已添加 **「3D 实验」** 菜单，指向 `/threejs/`（同域跳转，不经过 `/en/` 等多语言前缀）
+- **对外展示**：仅 **居心**（`interactive-home-homelink`）发布到 Pages
+- **线上地址**：`https://linjj12.github.io/threejs/interactive-home-homelink/`
+- 博客顶栏 **「居心」** 菜单直链上述路径（同域，不经过 `/en/` 等多语言前缀）
+- 其余子文件夹仅供本地练习，不参与 Pages 构建
 
 ## 部署到 GitHub Pages（github.io）
 
-适合把整个仓库发布为：**`https://linjj12.github.io/threejs/`**
-
-各子 demo 在子路径下，例如：
-
 | 线上路径 | 内容 |
 | --- | --- |
-| `/` | 入口导航页（`pages/index.html`） |
-| `/interactive-home-homelink/` | 3D 智能家居 |
-| `/gltf-viewer/` | glTF 查看器 |
-| `/particle-waves/` | 粒子波浪 |
-| `/postprocessing-bloom/` | Bloom 后期 |
+| `/` | 自动跳转到居心 |
+| `/interactive-home-homelink/` | 居心 · 交互式 3D 家居 |
 
 ### 一次性配置（GitHub 网页上）
 
@@ -86,7 +81,6 @@ npx serve site
 
 打开 `http://localhost:3000/`，链接路径与 GitHub Pages 一致。
 
-### 新增子项目时要改两处
+### 若要再对外发布其它 demo
 
-1. 在 `pages/index.html` 增加入口链接。
-2. 在 `deploy-github-pages.yml` 的 `for dir in ...` 列表里加上文件夹名。
+在 `scripts/build-pages-site.sh`（及 `.ps1`）里加入构建目录，并更新 `pages/index.html`。
