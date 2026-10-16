@@ -1,14 +1,21 @@
 import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const hud = document.getElementById("score")!;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050510);
 scene.fog = new THREE.FogExp2(0x050510, 0.028);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.02).texture;
 
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 200);
 camera.position.set(0, 14, 10);
@@ -35,7 +42,13 @@ function createShip(): THREE.Group {
   const g = new THREE.Group();
   const hull = new THREE.Mesh(
     new THREE.ConeGeometry(0.55, 1.4, 6),
-    new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0a3d62, emissiveIntensity: 0.4, metalness: 0.6, roughness: 0.35 }),
+    new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0a3d62,
+      emissiveIntensity: 0.55,
+      metalness: 0.65,
+      roughness: 0.32,
+    }),
   );
   hull.rotation.x = Math.PI / 2;
   g.add(hull);

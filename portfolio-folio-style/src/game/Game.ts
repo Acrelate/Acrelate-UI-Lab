@@ -1,4 +1,4 @@
-import type { PortfolioPoint } from "../data/points";
+import { portfolioPoints, type PortfolioPoint } from "../data/points";
 import { Inputs } from "./Inputs";
 import { InteractivePoints } from "./InteractivePoints";
 import { Intro } from "./Intro";
@@ -6,6 +6,7 @@ import { PlayerVehicle } from "./PlayerVehicle";
 import { Rendering } from "./Rendering";
 import { Ticker } from "./Ticker";
 import { View } from "./View";
+import { Labels } from "./Labels";
 import { World } from "./World";
 
 export class Game {
@@ -16,6 +17,7 @@ export class Game {
   private readonly player = new PlayerVehicle();
   private readonly view: View;
   private readonly points: InteractivePoints;
+  private readonly labels: Labels;
   private started = false;
   private readonly modal = {
     root: document.getElementById("modal")!,
@@ -25,6 +27,8 @@ export class Game {
   };
 
   constructor(canvas: HTMLCanvasElement) {
+    const gameRoot = document.querySelector(".game") as HTMLElement;
+    this.labels = new Labels(gameRoot);
     this.rendering = new Rendering(canvas);
     this.world = new World(this.rendering.renderer);
     this.world.scene.add(this.player.root);
@@ -32,6 +36,9 @@ export class Game {
     this.rendering.setupPipeline(this.view, this.world);
     this.points = new InteractivePoints((p) => this.openModal(p));
     this.world.scene.add(this.points.group);
+    for (const p of portfolioPoints) {
+      this.labels.attach(this.world.scene, p);
+    }
 
     this.modal.close.addEventListener("click", () => this.closeModal());
     new Intro(() => {
@@ -42,6 +49,7 @@ export class Game {
     addEventListener("resize", () => {
       this.view.resize();
       this.rendering.resize();
+      this.labels.resize();
     });
   }
 
@@ -72,7 +80,10 @@ export class Game {
       if (!this.started) return;
       this.points.update(dt, this.player, this.inputs.consumeInteract());
     });
-    this.ticker.on(998, () => this.rendering.render());
+    this.ticker.on(998, () => {
+      this.rendering.render();
+      this.labels.render(this.world.scene, this.view.camera);
+    });
 
     const loop = (t: number) => {
       requestAnimationFrame(loop);

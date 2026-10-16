@@ -58,7 +58,18 @@ floor.position.y = -0.02;
 floor.receiveShadow = true;
 scene.add(floor);
 
-const scroll = { t: 0 };
+const scroll = { t: 0, hero: 0 };
+const clock = new THREE.Clock();
+
+ScrollTrigger.create({
+  trigger: "#hero-pin",
+  start: "top top",
+  end: "bottom bottom",
+  scrub: 1.4,
+  onUpdate: (self: { progress: number }) => {
+    scroll.hero = self.progress;
+  },
+});
 
 ScrollTrigger.create({
   trigger: "#scroll-root",
@@ -80,7 +91,9 @@ addEventListener("resize", () => {
 
 function render() {
   const t = scroll.t;
-  product.rotation.y = t * Math.PI * 2.2 - 0.4;
+  const hero = scroll.hero;
+  const idle = hero < 0.02 && t < 0.02 ? clock.getElapsedTime() * 0.35 : 0;
+  product.rotation.y = hero * Math.PI * 1.8 + t * Math.PI * 2.2 - 0.4 + idle;
   product.rotation.x = Math.sin(t * Math.PI) * 0.12;
   product.position.y = Math.sin(t * Math.PI * 2) * 0.08;
   camera.position.z = THREE.MathUtils.lerp(5.5, 3.2, t);

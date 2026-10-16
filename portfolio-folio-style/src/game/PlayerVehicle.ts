@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import type { Inputs } from "./Inputs";
 
 export class PlayerVehicle {
@@ -12,30 +13,39 @@ export class PlayerVehicle {
   readonly turnSpeed = 2.4;
 
   constructor() {
-    const body = new THREE.Mesh(
-      new THREE.BoxGeometry(1.1, 0.45, 2),
-      new THREE.MeshStandardMaterial({ color: 0xff5533, roughness: 0.35, metalness: 0.15 }),
-    );
-    body.position.y = 0.35;
+    const paint = new THREE.MeshStandardMaterial({
+      color: 0xff5533,
+      roughness: 0.32,
+      metalness: 0.18,
+    });
+    const glass = new THREE.MeshStandardMaterial({
+      color: 0x111820,
+      roughness: 0.15,
+      metalness: 0.65,
+    });
+    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.92 });
+
+    const body = new THREE.Mesh(new RoundedBoxGeometry(1.05, 0.42, 1.95, 4, 0.08), paint);
+    body.position.y = 0.38;
     body.castShadow = true;
-    const cabin = new THREE.Mesh(
-      new THREE.BoxGeometry(0.9, 0.35, 0.9),
-      new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.5 }),
-    );
-    cabin.position.set(0, 0.72, -0.15);
+
+    const cabin = new THREE.Mesh(new RoundedBoxGeometry(0.82, 0.32, 0.85, 3, 0.06), glass);
+    cabin.position.set(0, 0.74, -0.12);
     cabin.castShadow = true;
-    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.9 });
+
     for (const [x, z] of [
-      [-0.45, 0.7],
-      [0.45, 0.7],
-      [-0.45, -0.7],
-      [0.45, -0.7],
+      [-0.46, 0.72],
+      [0.46, 0.72],
+      [-0.46, -0.72],
+      [0.46, -0.72],
     ] as const) {
-      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.14, 12), wheelMat);
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.16, 14), wheelMat);
       w.rotation.z = Math.PI / 2;
       w.position.set(x, 0.22, z);
+      w.castShadow = true;
       this.root.add(w);
     }
+
     this.root.add(body, cabin);
     this.root.position.set(0, 0, 4);
   }

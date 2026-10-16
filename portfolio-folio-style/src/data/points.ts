@@ -11,7 +11,7 @@ export const portfolioPoints: PortfolioPoint[] = [
     id: "home",
     title: "云栖小筑",
     body: "本 monorepo 里唯一产品级 demo：交互式 3D 智能家居（RoomEnvironment + 全屏 UI）。",
-    position: [0, 0, 0],
+    position: [-10, 0, -4],
     color: 0x49796b,
   },
   {
