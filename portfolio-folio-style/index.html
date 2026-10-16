@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio · Folio 风格练习场</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="game">
+      <canvas class="js-canvas"></canvas>
+      <div id="intro" class="intro">
+        <div class="intro-inner">
+          <p class="intro-kicker">Inspired by Bruno Simon · MIT</p>
+          <h1>驾驶逛作品集</h1>
+          <p class="intro-copy">架构参考开源 <a href="https://github.com/brunosimon/folio-2025" target="_blank" rel="noreferrer">folio-2025</a>：分阶段 Game Loop、跟车相机、互动点。（本仓库为 WebGL 精简学习版，非官方站 1:1。）</p>
+          <div class="intro-bar"><div id="intro-progress"></div></div>
+          <button id="intro-enter" type="button" disabled>加载中…</button>
+        </div>
+      </div>
+      <div id="hud" class="hud hidden">
+        <span id="hud-keys">WASD 驾驶 · 靠近圆环按 E</span>
+      </div>
+      <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+        <button id="modal-close" type="button" aria-label="关闭">×</button>
+        <h2 id="modal-title"></h2>
+        <p id="modal-body"></p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

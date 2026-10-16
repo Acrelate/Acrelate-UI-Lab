@@ -2,11 +2,27 @@
 
 本目录用于存放多个独立的 Three.js 小项目，每个子文件夹自带 `package.json`，互不影响。
 
+### 质量分级（请先读）
+
+| 级别 | 代表 | 说明 |
+| --- | --- | --- |
+| **产品级** | [interactive-home-homelink](./interactive-home-homelink/) | 完整 UI + 程序化贴图 + `RoomEnvironment`，体量接近可上线 demo |
+| **官方示例对齐** | [particle-waves](./particle-waves/)、[postprocessing-bloom](./postprocessing-bloom/) | 目标是与 [three.js examples](https://threejs.org/examples/) **同参数、同着色器、同模型** 的 1:1 复刻 |
+| **展示原型** | 建模 / 游戏子项目 | 验证玩法或几何拼装，**视觉标准低于云栖小筑**；要「能看」请优先用 glTF + `gltf-viewer` 或投入 homelink 同级工时 |
+
+公共 PBR 基线（ACES + `RoomEnvironment`）在 [`shared/qualityRenderer.ts`](./shared/qualityRenderer.ts)，展示类 demo 可复用。
+
+**能否 1:1 复刻？**
+
+- **three.js 官方示例**：可以，`particle-waves` / `postprocessing-bloom` 已按此维护。
+- **[folio-2025](https://github.com/brunosimon/folio-2025)**：上游是完整产品（WebGPU + Rapier + 全量 `static/` 资产）。本仓库新增 [`portfolio-folio-style`](./portfolio-folio-style/) 只移植 **Game / Ticker / 载具漫游 / InteractivePoints** 等骨架；**要像素级一致请直接 clone 上游**（见该目录 README）。
+- **云栖小筑 / 商业站**：需同量级工时与资产，请指定 URL 再排期。
+
 ### 游戏
 
 | 子项目 | 说明 |
 | --- | --- |
-| [game-plane-rings](./game-plane-rings/) | 第三人称穿环飞行，程序化小飞机 |
+| [game-plane-rings](./game-plane-rings/) | 第三人称穿环 · Bloom 霓虹门、连击、程序化天空 |
 | [game-spaceship-shooter](./game-spaceship-shooter/) | 俯视角太空射击、躲陨石 |
 
 ### 建模 / 展示
@@ -24,7 +40,12 @@
 | [interactive-home-homelink](./interactive-home-homelink/) | 交互式 3D 智能家居 | 程序化几何、射线拾取、`RoomEnvironment` |
 | [particle-waves](./particle-waves/) | 粒子波浪场 | [`webgl_points_waves`](https://threejs.org/examples/#webgl_points_waves) |
 | [postprocessing-bloom](./postprocessing-bloom/) | 后期辉光 | [`webgl_postprocessing_unreal_bloom`](https://threejs.org/examples/#webgl_postprocessing_unreal_bloom) |
-| [portfolio-cyber-city](./portfolio-cyber-city/) | 赛博城市沉浸式作品集（致敬 samsy.ninja） | 第三人称、GSAP、POI 飞掠、动态大屏 + Bloom |
+| [portfolio-folio-style](./portfolio-folio-style/) | **Folio 2025 架构练习**（驾驶 + 互动点 + 分阶段 Loop） | [brunosimon/folio-2025](https://github.com/brunosimon/folio-2025) |
+| [scroll-product-hero](./scroll-product-hero/) | 滚动 scrub 3D 产品 hero | [awwwards-adidas](https://github.com/Ali-Sanati/awwwards-adidas) |
+| [sketch-flow-field](./sketch-flow-field/) | 创意粒子流场 sketch | [ykob/sketch-threejs](https://github.com/ykob/sketch-threejs) |
+| [portfolio-cyber-city](./portfolio-cyber-city/) | 赛博城市作品集（致敬 samsy.ninja） | 第三人称、GSAP、POI 飞掠、Bloom |
+
+更多参考对照见 **[REFERENCES.md](./REFERENCES.md)**（含 [AwesomeSites](https://github.com/ezshine/AwesomeSites) 策展思路）。
 
 程序化模型适合快速原型；上线产品建议在 [Sketchfab](https://sketchfab.com/) / Blender 导出 glTF，放进 `gltf-viewer` 或对应游戏的 `public/`。
 

@@ -1,42 +1,49 @@
+/**
+ * 对齐 three.js 官方示例 webgl_points_waves（参数 / 着色器 / 鼠标视差）
+ * https://threejs.org/examples/#webgl_points_waves
+ */
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-const SEPARATION = 0.22;
-const AMOUNTX = 80;
-const AMOUNTY = 60;
+const SEPARATION = 100;
+const AMOUNTX = 50;
+const AMOUNTY = 50;
+
+let mouseX = 0;
+let mouseY = 0;
+const windowHalfX = () => window.innerWidth / 2;
+const windowHalfY = () => window.innerHeight / 2;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(window.devicePixelRatio);
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
+document.body.style.margin = "0";
+document.body.style.background = "#000";
+document.body.style.touchAction = "none";
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x05070d, 0.035);
-
 const camera = new THREE.PerspectiveCamera(
-  55,
+  75,
   window.innerWidth / window.innerHeight,
   1,
-  1000,
+  10000,
 );
-camera.position.set(0, 18, 32);
+camera.position.z = 1000;
 
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.maxPolarAngle = Math.PI * 0.48;
-
-const count = AMOUNTX * AMOUNTY;
-const positions = new Float32Array(count * 3);
-const scales = new Float32Array(count);
+const numParticles = AMOUNTX * AMOUNTY;
+const positions = new Float32Array(numParticles * 3);
+const scales = new Float32Array(numParticles);
 
 let i = 0;
+let j = 0;
 for (let ix = 0; ix < AMOUNTX; ix++) {
   for (let iy = 0; iy < AMOUNTY; iy++) {
     positions[i] = ix * SEPARATION - (AMOUNTX * SEPARATION) / 2;
     positions[i + 1] = 0;
     positions[i + 2] = iy * SEPARATION - (AMOUNTY * SEPARATION) / 2;
-    scales[i / 3] = 1;
+    scales[j] = 1;
     i += 3;
+    j++;
   }
 }
 
@@ -46,33 +53,33 @@ geometry.setAttribute("scale", new THREE.BufferAttribute(scales, 1));
 
 const material = new THREE.ShaderMaterial({
   uniforms: {
-    color: { value: new THREE.Color(0x5eead4) },
+    color: { value: new THREE.Color(0xffffff) },
   },
   vertexShader: `
     attribute float scale;
     void main() {
       vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-      gl_PointSize = scale * (260.0 / -mvPosition.z);
+      gl_PointSize = scale * (300.0 / -mvPosition.z);
       gl_Position = projectionMatrix * mvPosition;
     }
   `,
   fragmentShader: `
     uniform vec3 color;
     void main() {
-      vec2 c = gl_PointCoord - vec2(0.5);
-      float d = dot(c, c);
-      if (d > 0.25) discard;
-      float a = smoothstep(0.25, 0.0, d);
-      gl_FragColor = vec4(color, a);
+      if (length(gl_PointCoord - vec2(0.5)) > 0.475) discard;
+      gl_FragColor = vec4(color, 1.0);
     }
   `,
-  transparent: true,
 });
 
-const points = new THREE.Points(geometry, material);
-scene.add(points);
+const particles = new THREE.Points(geometry, material);
+scene.add(particles);
 
-const clock = new THREE.Clock();
+document.body.addEventListener("pointermove", (event) => {
+  if (event.isPrimary === false) return;
+  mouseX = event.clientX - windowHalfX();
+  mouseY = event.clientY - windowHalfY();
+});
 
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -80,27 +87,35 @@ window.addEventListener("resize", () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
+let count = 0;
+
 function animate() {
   requestAnimationFrame(animate);
-  const t = clock.getElapsedTime();
+
+  camera.position.x += (mouseX - camera.position.x) * 0.05;
+  camera.position.y += (-mouseY - camera.position.y) * 0.05;
+  camera.lookAt(scene.position);
+
   const pos = geometry.attributes.position.array as Float32Array;
   const scl = geometry.attributes.scale.array as Float32Array;
 
-  let p = 0;
+  let pi = 0;
+  let pj = 0;
   for (let ix = 0; ix < AMOUNTX; ix++) {
     for (let iy = 0; iy < AMOUNTY; iy++) {
-      pos[p + 1] =
-        Math.sin((ix + t) * 0.35) * 1.4 + Math.sin((iy + t) * 0.55) * 1.4;
-      scl[p / 3] =
-        (Math.sin((ix + t) * 0.35) + 1) * 2.2 +
-        (Math.sin((iy + t) * 0.55) + 1) * 2.2;
-      p += 3;
+      pos[pi + 1] =
+        Math.sin((ix + count) * 0.3) * 50 + Math.sin((iy + count) * 0.5) * 50;
+      scl[pj] =
+        (Math.sin((ix + count) * 0.3) + 1) * 20 + (Math.sin((iy + count) * 0.5) + 1) * 20;
+      pi += 3;
+      pj++;
     }
   }
   geometry.attributes.position.needsUpdate = true;
   geometry.attributes.scale.needsUpdate = true;
 
-  controls.update();
   renderer.render(scene, camera);
+  count += 0.1;
 }
+
 animate();

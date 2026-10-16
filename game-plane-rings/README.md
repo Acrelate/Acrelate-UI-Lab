@@ -1,9 +1,9 @@
-# 穿环飞行（小飞机游戏）
+# 穿环飞行 · Neon Gate
 
-程序化组装的简易飞机模型 + 第三人称穿环得分。参考 three.js 里 `Geometry` 组合与相机跟随的常见做法。
+第三人称穿环特技飞行：程序化日落天空、滚动地形、**Unreal Bloom** 霓虹门、尾迹与连击倍率。
 
 ```bash
 npm install && npm run dev
 ```
 
-后续可把 `src/airplane.ts` 换成 glTF 真实机型，游戏逻辑可复用。
+`src/airplane.ts` 可替换为 glTF 机型；环门与后期逻辑在 `rings.ts` / `main.ts`。

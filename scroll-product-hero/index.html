@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scroll Product Hero · Awwwards 风格</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="canvas-host"></div>
+    <header class="nav">
+      <span class="logo">STUDIO</span>
+      <nav>
+        <a href="#story">Story</a>
+        <a href="#craft">Craft</a>
+        <a href="#cta">Contact</a>
+      </nav>
+    </header>
+    <main id="scroll-root">
+      <section class="panel hero" data-panel="0">
+        <p class="eyebrow">Inspired by awwwards-adidas</p>
+        <h1>Impossible<br />Lightness</h1>
+        <p class="lede">滚动驱动 3D · GSAP ScrollTrigger · 程序化鞋型（无外部模型）</p>
+      </section>
+      <section class="panel" id="story" data-panel="1">
+        <h2>01 — Form</h2>
+        <p>滚动进度绑定旋转与镜头，类似 Next.js + R3F 落地页的 scrub 逻辑，本 demo 用纯 Three.js 实现。</p>
+      </section>
+      <section class="panel" id="craft" data-panel="2">
+        <h2>02 — Material</h2>
+        <p>RoomEnvironment + ACES，黑白运动产品光感。替换为 glTF 即可接近 Ali-Sanati 仓库效果。</p>
+      </section>
+      <section class="panel" id="cta" data-panel="3">
+        <h2>03 — Release</h2>
+        <p>参考：<a href="https://github.com/Ali-Sanati/awwwards-adidas" target="_blank" rel="noreferrer">awwwards-adidas</a></p>
+        <button type="button" class="cta">Explore collection</button>
+      </section>
+      <div class="scroll-spacer" aria-hidden="true"></div>
+    </main>
+    <div id="progress"><span></span></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

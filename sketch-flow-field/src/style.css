@@ -1,0 +1,14 @@
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #050508; }
+#info {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+  font: 12px/1.4 Monospace, sans-serif;
+  color: #888;
+  pointer-events: none;
+  z-index: 1;
+}
+#info a { color: #aaf; pointer-events: auto; }
