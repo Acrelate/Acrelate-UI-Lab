@@ -1,6 +1,16 @@
-# Three.js 实验合集
+# Acrelate Playground · Three.js 实验合集
 
-本目录用于存放多个独立的 Three.js 小项目，每个子文件夹自带 `package.json`，互不影响。
+Acrelate 组织的 Three.js 实验与创意 playground：每个子文件夹是一个自带 `package.json` 的独立小项目，互不影响。
+
+## 仓库定位与毕业机制
+
+- **定位**：实验与试错场，快速原型优先，视觉标准见下方质量分级。
+- **可见性**：仓库保持 **私有**，本仓库不开线上站点（组织免费计划不支持私有仓库的 GitHub Pages）。
+- **对外发布走「毕业」机制**：哪个 demo 有持续价值，就抽离成独立公开仓库并开启 Pages——
+  - 普通仓库名 → `https://acrelate.github.io/<仓库名>/`
+  - 组织主站 → 仓库命名为 `Acrelate.github.io` → `https://acrelate.github.io/`
+  - 所有 demo 均为 `base: './'` 相对路径，抽离时代码零改动。
+- 新增 demo 的规则、版权要求与毕业操作步骤见 **[CONTRIBUTING.md](./CONTRIBUTING.md)**。
 
 ### 质量分级（请先读）
 
@@ -69,15 +79,20 @@ npm run dev
 
 浏览器打开终端里的 `http://localhost:5173/`。
 
+## 贡献
+
+新增 demo、第三方参考引用规范、毕业流程与许可证要求，见 **[CONTRIBUTING.md](./CONTRIBUTING.md)**。
+
 ## 与个人博客（主站）的关系
 
 - **主入口**：[`LinJJ12.github.io`](https://linjj12.github.io/)（仓库 `LinJJ12/LinJJ12.github.io`，本地路径 `E:\programs\1\LinJJ`）
-- **对外展示**：仅 **云栖小筑**（`interactive-home-homelink`）发布到 Pages
-- **线上地址**：`https://linjj12.github.io/threejs/interactive-home-homelink/`
-- 博客 **关于** 页链到上述路径（同域，不经过 `/en/` 等多语言前缀）
-- 其余子文件夹仅供本地练习，不参与 Pages 构建
+- **仓库位置**：`Acrelate/Acrelate-Playground`（保持私有；组织免费计划不支持私有仓库 Pages，线上站点已停用）
+- 博客 **关于** 页此前链到 Pages 路径，站点下线后需在博客仓库同步移除
+- 其余子文件夹仅供本地练习
 
 ## 部署到 GitHub Pages（github.io）
+
+> 状态：**已停用**。仓库迁移到 `Acrelate` 组织后保持私有，组织免费计划不支持私有仓库 Pages，工作流已在 Actions 页面禁用；若仓库改为公开或组织升级计划，重新启用工作流即可按下方步骤恢复。
 
 | 线上路径 | 内容 |
 | --- | --- |
@@ -86,7 +101,7 @@ npm run dev
 
 ### 一次性配置（GitHub 网页上）
 
-1. 把本仓库 push 到 GitHub（仓库名例如 `threejs`）。
+1. 把本仓库 push 到 GitHub（仓库名例如 `Acrelate-Playground`）。
 2. 打开仓库 **Settings → Pages**。
 3. **Build and deployment → Source** 选 **GitHub Actions**（不要选 “Deploy from branch”）。
 4. 向 `main`（或 `master`）推送代码；Actions 里 **Deploy GitHub Pages** 跑绿即可访问。
