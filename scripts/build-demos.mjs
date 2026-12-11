@@ -80,6 +80,7 @@ async function main() {
     console.log(`\n▶ 构建 ${name} ...`);
     await assertFile(path.join(dir, "package-lock.json"), `${name}/package-lock.json`);
     await rm(path.join(dir, "dist"), { recursive: true, force: true });
+    await run("npm", ["ci"], dir);
     await run("npm", ["run", "build"], dir);
 
     const distDir = path.join(dir, "dist");

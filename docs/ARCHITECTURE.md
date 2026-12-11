@@ -14,7 +14,7 @@ Acrelate UI Lab 是以独立作品为核心的网页 UI 与创意交互实验室
 project.json
   → Ajv JSON Schema + 文件系统校验
   → 生成 published Catalog
-  → workspace 一次性安装依赖
+  → Showcase workspace 安装；published Demo 独立 npm ci
   → 仅构建 published Demo（先清理各项目旧 dist）
   → Showcase TypeScript / Vite 构建
   → 校验 dist 项目集合、入口、HTML/CSS/静态 JS import 与 Markdown 本地链接
