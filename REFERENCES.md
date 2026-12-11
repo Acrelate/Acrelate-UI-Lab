@@ -1,30 +1,21 @@
-# 参考仓库与本地 demo 对照
+# 参考来源与项目对应关系
 
-本 monorepo 不替代上游完整项目；**像素级 / 功能级一致请 clone 原仓库**。下表说明「学什么」以及「本地从哪进」。
+本文件记录作品中参考的上游项目、设计来源及其关系。参考链接不等于获得复制、再发布或商业使用授权。
 
-| 参考 | 上游 | 本地 demo | 关系 |
-| --- | --- | --- | --- |
-| Bruno Simon Folio | [brunosimon/folio-2025](https://github.com/brunosimon/folio-2025) MIT | [portfolio-folio-style](./portfolio-folio-style/) | Game + Ticker + 载具 + 互动点；无 WebGPU/Rapier/资产 |
-| Awwwards Adidas | [Ali-Sanati/awwwards-adidas](https://github.com/Ali-Sanati/awwwards-adidas) | [scroll-product-hero](./scroll-product-hero/) | ScrollTrigger scrub + 产品 3D；纯 Three.js（上游为 R3F+Next） |
-| Yoichi Kobayashi sketches | [ykob/sketch-threejs](https://github.com/ykob/sketch-threejs) MIT | [sketch-flow-field](./sketch-flow-field/) | 单 sketch 粒子流场；[新实验站](https://ykob.github.io/threejs-experiments/) |
-| 站点合集 | [ezshine/AwesomeSites](https://github.com/ezshine/AwesomeSites) | 本文件 + 根 [README](./README.md) | 策展索引；本地实现精选条目 |
-| 产品级家居 | — | [interactive-home-homelink](./interactive-home-homelink/) | 本仓库展示标杆 |
+## 当前保留项目
 
-## 上游完整体验（推荐本地 clone）
+| 本地项目 | 参考来源 | 使用关系 |
+| --- | --- | --- |
+| [interactive-home-homelink](./projects/interactive-home-homelink/) | [fanhuayishiy/ai-demo — habitat-interactive-home](https://github.com/fanhuayishiy/ai-demo/tree/main/habitat-interactive-home) | 参考其交互式家庭空间演示，在本仓库中进行独立实现与二次开发；具体代码与素材授权仍需逐项核实。 |
 
-```bash
-# Folio 2025
-git clone https://github.com/brunosimon/folio-2025.git && cd folio-2025
-cp .env.example .env && npm install --force && npm run dev
+## 参考与授权核查规则
 
-# Awwwards Adidas（需 Node 15+，模型见 README Google Drive）
-git clone https://github.com/Ali-Sanati/awwwards-adidas.git && cd awwwards-adidas
-npm install && npm run dev
-```
+- 记录上游仓库、具体路径、许可证及本地使用范围。
+- 第三方代码应保留原许可证文本和版权声明。
+- 图片、字体、模型、音频等素材应分别记录来源与许可。
+- 无法确认授权的资源应先替换或取得许可，不纳入公开发布版本。
+- 仅借鉴交互思路或视觉方向时，也应避免复制受保护的品牌资产和具体表达。
 
-## 下一步可扩展（按参考栈）
+## 后续维护
 
-- **folio-2025**：在本仓库引入 Rapier + 压缩 glb 管线（见上游 `npm run compress`）
-- **awwwards-adidas**：在 `scroll-product-hero` 接入 `public/models` 与 Framer 式段落转场
-- **sketch-threejs**：按 [threejs-experiments](https://ykob.github.io/threejs-experiments/) 逐条增加 `sketch-*` 子目录
-- **AwesomeSites**：为每个本地 demo 增加「对标站点 URL」字段，生成静态索引页
+新增作品时同步更新本文件，并在对应作品 README 中保留来源说明。授权核查结果应以可验证的上游许可证或权利人授权为依据，不凭印象判断。

@@ -1,0 +1,10 @@
+{
+  "name": "acrelate-ui-lab",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "validate:projects": "node scripts/validate-projects.mjs",
+    "catalog:generate": "node scripts/generate-catalog.mjs"
+  }
+}
