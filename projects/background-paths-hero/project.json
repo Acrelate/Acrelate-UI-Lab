@@ -1,0 +1,14 @@
+{
+  "id": "background-paths-hero",
+  "title": "Background Paths Hero",
+  "description": "SVG 路径动画 Hero 组件研究，基于 kokonutUI 的 MIT 组件进行独立包装与二次开发。",
+  "category": "hero-sections",
+  "tags": ["hero", "svg", "framer-motion", "animation", "react"],
+  "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion"],
+  "thumbnail": "public/thumbnail.svg",
+  "featured": true,
+  "status": "published",
+  "responsive": true,
+  "theme": ["light", "dark"],
+  "license": "MIT"
+}

@@ -7,6 +7,8 @@
 | 本地项目 | 参考来源 | 使用关系 |
 | --- | --- | --- |
 | [interactive-home-homelink](./projects/interactive-home-homelink/) | [fanhuayishiy/ai-demo — habitat-interactive-home](https://github.com/fanhuayishiy/ai-demo/tree/main/habitat-interactive-home) | 参考交互式家庭空间演示并进行独立实现与二次开发；代码和素材授权仍需逐项核实。 |
+| [background-paths-hero](./projects/background-paths-hero/) | [pulkitxm/claude-directory — background-paths-hero](https://github.com/pulkitxm/claude-directory/tree/main/components-ui/background-paths-hero) | 基于上游 [kokonutUI/background-paths.tsx](https://github.com/kokonut-labs/kokonutui/blob/9f3ef17b3e0967a7d4da9d041b86032e3fae284c/components/kokonutui/background-paths.tsx)（MIT）进行独立包装与二次开发；保留 THIRD_PARTY_NOTICES.txt 与可见署名。 |
+| [hello-hero](./projects/hello-hero/) | — | 完全原创示例作品，无第三方素材。 |
 
 ## 设计与技术参考
 
