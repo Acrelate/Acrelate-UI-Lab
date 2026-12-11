@@ -1,0 +1,23 @@
+{
+  "id": "threeui-demo",
+  "title": "ThreeUI Selected",
+  "description": "ThreeUI Community（MIT）三个 shader 背景组件的精选改编演示：Dot Matrix、Ribbon Field 与 Condensation，单页切换展示并保留指针交互。",
+  "category": "ui-components",
+  "tags": ["webgl", "shader", "components", "background", "threejs"],
+  "technologies": ["React", "TypeScript", "Vite", "Three.js", "WebGL"],
+  "thumbnail": "public/thumbnail.png",
+  "featured": false,
+  "status": "published",
+  "responsive": true,
+  "theme": ["dark"],
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/Acrelate/Acrelate-UI-Lab/tree/main/projects/threeui-demo",
+    "upstream": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/src/shaders/community.css",
+    "upstreamLabel": "MengTo/threeui · MIT · 固定上游提交"
+  },
+  "preview": {
+    "trust": "isolated",
+    "allowPopups": true
+  }
+}

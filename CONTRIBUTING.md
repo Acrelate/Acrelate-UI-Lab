@@ -6,9 +6,11 @@
 
 - `background-paths-hero`：Published，MIT，具有固定上游提交和第三方许可记录。
 - `hello-hero`：Published，MIT-0，原创示例。
+- `shadermate-demo`：Published，MIT，以 npm 依赖方式使用 ShaderMate（MIT，固定上游提交），shader 场景为原创。
+- `threeui-demo`：Published，MIT，ThreeUI Community（MIT，固定上游提交）三个组件的精选改编。
 - `interactive-home-homelink`：Draft / UNLICENSED，授权待核，不得公开发布其 Demo。
 
-新作品在正式收录前应先确认来源、授权、运行方式和维护价值。
+新作品在正式收录前应先确认来源、授权、运行方式和维护价值。例如 `rishabdesigns/vive` 因其自定义限制性许可证（禁止复制与再发布）不予收录，仅作研究参考。
 
 ## 新增作品
 

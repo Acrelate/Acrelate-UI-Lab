@@ -12,9 +12,11 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 实验室。作品保�
 | --- | --- | --- |
 | [Background Paths Hero](./projects/background-paths-hero/) | `published` / Featured | MIT；基于固定 kokonutUI 上游提交的改编研究 |
 | [Hello Hero](./projects/hello-hero/) | `published` | MIT-0；原创响应式 Hero 示例 |
+| [Shader Mate](./projects/shadermate-demo/) | `published` | MIT；基于 ShaderMate（MIT，固定上游提交）的原创 shader 场景演示 |
+| [ThreeUI Selected](./projects/threeui-demo/) | `published` | MIT；ThreeUI Community（MIT，固定上游提交）组件精选改编 |
 | [居心 · HOMELINK](./projects/interactive-home-homelink/) | `draft` | `UNLICENSED`；授权待核，不进入 Catalog、Demo 构建或 Pages 产物 |
 
-当前 Gallery 只有两个 Hero 作品，尚未完成 SaaS、Landing Page 和 Creative/3D 的内容多样性目标。
+当前 Gallery 有两个 Hero 作品、一个 Creative/3D shader 演示和一个组件精选演示；尚未完成 SaaS、Dashboard 和 Landing Page 的内容多样性目标。`rishabdesigns/vive` 经评估因其自定义限制性许可证（禁止复制与再发布代码）不收录，仅作为设计研究参考。
 
 已实现：
 

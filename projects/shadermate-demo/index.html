@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ShaderMate Demo：基于 ShaderMate 库的三个原创 WebGL shader 场景演示，支持鼠标交互与场景切换。"
+    />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>Shader Mate</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <h1>Shader Mate</h1>
+        </div>
+        <p class="tagline">基于 ShaderMate 的原创 WebGL shader 场景研究</p>
+        <nav class="scenes" aria-label="场景切换">
+          <button type="button" class="scene-btn is-active" data-scene="aurora">极光织层</button>
+          <button type="button" class="scene-btn" data-scene="orb">脉动核心</button>
+          <button type="button" class="scene-btn" data-scene="starfield">星尘跃迁</button>
+        </nav>
+      </header>
+      <main class="stage">
+        <canvas id="canvas-aurora" class="shader-canvas is-active" aria-label="极光织层画布"></canvas>
+        <canvas id="canvas-orb" class="shader-canvas" aria-label="脉动核心画布"></canvas>
+        <canvas id="canvas-starfield" class="shader-canvas" aria-label="星尘跃迁画布"></canvas>
+        <p class="hint">移动指针可以扰动画面 · 在系统开启“减少动态效果”时自动静止</p>
+      </main>
+      <footer class="foot">
+        <span>ShaderMate · MIT</span>
+        <a href="https://github.com/Tezumie/ShaderMate" target="_blank" rel="noreferrer noopener"
+          >上游库 Tezumie/ShaderMate</a
+        >
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

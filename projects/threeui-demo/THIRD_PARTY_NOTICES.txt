@@ -1,0 +1,54 @@
+Third-party notices for threeui-demo
+====================================
+
+This project adapts selected component source files from the following upstream
+repository.
+
+Upstream: ThreeUI Community (MengTo/threeui)
+Pinned upstream commit: https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/src/shaders/community.css
+License: MIT
+
+Adapted files (copied from the pinned commit under src/shaders/, placed in
+src/threeui/ of this project):
+
+  - dot-matrix/DotMatrixBackground.tsx
+  - dot-matrix/dotMatrixShaders.ts
+  - ribbon-field/RibbonFieldBackground.tsx
+  - ribbon-field/ribbonFieldShaders.ts
+  - condensation/CondensationBackground.tsx
+  - condensation/condensationRenderer.ts
+
+Component logic is unmodified; the vite config resolves the upstream
+"three128" import alias to the three@0.149 installed with this project. The
+layout rules equivalent to upstream community.css's .threeui-background class
+were rewritten in src/styles.css. Page shell, tab navigation, thumbnail and
+documentation are original to Acrelate UI Lab. No upstream fonts, images or
+other media assets are included (see upstream FONT-LICENSES.md and
+ASSET-LICENSES.md for those separate licenses).
+
+The upstream copyright notice and MIT license text below are reproduced as
+required by the license (a copy is also kept in this project's LICENSE file).
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Meng To
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

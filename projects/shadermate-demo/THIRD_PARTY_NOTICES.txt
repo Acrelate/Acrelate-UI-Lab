@@ -1,0 +1,42 @@
+Third-party notices for shadermate-demo
+=======================================
+
+This project uses the following third-party library as an npm dependency.
+
+Library: ShaderMate
+Version: ^2.0.1 (npm package "shadermate")
+Upstream: https://github.com/Tezumie/ShaderMate
+Pinned upstream commit: https://github.com/Tezumie/ShaderMate/blob/e1764736e10fb1521b70788bbf222e53bfe19a3c/package.json
+License: MIT
+
+Scope: the ShaderMate runtime library, consumed as a build-time npm dependency
+and bundled into dist/. The GLSL scene code, page markup, styles and scripts in
+this project are original to Acrelate UI Lab and are NOT covered by the
+upstream license; they are released under the project LICENSE (MIT).
+
+The upstream copyright notice and MIT license text below are reproduced as
+required by the license.
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2025-2026 Tezumie
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -8,7 +8,15 @@
 | --- | --- | --- |
 | [interactive-home-homelink](./projects/interactive-home-homelink/) | [fanhuayishiy/ai-demo — habitat-interactive-home](https://github.com/fanhuayishiy/ai-demo/tree/main/habitat-interactive-home) | 参考交互式家庭空间演示并进行独立实现与二次开发；代码和素材授权仍需逐项核实。 |
 | [background-paths-hero](./projects/background-paths-hero/) | [pulkitxm/claude-directory — background-paths-hero](https://github.com/pulkitxm/claude-directory/tree/main/components-ui/background-paths-hero) | 基于上游 [kokonutUI/background-paths.tsx](https://github.com/kokonut-labs/kokonutui/blob/9f3ef17b3e0967a7d4da9d041b86032e3fae284c/components/kokonutui/background-paths.tsx)（MIT）进行独立包装与二次开发；保留 THIRD_PARTY_NOTICES.txt 与可见署名。 |
+| [shadermate-demo](./projects/shadermate-demo/) | [Tezumie/ShaderMate](https://github.com/Tezumie/ShaderMate/blob/e1764736e10fb1521b70788bbf222e53bfe19a3c/package.json) | 以 npm 依赖方式使用上游 shader 运行库（MIT，固定上游提交）；GLSL 场景与页面实现为本仓库原创，保留 THIRD_PARTY_NOTICES.txt。 |
+| [threeui-demo](./projects/threeui-demo/) | [MengTo/threeui — ThreeUI Community](https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/src/shaders/community.css) | 精选 dot-matrix、ribbon-field、condensation 三个组件源码（MIT，固定上游提交）放入 `src/threeui/`，组件逻辑未修改；页面外壳与样式为原创。 |
 | [hello-hero](./projects/hello-hero/) | — | 完全原创示例作品，无第三方素材。 |
+
+## 不收录的上游来源
+
+| 来源 | 原因 |
+| --- | --- |
+| [rishabdesigns/vive](https://github.com/rishabdesigns/vive) | 自定义限制性许可证：允许查看、学习和运行，但明确禁止复制、再发布或修改后发布代码。不收录其代码；仅可作为设计与技术研究参考。 |
 
 ## 设计与技术参考
 
