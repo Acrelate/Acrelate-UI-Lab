@@ -1,12 +1,14 @@
 :root {
-  --bg: #000000;
-  --surface: #111111;
-  --surface-hover: #1a1a1a;
+  --bg: #08090D;
+  --surface: #171923;
+  --surface-hover: #1e2030;
   --text: #ffffff;
-  --text-secondary: #888888;
-  --text-tertiary: #555555;
-  --border: rgba(255, 255, 255, 0.08);
-  --accent: #ffffff;
+  --text-secondary: #8a8fa3;
+  --text-tertiary: #555a70;
+  --border: rgba(255, 255, 255, 0.07);
+  --accent: #7775F8;
+  --accent-hover: #8b89fa;
+  --accent-glow: rgba(119, 117, 248, 0.25);
   --radius: 12px;
   --radius-sm: 8px;
 }
@@ -73,13 +75,48 @@ svg {
   justify-content: flex-end;
 }
 
+.gallery-nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.gallery-nav-back:hover {
+  color: var(--accent);
+}
+
 .gallery-nav-brand {
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gallery-nav-brand-main {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.gallery-nav-brand-divider {
+  color: var(--text-tertiary);
+  font-weight: 300;
+}
+
+.gallery-nav-brand-sub {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
 }
 
 .gallery-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   font-size: 0.85rem;
   color: var(--text-secondary);
   transition: color 0.2s ease;
@@ -109,6 +146,16 @@ svg {
   padding: 5rem 2rem 4rem;
   max-width: 720px;
   margin: 0 auto;
+}
+
+.gallery-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
 }
 
 .gallery-hero h1 {
@@ -202,9 +249,10 @@ svg {
 }
 
 .gallery-category-pill.active {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 18px var(--accent-glow);
 }
 
 .gallery-category-count {
@@ -216,7 +264,7 @@ svg {
 }
 
 .gallery-category-pill.active .gallery-category-count {
-  background: rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .gallery-filter-clear {
@@ -277,7 +325,7 @@ svg {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--accent);
   margin-bottom: 0.75rem;
 }
 
@@ -405,11 +453,44 @@ svg {
 
 /* Footer */
 .gallery-footer {
-  padding: 2rem;
+  padding: 2.5rem 2rem;
   border-top: 1px solid var(--border);
-  color: var(--text-tertiary);
-  font-size: 0.8rem;
   text-align: center;
+}
+
+.gallery-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.gallery-footer-brand span:first-child {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.gallery-footer-brand span:nth-child(2) {
+  color: var(--text-tertiary);
+  font-weight: 300;
+}
+
+.gallery-footer-brand span:last-child {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.gallery-footer p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.gallery-footer-credit {
+  color: var(--text-tertiary) !important;
+  font-size: 0.75rem !important;
 }
 
 /* NotFound */
@@ -498,7 +579,7 @@ svg {
 
 .preview-title span {
   font-size: 0.75rem;
-  color: var(--text-secondary);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }

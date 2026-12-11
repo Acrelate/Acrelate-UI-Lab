@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Search, X, ArrowLeft, ArrowUpRight } from "lucide-react";
 import rawCatalog from "../generated/catalog.json";
 import type { CatalogItem } from "../types";
 import { ProjectCard } from "./ProjectCard";
@@ -71,11 +71,21 @@ export function Gallery() {
       {/* Top Navigation */}
       <nav className="gallery-nav">
         <div className="gallery-nav-left">
-          <a href="#" className="gallery-nav-link active">Websites</a>
-          <a href="#" className="gallery-nav-link">Templates</a>
-          <a href="#" className="gallery-nav-link">Tools</a>
+          <a
+            href="https://acrelate.github.io/"
+            className="gallery-nav-back"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <ArrowLeft size={16} />
+            <span>ACRELATE</span>
+          </a>
         </div>
-        <div className="gallery-nav-brand">Acrelate UI Lab</div>
+        <div className="gallery-nav-brand">
+          <span className="gallery-nav-brand-main">AL</span>
+          <span className="gallery-nav-brand-divider">/</span>
+          <span className="gallery-nav-brand-sub">UI LAB</span>
+        </div>
         <div className="gallery-nav-right">
           <button
             className="gallery-nav-search"
@@ -85,14 +95,23 @@ export function Gallery() {
             <Search size={18} />
             <span>Search</span>
           </button>
-          <a href="#" className="gallery-nav-link">About</a>
+          <a
+            href="https://github.com/Acrelate/Acrelate-UI-Lab"
+            className="gallery-nav-link"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+            <ArrowUpRight size={14} />
+          </a>
         </div>
       </nav>
 
       {/* Hero Title */}
       <header className="gallery-hero">
-        <h1>For the love of beautiful<br />& functional interfaces</h1>
-        <p>A curated collection of web UI, SaaS interfaces & creative interactive experiences</p>
+        <span className="gallery-hero-eyebrow">Acrelate UI Lab</span>
+        <h1>Interfaces. Experiments.<br />Experiences.</h1>
+        <p>UI 设计、SaaS 界面、3D 场景、WebGL、创意网页</p>
       </header>
 
       {/* Search Bar (toggleable) */}
@@ -157,7 +176,13 @@ export function Gallery() {
 
       {/* Footer */}
       <footer className="gallery-footer">
-        <p>Built and curated by Acrelate</p>
+        <div className="gallery-footer-brand">
+          <span>AL</span>
+          <span>/</span>
+          <span>UI LAB</span>
+        </div>
+        <p>A curated collection of web UI & creative interactive experiences</p>
+        <p className="gallery-footer-credit">Built and curated by Acrelate</p>
       </footer>
     </div>
   );
