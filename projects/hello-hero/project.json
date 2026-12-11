@@ -1,0 +1,14 @@
+{
+  "id": "hello-hero",
+  "title": "Hello Hero",
+  "description": "一个完全原创的响应式 Hero 组件示例，包含渐变背景、标题入场动画与 CTA 按钮。",
+  "category": "hero-sections",
+  "tags": ["hero", "responsive", "animation", "css"],
+  "technologies": ["HTML", "CSS", "TypeScript", "Vite"],
+  "thumbnail": "public/thumbnail.svg",
+  "featured": true,
+  "status": "published",
+  "responsive": true,
+  "theme": ["light"],
+  "license": "MIT-0"
+}
