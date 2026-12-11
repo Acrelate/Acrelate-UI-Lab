@@ -19,6 +19,7 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 实验室。作品保�
 已实现：
 
 - React + TypeScript + Vite 的 Gallery 与独立 Preview。
+- 首个暖白编辑式 Home / Featured 视觉切片，使用 Geist、Inter、JetBrains Mono 品牌字体；OFL 许可随站点发布。
 - `project.json` + JSON Schema（Ajv）+ 文件系统校验。
 - 自动 Catalog、按发布状态筛选的 Demo 构建、最终 `dist` 完整性校验。
 - Preview 的桌面/平板/移动容器、全屏、新标签页、源码与上游来源链接。
