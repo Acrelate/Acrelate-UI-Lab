@@ -95,10 +95,10 @@ svg {
   gap: 0.5rem;
 }
 
-.gallery-nav-brand-main {
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+.gallery-nav-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
 }
 
 .gallery-nav-brand-divider {
@@ -465,9 +465,10 @@ svg {
   margin-bottom: 0.75rem;
 }
 
-.gallery-footer-brand span:first-child {
-  font-size: 1rem;
-  font-weight: 800;
+.gallery-footer-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
 }
 
 .gallery-footer-brand span:nth-child(2) {

@@ -82,7 +82,11 @@ export function Gallery() {
           </a>
         </div>
         <div className="gallery-nav-brand">
-          <span className="gallery-nav-brand-main">AL</span>
+          <img
+            src={`${import.meta.env.BASE_URL}brand/icon-512.png`}
+            alt="AL Logo"
+            className="gallery-nav-logo"
+          />
           <span className="gallery-nav-brand-divider">/</span>
           <span className="gallery-nav-brand-sub">UI LAB</span>
         </div>
@@ -177,7 +181,11 @@ export function Gallery() {
       {/* Footer */}
       <footer className="gallery-footer">
         <div className="gallery-footer-brand">
-          <span>AL</span>
+          <img
+            src={`${import.meta.env.BASE_URL}brand/icon-512.png`}
+            alt="AL Logo"
+            className="gallery-footer-logo"
+          />
           <span>/</span>
           <span>UI LAB</span>
         </div>
