@@ -19,7 +19,7 @@
 5. 选择 `preview.trust`：默认 `isolated`，只有明确审查且确需同源 API 时才使用 `trusted`。
 6. 记录第三方代码与素材授权，添加相应 LICENSE / THIRD_PARTY_NOTICES。
 7. 保持主要交互真实有效，不添加无目标链接或虚假按钮。
-8. 在仓库根目录使用一次 `pnpm install` 安装所有 workspace 依赖；公共 Demo 构建复用该安装并先清理旧 `dist/`。只有独立维护单个作品时才在其目录执行 `npm ci`。
+8. 根目录 `pnpm install` 只安装 Showcase 与仓库级工具；每个作品使用自己的 `package-lock.json` 执行独立 `npm ci`，避免不同 React/TypeScript 版本在 workspace 中互相污染。
 9. 运行完整验证：
 
 ```bash

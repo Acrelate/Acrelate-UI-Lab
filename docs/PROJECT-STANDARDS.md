@@ -57,8 +57,8 @@ Published 项目必须提供 build 脚本并生成 `dist/index.html`。无运行
 ## 技术栈与运行独立性
 
 - 每个项目自行声明依赖和脚本；根目录不假设统一工具链。
-- 仓库内开发由根 `pnpm-lock.yaml` 一次性安装所有 workspace 依赖；作品保留 `package-lock.json`，保证脱离仓库后可用 `npm ci` 独立复现。
-- Demo 构建复用 workspace 安装，不重复安装每个项目，并在构建前删除该项目旧 `dist/`。
+- Showcase 与仓库级工具由根 `pnpm-lock.yaml` 管理；`projects/` 不属于 pnpm workspace，每个作品通过自己的 `package-lock.json` 和 `npm ci` 独立复现。
+- Demo 构建先执行独立 `npm ci` 并删除旧 `dist/`，不与其他作品共享 React、TypeScript 或类型包解析。
 - 可以使用 React、Vue、原生 HTML/CSS/JS、Three.js、WebGL 等合适技术。
 - 构建输出和 Showcase 复制产物不得提交到 Git。
 - 项目必须能够按 README 独立安装、运行、测试和构建。

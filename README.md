@@ -47,13 +47,13 @@ Acrelate-UI-Lab/
 
 ## 快速开始
 
-安装工作区依赖（一次性安装 Showcase 与所有 workspace 作品）：
+安装 Showcase 与仓库级工具的 workspace 依赖（`projects/` 保持独立）：
 
 ```bash
 pnpm install
 ```
 
-`build:demos` 复用这次 workspace 安装，不再为每个作品重复执行 `npm ci`。脱离仓库单独维护某个作品时，仍可在该作品目录使用其 `package-lock.json` 执行 `npm ci`。
+`projects/` 不属于 pnpm workspace。`build:demos` 和作品测试使用各作品自己的 `package-lock.json` 执行 `npm ci`，确保 React、TypeScript 与类型包版本互不污染，也不会与根目录安装重复。
 
 校验、测试和生产构建：
 
