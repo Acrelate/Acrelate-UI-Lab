@@ -8,11 +8,13 @@ Acrelate UI Lab 是 Acrelate 组织用于整理、制作和展示网页界面与
 
 ## 当前状态
 
-- **保留项目**：[居心 · HOMELINK](./projects/interactive-home-homelink/)
+- **保留项目**：[居心 · HOMELINK](./projects/interactive-home-homelink/)（授权待核，暂为 `draft`）。
+- **原创示例项目**：[Hello Hero](./projects/hello-hero/)（已 `published`，用于验证 Showcase）。
 - **项目清单规范**：已建立 `project.json` 与 JSON Schema。
 - **自动 Catalog**：提供基础生成脚本。
-- **统一 Showcase**：目录已预留，页面尚未实现。
-- **独立预览与自动部署**：尚未实现。
+- **统一 Showcase**：已实现 Gallery + Preview 最小闭环（`apps/showcase`）。
+- **独立预览**：通过 iframe 加载各项目构建产物（`apps/showcase/public/demos/`）。
+- **自动部署**：尚未实现（Phase 3，需确认 GitHub Pages 条件）。
 
 ## 仓库结构
 
@@ -66,6 +68,19 @@ npm test
 ```bash
 pnpm validate:projects
 pnpm catalog:generate
+```
+
+启动 Showcase（会自动把各项目构建产物放到 `apps/showcase/public/demos/`）：
+
+```bash
+pnpm build:demos
+pnpm dev:showcase
+```
+
+生产构建 Showcase：
+
+```bash
+pnpm build:showcase
 ```
 
 生成的 Catalog 位于 `apps/showcase/src/generated/catalog.json`。它是构建产物，不应手动编辑。

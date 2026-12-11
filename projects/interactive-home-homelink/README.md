@@ -6,6 +6,8 @@
 
 界面与交互逻辑参考开源演示 [fanhuayishiy/ai-demo](https://github.com/fanhuayishiy/ai-demo/tree/main/habitat-interactive-home)，在本仓库中独立命名为 **居心 / 云栖小筑**，便于二次开发与替换真实户型。
 
+> **授权说明**：上游 `fanhuayishiy/ai-demo` 的具体许可证与素材授权范围尚在逐项核实中。在确认完成前，本项目保持 `draft` 状态，不视为可自由再分发的开源作品。
+
 ## 快速开始
 
 ```bash

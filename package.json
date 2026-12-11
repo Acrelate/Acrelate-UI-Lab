@@ -5,6 +5,9 @@
   "packageManager": "pnpm@10.12.1",
   "scripts": {
     "validate:projects": "node scripts/validate-projects.mjs",
-    "catalog:generate": "node scripts/generate-catalog.mjs"
+    "catalog:generate": "node scripts/generate-catalog.mjs",
+    "build:demos": "node scripts/build-demos.mjs",
+    "dev:showcase": "pnpm --filter ./apps/showcase dev",
+    "build:showcase": "pnpm catalog:generate && pnpm build:demos && pnpm --filter ./apps/showcase build"
   }
 }
