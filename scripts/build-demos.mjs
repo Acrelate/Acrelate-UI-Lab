@@ -53,13 +53,21 @@ async function main() {
 
   for (const { dir, name } of buildable) {
     console.log(`\n▶ 构建 ${name} ...`);
-    // Ensure an isolated npm install so project-specific dependencies and binaries are present.
-    try {
-      await rm(path.join(dir, "node_modules"), { recursive: true, force: true });
-    } catch {
-      // ignore
+    const hasLockfile = await stat(path.join(dir, "package-lock.json"))
+      .then(() => true)
+      .catch(() => false);
+    // Use npm ci when a lockfile exists to guarantee reproducible, isolated installs.
+    // Otherwise fall back to npm install and clean node_modules first.
+    if (hasLockfile) {
+      await run("npm", ["ci"], dir);
+    } else {
+      try {
+        await rm(path.join(dir, "node_modules"), { recursive: true, force: true });
+      } catch {
+        // ignore
+      }
+      await run("npm", ["install"], dir);
     }
-    await run("npm", ["install"], dir);
     await run("npm", ["run", "build"], dir);
 
     const distDir = path.join(dir, "dist");
