@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, X, Sparkles } from "lucide-react";
+import { Search, X } from "lucide-react";
 import rawCatalog from "../generated/catalog.json";
 import type { CatalogItem } from "../types";
 import { ProjectCard } from "./ProjectCard";
@@ -21,6 +21,7 @@ const categories: { value: string; label: string }[] = [
 export function Gallery() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const counts = useMemo(() => {
     const map: Record<string, number> = { all: catalog.length };
@@ -67,73 +68,86 @@ export function Gallery() {
 
   return (
     <div className="gallery">
-      <header className="gallery-header">
-        <div className="gallery-brand">
-          <span className="gallery-eyebrow">Acrelate UI Lab</span>
-          <h1>精选网页 UI 与创意交互体验</h1>
-          <p>以独立作品为核心的设计与交互实验室</p>
+      {/* Top Navigation */}
+      <nav className="gallery-nav">
+        <div className="gallery-nav-left">
+          <a href="#" className="gallery-nav-link active">Websites</a>
+          <a href="#" className="gallery-nav-link">Templates</a>
+          <a href="#" className="gallery-nav-link">Tools</a>
         </div>
+        <div className="gallery-nav-brand">Acrelate UI Lab</div>
+        <div className="gallery-nav-right">
+          <button
+            className="gallery-nav-search"
+            onClick={() => setSearchOpen(!searchOpen)}
+            aria-label="搜索"
+          >
+            <Search size={18} />
+            <span>Search</span>
+          </button>
+          <a href="#" className="gallery-nav-link">About</a>
+        </div>
+      </nav>
+
+      {/* Hero Title */}
+      <header className="gallery-hero">
+        <h1>For the love of beautiful<br />& functional interfaces</h1>
+        <p>A curated collection of web UI, SaaS interfaces & creative interactive experiences</p>
       </header>
 
-      <section className="gallery-controls" aria-label="作品筛选">
-        <div className="search-box">
-          <Search size={18} aria-hidden="true" />
-          <input
-            type="search"
-            placeholder="搜索作品、标签…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="搜索作品"
-          />
-          {query && (
-            <button
-              className="search-clear"
-              onClick={() => setQuery("")}
-              aria-label="清除搜索"
-            >
-              <X size={14} />
-            </button>
-          )}
+      {/* Search Bar (toggleable) */}
+      {searchOpen && (
+        <div className="gallery-search-bar">
+          <div className="gallery-search-input">
+            <Search size={18} />
+            <input
+              type="search"
+              placeholder="搜索作品、标签…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              autoFocus
+              aria-label="搜索作品"
+            />
+            {query && (
+              <button onClick={() => setQuery("")} aria-label="清除搜索">
+                <X size={16} />
+              </button>
+            )}
+          </div>
         </div>
+      )}
 
-        <div className="category-tabs" role="tablist" aria-label="分类筛选">
-          {categories.map((c) => (
-            <button
-              key={c.value}
-              role="tab"
-              aria-selected={category === c.value}
-              className={category === c.value ? "active" : ""}
-              onClick={() => setCategory(c.value)}
-            >
-              {c.label}
-              <span className="category-count">{counts[c.value]}</span>
-            </button>
-          ))}
-        </div>
-
+      {/* Category Pills */}
+      <div className="gallery-categories">
+        {categories.map((c) => (
+          <button
+            key={c.value}
+            className={`gallery-category-pill ${category === c.value ? "active" : ""}`}
+            onClick={() => setCategory(c.value)}
+          >
+            {c.label}
+            <span className="gallery-category-count">{counts[c.value]}</span>
+          </button>
+        ))}
         {hasFilters && (
-          <button className="filter-clear" onClick={clearFilters}>
+          <button className="gallery-filter-clear" onClick={clearFilters}>
             <X size={14} />
-            清除筛选
           </button>
         )}
-      </section>
+      </div>
 
-      <main className="gallery-main" aria-label="作品列表">
-        {showFeatured && <FeaturedHero item={featured} />}
+      {/* Featured Section */}
+      {showFeatured && <FeaturedHero item={featured} />}
 
+      {/* Project Grid */}
+      <main className="gallery-grid" aria-label="作品列表">
         {gridItems.length > 0 ? (
-          <section className="gallery-grid" aria-label="作品网格">
-            {gridItems.map((item) => (
-              <ProjectCard key={item.id} item={item} />
-            ))}
-          </section>
+          gridItems.map((item) => <ProjectCard key={item.id} item={item} />)
         ) : (
           <div className="gallery-empty">
-            <Sparkles size={40} aria-hidden="true" />
-            <p>没有找到符合条件的作品。</p>
+            <p>没有找到符合条件的作品</p>
             {hasFilters && (
-              <button className="button-reset" onClick={clearFilters}>
+              <button className="gallery-empty-clear" onClick={clearFilters}>
                 清除筛选
               </button>
             )}
@@ -141,6 +155,7 @@ export function Gallery() {
         )}
       </main>
 
+      {/* Footer */}
       <footer className="gallery-footer">
         <p>Built and curated by Acrelate</p>
       </footer>

@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import type { CatalogItem } from "../types";
 
 interface ProjectCardProps {
@@ -26,26 +25,12 @@ export function ProjectCard({ item }: ProjectCardProps) {
             alt={`${item.title} 封面`}
             loading="lazy"
           />
-          <span className="project-card-category">
+        </div>
+        <div className="project-card-info">
+          <h2 className="project-card-title">{item.title}</h2>
+          <span className="project-card-meta">
             {categoryLabels[item.category] ?? item.category}
           </span>
-          <div className="project-card-overlay" aria-hidden="true">
-            <span className="project-card-view">
-              查看作品
-              <ArrowUpRight size={16} />
-            </span>
-          </div>
-        </div>
-        <div className="project-card-body">
-          <h2 className="project-card-title">{item.title}</h2>
-          <p className="project-card-description">{item.description}</p>
-          <div className="project-card-tags">
-            {item.tags.slice(0, 4).map((tag) => (
-              <span key={tag} className="project-card-tag">
-                {tag}
-              </span>
-            ))}
-          </div>
         </div>
       </Link>
     </article>
