@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Search, X, ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowDown, ArrowUpRight, Search, X } from "lucide-react";
 import rawCatalog from "../generated/catalog.json";
 import type { CatalogItem } from "../types";
 import { ProjectCard } from "./ProjectCard";
@@ -31,11 +32,11 @@ export function Gallery() {
     }
     return map;
   }, []);
-
-  const featured = useMemo(
-    () => catalog.find((item) => item.featured),
-    [],
+  const visibleCategories = categories.filter(
+    (item) => item.value === "all" || counts[item.value] > 0,
   );
+
+  const featured = useMemo(() => catalog.find((item) => item.featured), []);
 
   const filteredItems = useMemo(() => {
     let list = catalog;
@@ -59,7 +60,6 @@ export function Gallery() {
   const gridItems = showFeatured
     ? filteredItems.filter((item) => item.id !== featured.id)
     : filteredItems;
-
   const hasFilters = category !== "all" || query.trim() !== "";
 
   function clearFilters() {
@@ -67,31 +67,39 @@ export function Gallery() {
     setCategory("all");
   }
 
+  function scrollToProjects() {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targetId = showFeatured ? "featured" : "gallery-index";
+    document.getElementById(targetId)?.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }
+
   return (
     <div className="gallery">
-      {/* Top Navigation */}
-      <nav className="gallery-nav">
-        <div className="gallery-nav-left">
+      <nav className="gallery-nav" aria-label="主导航">
+        <Link to="/" className="gallery-nav-brand" aria-label="Acrelate UI Lab 首页">
+          <img
+            src={`${import.meta.env.BASE_URL}brand/icon-512.png`}
+            alt=""
+            className="gallery-nav-logo"
+          />
+          <span className="gallery-nav-wordmark">ACRELATE</span>
+          <span className="gallery-nav-brand-divider">/</span>
+          <span className="gallery-nav-brand-sub">UI LAB</span>
+        </Link>
+        <span className="gallery-nav-caption">Interface &amp; interaction studies</span>
+        <div className="gallery-nav-right">
           <a
             href="https://acrelate.github.io/"
-            className="gallery-nav-back"
+            className="gallery-nav-link gallery-nav-studio"
             target="_blank"
             rel="noreferrer"
           >
-            <ArrowLeft size={16} />
-            <span>ACRELATE</span>
+            Acrelate
+            <ArrowUpRight size={14} />
           </a>
-        </div>
-        <div className="gallery-nav-brand">
-          <img
-            src={`${import.meta.env.BASE_URL}brand/icon-512.png`}
-            alt="AL Logo"
-            className="gallery-nav-logo"
-          />
-          <span className="gallery-nav-brand-divider">/</span>
-          <span className="gallery-nav-brand-sub">UI LAB</span>
-        </div>
-        <div className="gallery-nav-right">
           <button
             className="gallery-nav-search"
             onClick={() => setSearchOpen(!searchOpen)}
@@ -99,108 +107,146 @@ export function Gallery() {
             aria-expanded={searchOpen}
             aria-controls="gallery-search"
           >
-            <Search size={18} />
+            <Search size={17} />
             <span>Search</span>
           </button>
           <a
             href="https://github.com/Acrelate/Acrelate-UI-Lab"
-            className="gallery-nav-link"
+            className="gallery-nav-link gallery-nav-github"
             target="_blank"
             rel="noreferrer"
           >
-            GitHub
+            <span>GitHub</span>
             <ArrowUpRight size={14} />
           </a>
         </div>
       </nav>
 
-      {/* Hero Title */}
-      <header className="gallery-hero">
-        <span className="gallery-hero-eyebrow">Acrelate UI Lab</span>
-        <h1>Interfaces. Experiments.<br />Experiences.</h1>
-        <p>UI 设计、SaaS 界面、3D 场景、WebGL、创意网页</p>
-      </header>
-
-      {/* Search Bar (toggleable) */}
-      {searchOpen && (
-        <div className="gallery-search-bar" id="gallery-search">
-          <div className="gallery-search-input">
-            <Search size={18} />
-            <input
-              type="search"
-              placeholder="搜索作品、标签…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              autoFocus
-              aria-label="搜索作品"
-            />
-            {query && (
-              <button onClick={() => setQuery("")} aria-label="清除搜索">
-                <X size={16} />
-              </button>
-            )}
+      <main className="gallery-content">
+        <header className="gallery-hero">
+          <div className="gallery-hero-heading">
+            <span className="gallery-hero-eyebrow">Acrelate UI Lab · Interface &amp; interaction index</span>
+            <h1>
+              Interfaces,<br />
+              <span>in the open.</span>
+            </h1>
           </div>
+          <div className="gallery-hero-aside">
+            <span className="gallery-hero-index">
+              {String(catalog.length).padStart(3, "0")} / Published studies
+            </span>
+            <p>
+              从界面组件到交互实验。这里收录可查看源码、可实际操作、持续打磨的网页作品。
+            </p>
+            <button type="button" className="gallery-hero-scroll" onClick={scrollToProjects}>
+              {showFeatured ? "浏览精选" : "查看结果"}
+              <ArrowDown size={16} />
+            </button>
+          </div>
+        </header>
+
+        {searchOpen && (
+          <div className="gallery-search-bar" id="gallery-search">
+            <div className="gallery-search-input">
+              <Search size={18} />
+              <input
+                type="search"
+                placeholder="搜索作品、标签或技术…"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                autoFocus
+                aria-label="搜索作品"
+              />
+              {query && (
+                <button onClick={() => setQuery("")} aria-label="清除搜索">
+                  <X size={16} />
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        <div className="gallery-categories" role="group" aria-label="作品分类">
+          {visibleCategories.map((item) => (
+            <button
+              key={item.value}
+              className={`gallery-category-pill ${category === item.value ? "active" : ""}`}
+              onClick={() => setCategory(item.value)}
+              aria-pressed={category === item.value}
+            >
+              {item.label}
+              <span className="gallery-category-count">{counts[item.value]}</span>
+            </button>
+          ))}
+          {hasFilters && (
+            <button
+              className="gallery-filter-clear"
+              onClick={clearFilters}
+              aria-label="清除所有筛选"
+            >
+              <X size={15} />
+              <span>Reset</span>
+            </button>
+          )}
         </div>
-      )}
 
-      {/* Category Pills */}
-      <div className="gallery-categories" role="group" aria-label="作品分类">
-        {categories.map((c) => (
-          <button
-            key={c.value}
-            className={`gallery-category-pill ${category === c.value ? "active" : ""}`}
-            onClick={() => setCategory(c.value)}
-            aria-pressed={category === c.value}
-          >
-            {c.label}
-            <span className="gallery-category-count">{counts[c.value]}</span>
-          </button>
-        ))}
-        {hasFilters && (
-          <button
-            className="gallery-filter-clear"
-            onClick={clearFilters}
-            aria-label="清除所有筛选"
-          >
-            <X size={14} />
-          </button>
-        )}
-      </div>
+        {showFeatured && <FeaturedHero item={featured} />}
 
-      {/* Featured Section */}
-      {showFeatured && <FeaturedHero item={featured} />}
-
-      {/* Project Grid */}
-      <main className="gallery-grid" aria-label="作品列表">
-        <p className="sr-only" role="status" aria-live="polite">
-          {filteredItems.length} 个作品
-        </p>
-        {gridItems.length > 0 ? (
-          gridItems.map((item) => <ProjectCard key={item.id} item={item} />)
-        ) : (
-          <div className="gallery-empty">
-            <p>没有找到符合条件的作品</p>
-            {hasFilters && (
-              <button className="gallery-empty-clear" onClick={clearFilters}>
-                清除筛选
-              </button>
+        <section className="gallery-index" id="gallery-index" aria-labelledby="gallery-index-title">
+          <div className="gallery-index-heading">
+            <h2 id="gallery-index-title">
+              <span>{showFeatured ? "02" : "01"} /</span> Published index
+            </h2>
+            <span>{String(filteredItems.length).padStart(2, "0")} entries</span>
+          </div>
+          <div className="gallery-grid">
+            <p className="sr-only" role="status" aria-live="polite">
+              {filteredItems.length} 个作品
+            </p>
+            {gridItems.length > 0 ? (
+              gridItems.map((item) => <ProjectCard key={item.id} item={item} />)
+            ) : (
+              <div className="gallery-empty">
+                <p>没有找到符合条件的作品</p>
+                {hasFilters && (
+                  <button className="gallery-empty-clear" onClick={clearFilters}>
+                    清除筛选
+                  </button>
+                )}
+              </div>
             )}
           </div>
-        )}
+        </section>
       </main>
 
-      {/* Footer */}
       <footer className="gallery-footer">
-        <div className="gallery-footer-brand">
-          <img
-            src={`${import.meta.env.BASE_URL}brand/icon-512.png`}
-            alt="AL Logo"
-            className="gallery-footer-logo"
-          />
-          <span>/</span>
-          <span>UI LAB</span>
+        <div className="gallery-footer-main">
+          <div className="gallery-footer-brand">
+            <img
+              src={`${import.meta.env.BASE_URL}brand/icon-512.png`}
+              alt=""
+              className="gallery-footer-logo"
+            />
+            <span>/</span>
+            <span>UI LAB</span>
+          </div>
+          <p>A curated index of interface &amp; creative interactive studies.</p>
         </div>
-        <p>A curated collection of web UI & creative interactive experiences</p>
+        <div className="gallery-footer-links">
+          <a href="https://acrelate.github.io/" target="_blank" rel="noreferrer">
+            Acrelate <ArrowUpRight size={14} />
+          </a>
+          <a
+            href="https://github.com/Acrelate/Acrelate-UI-Lab"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub <ArrowUpRight size={14} />
+          </a>
+          <a href={`${import.meta.env.BASE_URL}licenses/`} target="_blank" rel="noreferrer">
+            Licenses <ArrowUpRight size={14} />
+          </a>
+        </div>
         <p className="gallery-footer-credit">Built and curated by Acrelate</p>
       </footer>
     </div>

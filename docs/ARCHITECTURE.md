@@ -67,8 +67,8 @@ project.json
 
 ## 后续阶段
 
-1. 完成首个 Home / Featured 视觉切片并评审。
-2. 在评审后实现 Explore、Project Detail、About 和 Footer。
+1. 首个 Home / Featured 视觉切片已实现，等待视觉评审。
+2. 评审通过后实现 Explore、Project Detail、About 和 Footer 的完整信息架构。
 3. 增加不同类别、来源与授权清晰的优秀作品。
 4. 完善错误路径、真实设备、性能和可访问性验证。
 5. 再单独处理 Acrelate 官网与 UI Lab 的双向整合，不引入 CMS 或自动同步设施。
