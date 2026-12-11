@@ -116,7 +116,10 @@ body.ready .hero-content {
   align-items: center;
   justify-content: center;
   padding: 0.9rem 1.75rem;
+  border: 0;
   border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
@@ -125,6 +128,11 @@ body.ready .hero-content {
 
 .hero-button:hover {
   transform: translateY(-2px);
+}
+
+.hero-button:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 4px;
 }
 
 .hero-button-primary {

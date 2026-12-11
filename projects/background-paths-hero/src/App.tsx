@@ -12,9 +12,14 @@ type Theme = "light" | "dark";
 function getInitialTheme(): Theme {
     if (typeof window === "undefined")
         return "dark";
-    const stored = window.localStorage.getItem("bg-paths-theme");
-    if (stored === "light" || stored === "dark")
-        return stored;
+    try {
+        const stored = window.localStorage.getItem("bg-paths-theme");
+        if (stored === "light" || stored === "dark")
+            return stored;
+    }
+    catch {
+        // Sandboxed previews may deny storage; the in-memory theme still works.
+    }
     return "dark";
 }
 function useTheme(): [
@@ -26,7 +31,12 @@ function useTheme(): [
     useEffect(() => {
         const root = document.documentElement;
         root.classList.toggle("dark", theme === "dark");
-        window.localStorage.setItem("bg-paths-theme", theme);
+        try {
+            window.localStorage.setItem("bg-paths-theme", theme);
+        }
+        catch {
+            // Persistence is optional when the preview has an opaque origin.
+        }
     }, [theme]);
     const toggle = useCallback(() => {
         const root = document.documentElement;

@@ -2,59 +2,73 @@
 
 ## 当前阶段
 
-当前仓库已完成基础目录和元数据规范。下一步先验证保留作品，再实现 Gallery + Preview 最小闭环。完整主站和部署流水线尚未实现。
+仓库为 Public，Gallery + Independent Preview、CI 和 GitHub Pages 已实现。当前内容只有两个 Published Hero；独立 Explore、Project Detail、About 和更完整的视觉重设计仍属于后续工作。
 
 ## 产品定位
 
-Acrelate UI Lab 是一个以独立作品为核心的网页 UI 与创意交互实验室，涵盖 UI 组件、SaaS 界面、Hero、Landing Page、完整 Web 应用和 Creative Web。
+Acrelate UI Lab 是以独立作品为核心的网页 UI 与创意交互实验室，涵盖 UI 组件、SaaS 界面、Hero、Landing Page、Web 应用和 Creative Web。
 
-参考网站分析见 [REFERENCE-ANALYSIS.md](./REFERENCE-ANALYSIS.md)。
+## 当前数据与构建链路
 
-## 目标架构
+```text
+project.json
+  → Ajv JSON Schema + 文件系统校验
+  → 生成 published Catalog
+  → workspace 一次性安装依赖
+  → 仅构建 published Demo（先清理各项目旧 dist）
+  → Showcase TypeScript / Vite 构建
+  → 校验 dist 项目集合、入口、HTML/CSS/静态 JS import 与 Markdown 本地链接
+  → GitHub Pages
+```
 
-项目元数据 -> 校验脚本 -> Catalog 生成 -> Showcase Gallery -> Project Detail -> Independent Preview -> 独立 Demo 构建产物。
+`draft` 和 `archived` 不进入 Catalog，也不复制到 `public/demos/`、`public/projects/` 或最终 Pages 产物。`UNLICENSED` 不能被标记为 `published`。
 
 ## 三个核心部分
 
 ### 1. UI Components Lab
 
-收录可复用或可配置的界面组件和交互动效，例如 Hero、SVG 动画、按钮、卡片和导航。组件类作品应提供 live preview、关键参数和源码入口。
+收录可复用或可配置的界面组件和交互动效。组件作品提供 Live Preview、源码、真实操作和必要的参数或状态说明。
 
 ### 2. Creative Web Lab
 
-收录完整创意网页实验，例如 Three.js 场景、WebGL/GLSL Shader、粒子、流体、滚动叙事和沉浸式品牌体验。重型实验采用独立项目和按需加载，不在 Gallery 首屏同时启动。
+收录 Three.js、WebGL/GLSL、粒子、流体和沉浸式网页实验。重型实验采用独立项目、静态 Gallery 封面和用户主动启动，不在列表中同时运行。
 
 ### 3. Showcase Gallery
 
-统一发现和浏览所有作品，负责分类、搜索、精选、项目详情和 Preview 外壳。Showcase 不直接导入各作品源码，而是消费生成的 Catalog，并通过独立 URL / iframe 加载 Demo。
+当前路由为 Gallery、`/preview/:id` 和 404。Showcase 消费 Catalog，不直接导入作品源码。未来的 Project Detail 只展示有元数据或项目文档依据的信息。
 
 ## 边界原则
 
-- projects/：每个作品独立维护源码、依赖、运行说明和资源。
-- apps/showcase/：展示主站，只消费生成的 Catalog。
-- packages/：目前不创建共享包；有明确复用需求后再添加。
-- schemas/：定义作品元数据结构。
-- scripts/：只放仓库级校验和生成脚本。
-- docs/：维护架构、作品规范、参考来源和授权规则。
+- `projects/`：作品独立维护源码、依赖、README、LICENSE 和资源。
+- `apps/showcase/`：只负责索引、展示与 Preview 外壳。
+- `schemas/`：定义元数据、来源和 Preview 信任策略。
+- `scripts/`：仓库级校验、Catalog、Demo 构建和产物验证。
+- `packages/`：没有真实复用需求时不创建。
+- 生成物必须被 `.gitignore` 排除，并在每次 Demo 构建前清理。
 
-## Gallery 与 Preview 约束
+## Preview 约束
 
-- Gallery 卡片优先使用静态封面，不在列表中启动 WebGL 或大型动画。
-- Preview 支持作品说明、技术栈、来源、许可证、源码入口和独立 Demo URL。
-- 视口切换改变预览容器尺寸，不宣称等同真实设备模拟。
-- 支持全屏和新标签页打开。
-- 对不可信或社区贡献 Demo 使用严格 iframe sandbox；按需开放最少权限。
-- 对高资源消耗作品采用用户主动启动或点击后加载。
-- 尊重减少动态效果偏好，并对 WebGL 不可用提供清晰提示。
+- 默认 `isolated` sandbox 只开放 `allow-scripts`，弹窗等能力按项目声明。
+- `trusted` 会增加 `allow-same-origin`，不能被视为不可信代码的安全边界。
+- 同源模块脚本在 opaque origin 下需要 CORS；Demo 不得假设 localStorage 一定可用。
+- 状态模型为 `idle / loading / loaded / error`；项目 ID 改变时重置，Retry 创建新的 iframe 加载周期。
+- 视口按钮暴露 `aria-pressed`，加载与错误状态可被辅助技术感知。
+- 全屏失败显示说明，不再静默吞掉异常。
+- 移动端先显示画布，再显示项目信息；固定视口宽度必须受容器最大宽度约束。
+- Gallery 与 Preview 都提供可见焦点和 reduced-motion 行为。
+
+## 测试与部署
+
+- 根目录 `pnpm test` 运行公共 CLI/产物测试、Showcase 组件测试和 HOMELINK 单元测试。
+- `verify-build.mjs` 阻止额外 Draft 目录、缺失入口、缺失 HTML/CSS/静态 JS import 资源和错误 Git Bash base 路径进入发布产物；动态运行时请求仍需浏览器验证。
+- CI 在构建前运行测试。
+- Pages 写权限只授予部署 job，构建 job 仅有只读权限。
+- 每次发布仍需进行实际浏览器验证；成功构建不等于视觉或交互验收。
 
 ## 后续阶段
 
-1. Phase 0：清理旧结构、盘点保留作品、明确元数据与版权规则。
-2. Phase 1：实现 Showcase Gallery 和 Preview 最小闭环。
-3. Phase 2：收录并验证不同技术栈作品，完善项目自动发现、构建和静态产物汇总。
-4. Phase 3：建立 CI 与 Pages 部署。
-5. Phase 4：完善外部贡献流程与开源发布准备。
-
-## 部署注意事项
-
-仓库当前为 Private。是否能使用 GitHub Pages 取决于组织套餐与仓库可见性。未确认条件前不创建会误导用户的自动部署工作流，也不修改仓库可见性。
+1. 完成首个 Home / Featured 视觉切片并评审。
+2. 在评审后实现 Explore、Project Detail、About 和 Footer。
+3. 增加不同类别、来源与授权清晰的优秀作品。
+4. 完善错误路径、真实设备、性能和可访问性验证。
+5. 再单独处理 Acrelate 官网与 UI Lab 的双向整合，不引入 CMS 或自动同步设施。

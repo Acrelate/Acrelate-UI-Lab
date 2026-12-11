@@ -10,5 +10,11 @@
   "status": "draft",
   "responsive": true,
   "theme": ["light"],
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "source": {
+    "repository": "https://github.com/Acrelate/Acrelate-UI-Lab/tree/main/projects/interactive-home-homelink"
+  },
+  "preview": {
+    "trust": "isolated"
+  }
 }

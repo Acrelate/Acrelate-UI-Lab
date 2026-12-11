@@ -10,6 +10,7 @@ dist/
 # Generated artifacts
 apps/showcase/src/generated/catalog.json
 apps/showcase/public/demos/
+apps/showcase/public/projects/
 
 # Local env files
 .env
