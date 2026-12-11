@@ -12,6 +12,14 @@
 
 新作品在正式收录前应先确认来源、授权、运行方式和维护价值。例如 `rishabdesigns/vive` 因其自定义限制性许可证（禁止复制与再发布）不予收录，仅作研究参考。
 
+内容策略以原创为主；也可以改编固定上游提交的 MIT 来源，但必须保留原许可证与署名，并说明改编范围。当前优先补充为空的分类：SaaS Dashboard、Landing Page、Web Applications 和 Interactions。
+
+作品 README 会渲染在 Project Detail 页：
+
+- 相对链接与相对图片按发布目录 `/projects/<id>/` 解析；只有 README、LICENSE、THIRD_PARTY_NOTICES 和缩略图会被发布，指向其他本地文件的引用无法在站点上打开（`verify-build` 会在构建期拦下缺失的链接）。
+- 标题在页面内整体降一级，README 自己的一级标题不会与页面标题冲突。
+- 页内锚点保持原样，由页面接管滚动，不依赖 HashRouter。
+
 ## 新增作品
 
 1. 在 `projects/` 下创建独立目录，使用 kebab-case 命名。
@@ -46,6 +54,22 @@ pnpm build:showcase
 - 标注实验性质、已知限制和运行要求。
 - isolated Preview 中应处理存储不可用和模块脚本 CORS 要求。
 - 检查键盘、可见焦点、移动布局和 reduced-motion。
+
+## 修改 Showcase
+
+- 文案：导航、筛选、按钮等功能性文案写入 `apps/showcase/src/i18n/index.tsx`。`zh` 是键的唯一定义处，`en` 必须逐键覆盖（类型检查会拦下遗漏）。版式小标（如 `01 / Featured study`）是品牌固定的英文编辑层，不进字典。
+- 可访问名称：相邻的文本节点之间留一个空格文本节点，否则读屏器会把「标签」和计数念成一个词（`hero2`）。flex 布局下空格不产生可见间隙。
+- 隐藏元素：全局样式给不少元素显式设置了 `display`，会盖过 `hidden` 属性；`index.css` 已用 `[hidden] { display: none !important; }` 兜底，新增样式不要绕开它。
+- 作品入口：卡片主体与精选区进入 Project Detail，Live Preview 是并列的第二个入口。两个链接不能互相嵌套（无效 HTML，键盘与读屏器也无法分别到达）；`ProjectCard.test.tsx`、`FeaturedHero.test.tsx`、`Gallery.test.tsx` 与 `ExplorePage.test.tsx` 对这一点各有断言，新增入口时保持并列并补充断言。
+- 纯逻辑放在 `apps/showcase/src/lib/`，配合 `.test.ts` 覆盖；页面组件的测试与被测页面同目录。
+- 运行 Showcase 测试与类型检查：
+
+```bash
+pnpm --filter acrelate-ui-lab-showcase test
+pnpm --filter acrelate-ui-lab-showcase exec tsc --noEmit
+```
+
+- jsdom 不做样式计算，折叠、覆盖与布局问题只能在浏览器里发现；提交前至少在桌面与手机视口宽度各检查一遍。
 
 ## Pull Request
 

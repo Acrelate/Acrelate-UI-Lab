@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-仓库为 Public，Gallery + Independent Preview、CI 和 GitHub Pages 已实现。当前内容只有两个 Published Hero；独立 Explore、Project Detail、About 和更完整的视觉重设计仍属于后续工作。
+仓库为 Public，完整的信息架构（Home、Explore、Project Detail、About、Preview）、CI 和 GitHub Pages 已实现，共 4 个 Published 作品。内容多样性、真实设备与读屏器验证、以及与 Acrelate 官网的整合仍属于后续工作。
 
 ## 产品定位
 
@@ -35,7 +35,45 @@ project.json
 
 ### 3. Showcase Gallery
 
-当前路由为 Gallery、`/preview/:id` 和 404。Showcase 消费 Catalog，不直接导入作品源码。未来的 Project Detail 只展示有元数据或项目文档依据的信息。
+路由使用 HashRouter，无需为 GitHub Pages 额外提供 404 回退：
+
+| 路由 | 页面 | 加载方式 |
+| --- | --- | --- |
+| `/` | Home：精选作品、分类索引行、探索入口 | 首屏 |
+| `/explore` | 全量索引，筛选条件写入 URL | 按路由分包 |
+| `/projects/:id` | Project Detail：元数据、README、相关作品 | 按路由分包 |
+| `/about` | 使命、收录与授权方法、统计 | 按路由分包 |
+| `/preview/:id` | 独立 Preview | 首屏 |
+| 其他 | 404 | 首屏 |
+
+Showcase 只消费 Catalog，不直接导入作品源码。Project Detail 只展示有元数据或项目文档依据的信息：README 来自发布目录中的原始 Markdown，渲染前净化并把相对链接解析到 `/projects/<id>/`。
+
+### 动线与入口
+
+- 首页精选区与 Home / Explore 的卡片主体进入 Project Detail；Live Preview 是同一张卡片上并列的第二个入口。链接之间不互相嵌套（嵌套的 `<a>` 是无效 HTML，键盘与读屏器也无法分别到达）。
+- 精选区用 “View study” 的 `::after` 铺满整块图文作为点击层，Live Preview 以 `position: relative; z-index: 1` 抬在其上。
+- 横排与紧凑卡片用 `flex-wrap` 决定 Live Preview 的位置：主体放得下（约 704px）时在行尾，否则换到下一行右对齐。基准用像素而非 rem，避免流式根字号让阈值随视口漂移。
+- Project Detail 是索引页的首要去向，`App.tsx` 在浏览器空闲时预取它的分包（`lib/idle.ts`，无 `requestIdleCallback` 时退化为延时）。
+
+### 目录约定
+
+```text
+apps/showcase/src/
+├── lib/          # 纯逻辑：catalog 查询、README 渲染、探索状态、路由滚动管理、空闲调度
+├── i18n/         # 双语字典与 Context（zh 为键的唯一定义处，en 逐键覆盖）
+├── hooks/        # usePageMeta、usePageReady、useRevealOnScroll
+├── components/   # 页面外壳（SiteNav / SiteFooter / SkipLink）与 Gallery、Preview
+├── pages/        # Explore、Project Detail、About
+└── styles/       # 各页面样式；共用令牌与 primitives 在 index.css
+```
+
+### 路由滚动与焦点
+
+路由器只为它自己创建的历史条目分配唯一 key；首次加载和用户手动输入的地址 key 恒为 `default`。`lib/navigation.ts` 给这类条目写入独立标记后再记录滚动位置，因此：
+
+- 进入新路径（含手动输入的地址）回到顶部，页面挂载后把焦点移到主内容。
+- 前进 / 后退恢复离开该条目时的位置。
+- 原地替换（筛选条件写入 URL）不改变滚动位置与焦点。
 
 ## 边界原则
 
@@ -56,10 +94,13 @@ project.json
 - 全屏失败显示说明，不再静默吞掉异常。
 - 移动端先显示画布，再显示项目信息；固定视口宽度必须受容器最大宽度约束。
 - Gallery 与 Preview 都提供可见焦点和 reduced-motion 行为。
+- 所有内容页提供跳到主内容的 skip link；README 内的页内锚点不改写 `location.hash`，避免被 HashRouter 当作路由跳转。
+- 分享摘要：`index.html` 内置站点级 Open Graph 标签；`usePageMeta` 在路由切换时更新标题与摘要，不执行脚本的爬虫看不到逐路由内容。
 
 ## 测试与部署
 
-- 根目录 `pnpm test` 运行公共 CLI/产物测试、Showcase 组件测试和 HOMELINK 单元测试。
+- 根目录 `pnpm test` 运行公共 CLI/产物测试、Showcase 测试和 HOMELINK 单元测试。
+- Showcase 测试覆盖 Preview 的加载状态机与 sandbox、路由滚动管理、Catalog 查询、README 渲染、探索状态与页面筛选，以及卡片 / 精选区 / 首页 / 探索页的详情与 Live Preview 双入口。
 - `verify-build.mjs` 阻止额外 Draft 目录、缺失入口、缺失 HTML/CSS/静态 JS import 资源和错误 Git Bash base 路径进入发布产物；动态运行时请求仍需浏览器验证。
 - CI 在构建前运行测试。
 - Pages 写权限只授予部署 job，构建 job 仅有只读权限。
@@ -67,8 +108,7 @@ project.json
 
 ## 后续阶段
 
-1. 首个 Home / Featured 视觉切片已实现，等待视觉评审。
-2. 评审通过后实现 Explore、Project Detail、About 和 Footer 的完整信息架构。
-3. 增加不同类别、来源与授权清晰的优秀作品。
-4. 完善错误路径、真实设备、性能和可访问性验证。
-5. 再单独处理 Acrelate 官网与 UI Lab 的双向整合，不引入 CMS 或自动同步设施。
+1. 增加不同类别、来源与授权清晰的优秀作品（原创为主，可引入固定上游提交的 MIT 来源），填补为空的分类。
+2. 在真实设备、Safari / Firefox 与读屏器上验证布局、动效和焦点管理。
+3. 完善错误路径与性能验证。
+4. 再单独处理 Acrelate 官网与 UI Lab 的双向整合，不引入 CMS 或自动同步设施。

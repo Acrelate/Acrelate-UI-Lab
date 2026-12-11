@@ -21,20 +21,31 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 实验室。作品保�
 已实现：
 
 - React + TypeScript + Vite 的 Gallery 与独立 Preview。
-- 首个暖白编辑式 Home / Featured 视觉切片，使用 Geist、Inter、JetBrains Mono 品牌字体；OFL 许可随站点发布。
+- 暖白编辑式 Home / Featured 视觉切片，使用 Geist、Inter、JetBrains Mono 品牌字体；OFL 许可随站点发布。
 - `project.json` + JSON Schema（Ajv）+ 文件系统校验。
 - 自动 Catalog、按发布状态筛选的 Demo 构建、最终 `dist` 完整性校验。
 - Preview 的桌面/平板/移动容器、全屏、新标签页、源码与上游来源链接。
 - Preview 的加载状态重置、超时错误、重试、显式 iframe sandbox 和移动布局。
 - CI 回归测试与 GitHub Pages 部署。
+- 完整信息架构：首页（精选 + 分类索引行）、`/explore`、`/projects/:id`、`/about`、`/preview/:id`；新页面按路由分包。
+- 统一动线「索引 → 详情 → 预览」：首页与探索页的卡片主体、精选区都进入作品详情，Live Preview 作为并列的第二个入口保留在卡片上；详情页分包在浏览器空闲时预取。
+- Explore 的分类 / 主题 / 标签 / 搜索 / 排序 / 视图筛选全部写入 URL，可分享、刷新后保留；窄屏下标签筛选默认收起。
+- Project Detail 展示元数据、来源、相关作品，并渲染作品 README（净化后注入，相对链接解析到发布目录）。
+- 中英双语：导航、筛选、按钮等功能性文案可切换并记住偏好；版式小标保持品牌固定的英文。
+- 路由切换的滚动恢复与焦点管理、跳到主内容的 skip link、页面过渡与滚动浮现动效（均尊重 reduced-motion）。
+- 分享摘要：`index.html` 内置站点级 Open Graph 标签与封面图，页面标题与摘要在路由切换时同步更新。
 
-规划中的 Explore、独立 Project Detail 和 About 尚未实现，不在本文中提前标记完成。
+尚未完成，不在本文中提前标记：
+
+- 内容多样性：仍只有 4 个已发布作品，SaaS、Dashboard、Landing Page、Web 应用和 Interactions 分类为空。
+- 逐路由的分享摘要：站点使用 HashRouter，不执行脚本的爬虫只能看到站点级摘要。
+- 真实设备、Safari / Firefox 与读屏器的实测；动效与布局目前只在桌面版 Chromium 的多种视口宽度下验证过。
 
 ## 仓库结构
 
 ```text
 Acrelate-UI-Lab/
-├── apps/showcase/             # Gallery + Preview 主站
+├── apps/showcase/             # Home + Explore + Project Detail + About + Preview 主站
 ├── projects/                  # 独立作品源码与 project.json
 ├── schemas/project.schema.json
 ├── scripts/
@@ -89,6 +100,7 @@ cmd /d /c "set BASE_URL=/Acrelate-UI-Lab/&& pnpm build:showcase"
 - isolated Demo 应将存储视为可选能力，在不可用时提供内存降级。
 - sandbox 中的 ES Module 需要 CORS；GitHub Pages 已提供相应响应头，本地 Vite dev/preview 也已配置。
 - 重型 Creative Web 作品由用户主动启动；加载超时后可重试或打开独立 Demo URL。
+- Project Detail 渲染作品 README 前一律经 DOMPurify 净化；README 内的相对链接按发布目录解析，缺失的本地引用由 `verify-build` 在构建期拦截。
 
 ## 项目收录方向
 

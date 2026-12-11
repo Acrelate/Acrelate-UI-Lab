@@ -1,31 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   AlertCircle,
   ArrowLeft,
   ExternalLink,
+  FileText,
   Maximize,
   Monitor,
-  Smartphone,
-  Tablet,
   Play,
   RotateCcw,
+  Smartphone,
+  Tablet,
 } from "lucide-react";
-import rawCatalog from "../generated/catalog.json";
-import type { CatalogItem } from "../types";
-
-const catalog = rawCatalog as unknown as CatalogItem[];
+import { categoryLabel, demoUrl, getById, isHeavyCategory, readmeUrl } from "../lib/catalog";
+import { usePageMeta } from "../hooks/usePageMeta";
+import { usePageReady } from "../hooks/usePageReady";
+import { useI18n } from "../i18n";
 import { NotFound } from "./NotFound";
-
-const categoryLabels: Record<string, string> = {
-  "ui-components": "UI 组件",
-  "saas-dashboard": "SaaS 面板",
-  "hero-sections": "Hero 首屏",
-  "landing-pages": "落地页",
-  "web-applications": "Web 应用",
-  interactions: "交互实验",
-  "creative-web": "创意 Web",
-};
+import { SkipLink } from "./SkipLink";
 
 type Viewport = "desktop" | "tablet" | "mobile";
 type LoadState = "idle" | "loading" | "loaded" | "error";
@@ -37,9 +29,9 @@ const viewportWidths: Record<Viewport, string> = {
 };
 
 const viewportOptions = [
-  { value: "desktop", label: "桌面视图", Icon: Monitor },
-  { value: "tablet", label: "平板视图", Icon: Tablet },
-  { value: "mobile", label: "移动视图", Icon: Smartphone },
+  { value: "desktop", label: "preview.viewportDesktop", Icon: Monitor },
+  { value: "tablet", label: "preview.viewportTablet", Icon: Tablet },
+  { value: "mobile", label: "preview.viewportMobile", Icon: Smartphone },
 ] as const;
 
 export function Preview() {
@@ -49,13 +41,11 @@ export function Preview() {
 }
 
 function PreviewContent({ id }: { id: string }) {
+  const { t, locale } = useI18n();
   const navigate = useNavigate();
   const iframeContainerRef = useRef<HTMLDivElement>(null);
-  const item = useMemo(
-    () => catalog.find((p) => p.id === id) as CatalogItem | undefined,
-    [id],
-  );
-  const isHeavy = item?.category === "creative-web";
+  const item = useMemo(() => getById(id), [id]);
+  const isHeavy = item ? isHeavyCategory(item.category) : false;
   const timeoutMs = item?.preview.timeoutMs ?? 15_000;
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [loadState, setLoadState] = useState<LoadState>(isHeavy ? "idle" : "loading");
@@ -63,10 +53,9 @@ function PreviewContent({ id }: { id: string }) {
   const [attempt, setAttempt] = useState(0);
   const [fullscreenError, setFullscreenError] = useState("");
 
-  const demoUrl = useMemo(() => {
-    const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-    return `${base}/demos/${id}/index.html`;
-  }, [id]);
+  const demoUrlValue = useMemo(() => (item ? demoUrl(item) : ""), [item]);
+  usePageMeta({ title: item ? item.title : t("notfound.title"), description: item?.description });
+  usePageReady();
 
   const sandbox = useMemo(() => {
     const flags = ["allow-scripts"];
@@ -93,8 +82,15 @@ function PreviewContent({ id }: { id: string }) {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await el.requestFullscreen();
     } catch {
-      setFullscreenError("当前浏览器无法进入全屏，请使用新标签页打开 Demo。");
+      setFullscreenError(t("preview.fullscreenError"));
     }
+  };
+
+  // 站内进入时后退一步即可恢复来源页的滚动位置；直接打开本页则回到 Gallery
+  const historyIndex = window.history.state?.idx;
+  const goBack = () => {
+    if (typeof historyIndex === "number" && historyIndex > 0) navigate(-1);
+    else navigate("/");
   };
 
   const startLoading = () => {
@@ -108,86 +104,92 @@ function PreviewContent({ id }: { id: string }) {
   };
 
   return (
-    <div className="preview">
+    <div className="page-surface preview">
+      <SkipLink />
       <header className="preview-header">
-        <button
-          type="button"
-          className="preview-back"
-          onClick={() => navigate("/")}
-          aria-label="返回 Gallery"
-        >
-          <ArrowLeft size={18} />
-          返回
+        <button type="button" className="preview-back" onClick={goBack} aria-label={t("preview.back")}>
+          <ArrowLeft size={18} aria-hidden="true" />
+          <span>{t("preview.back")}</span>
         </button>
         <div className="preview-title">
           <h1>{item.title}</h1>
-          <span>{categoryLabels[item.category] ?? item.category}</span>
+          <span>{categoryLabel(item.category, locale)}</span>
         </div>
         <div className="preview-actions">
+          <Link
+            to={`/projects/${item.id}`}
+            className="preview-action preview-action-primary"
+            aria-label={t("preview.detailAria")}
+          >
+            <FileText size={18} aria-hidden="true" />
+            <span>{t("preview.detail")}</span>
+          </Link>
           <a
-            href={demoUrl}
+            href={demoUrlValue}
             target="_blank"
             rel="noreferrer"
             className="preview-action"
-            aria-label="在新标签页打开 Demo"
+            aria-label={t("preview.newTabAria")}
           >
-            <ExternalLink size={18} />
-            <span>新标签页</span>
+            <ExternalLink size={18} aria-hidden="true" />
+            <span>{t("preview.newTab")}</span>
           </a>
           <button
             type="button"
             className="preview-action"
             onClick={handleFullscreen}
-            aria-label="全屏预览"
+            aria-label={t("preview.fullscreenAria")}
           >
-            <Maximize size={18} />
-            <span>全屏</span>
+            <Maximize size={18} aria-hidden="true" />
+            <span>{t("preview.fullscreen")}</span>
           </button>
         </div>
       </header>
 
-      <main className="preview-main">
-        <aside className="preview-sidebar" aria-label="项目信息">
+      <main id="main-content" tabIndex={-1} className="preview-main">
+        <aside className="preview-sidebar" aria-label={t("preview.projectInfo")}>
           <p className="preview-description">{item.description}</p>
 
           <div className="preview-section">
-            <h2>技术栈</h2>
-            <div className="preview-tags">
+            <h2>{t("preview.tech")}</h2>
+            <ul className="preview-tags">
               {item.technologies.map((tech) => (
-                <span key={tech} className="preview-tag">
+                <li key={tech} className="preview-tag">
                   {tech}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           <div className="preview-section">
-            <h2>标签</h2>
-            <div className="preview-tags">
+            <h2>{t("preview.tags")}</h2>
+            <ul className="preview-tags">
               {item.tags.map((tag) => (
-                <span key={tag} className="preview-tag preview-tag-muted">
+                <li key={tag} className="preview-tag preview-tag-muted">
                   {tag}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           <div className="preview-section">
-            <h2>元数据</h2>
+            <h2>{t("preview.meta")}</h2>
             <dl className="preview-meta">
-              <dt>响应式</dt>
-              <dd>{item.responsive ? "是" : "否"}</dd>
-              <dt>主题</dt>
+              <dt>{t("preview.responsive")}</dt>
+              <dd>{item.responsive ? t("preview.yes") : t("preview.no")}</dd>
+              <dt>{t("preview.theme")}</dt>
               <dd>{item.theme.join(" / ")}</dd>
-              <dt>许可证</dt>
+              <dt>{t("preview.license")}</dt>
               <dd>{item.license}</dd>
-              <dt>隔离策略</dt>
-              <dd>{item.preview.trust === "isolated" ? "独立源" : "受信任同源"}</dd>
+              <dt>{t("preview.trust")}</dt>
+              <dd>
+                {item.preview.trust === "isolated" ? t("card.trustIsolated") : t("card.trustTrusted")}
+              </dd>
             </dl>
           </div>
 
           <div className="preview-section">
-            <h2>来源与文件</h2>
+            <h2>{t("preview.sources")}</h2>
             <div className="preview-source-links">
               <a
                 href={item.source.repository}
@@ -195,7 +197,7 @@ function PreviewContent({ id }: { id: string }) {
                 rel="noreferrer"
                 className="preview-readme"
               >
-                查看项目源码
+                {t("preview.viewSource")}
               </a>
               {item.source.upstream && (
                 <a
@@ -204,40 +206,38 @@ function PreviewContent({ id }: { id: string }) {
                   rel="noreferrer"
                   className="preview-readme"
                 >
-                  {item.source.upstreamLabel ?? "查看原始来源"}
+                  {item.source.upstreamLabel ?? t("preview.viewOriginal")}
                 </a>
               )}
               <a
-                href={`${import.meta.env.BASE_URL}projects/${item.id}/README.md`}
+                href={readmeUrl(item)}
                 target="_blank"
                 rel="noreferrer"
                 className="preview-readme"
               >
-                查看项目 README
+                {t("preview.viewReadme")}
               </a>
             </div>
           </div>
         </aside>
 
-        <section className="preview-stage" aria-label="Demo 预览">
+        <section className="preview-stage" aria-label={t("preview.stage")}>
           <div className="preview-toolbar">
-            <div className="preview-viewports" role="group" aria-label="视口尺寸">
+            <div className="preview-viewports" role="group" aria-label={t("preview.viewport")}>
               {viewportOptions.map(({ value, label, Icon }) => (
                 <button
                   type="button"
                   key={value}
                   className={viewport === value ? "active" : ""}
                   onClick={() => setViewport(value)}
-                  aria-label={label}
+                  aria-label={t(label)}
                   aria-pressed={viewport === value}
                 >
-                  <Icon size={18} />
+                  <Icon size={18} aria-hidden="true" />
                 </button>
               ))}
             </div>
-            <span className="preview-hint">
-              视口切换仅改变容器尺寸，不等同真实设备模拟
-            </span>
+            <span className="preview-hint">{t("preview.hint")}</span>
             {fullscreenError && (
               <span className="preview-fullscreen-error" role="status">
                 {fullscreenError}
@@ -251,20 +251,16 @@ function PreviewContent({ id }: { id: string }) {
             aria-busy={loadState === "loading"}
           >
             {isHeavy && !clickedToLoad ? (
-              <button
-                type="button"
-                className="preview-load-overlay"
-                onClick={startLoading}
-              >
-                <Play size={40} />
-                <span>点击加载 Demo</span>
-                <small>该作品包含 WebGL / 重型动画，按需启动</small>
+              <button type="button" className="preview-load-overlay" onClick={startLoading}>
+                <Play size={40} aria-hidden="true" />
+                <span>{t("preview.clickToLoad")}</span>
+                <small>{t("preview.heavyNote")}</small>
               </button>
             ) : (
               <iframe
                 key={`${item.id}:${attempt}`}
-                src={demoUrl}
-                title={`${item.title} 预览`}
+                src={demoUrlValue}
+                title={`${item.title} ${t("preview.frameTitle")}`}
                 onLoad={() => setLoadState("loaded")}
                 onError={() => setLoadState("error")}
                 style={{
@@ -279,21 +275,21 @@ function PreviewContent({ id }: { id: string }) {
             )}
             {loadState === "loading" && (
               <div className="preview-loading" role="status">
-                <span>正在加载 Demo…</span>
+                <span>{t("preview.loading")}</span>
               </div>
             )}
             {loadState === "error" && (
               <div className="preview-error" role="alert">
-                <AlertCircle size={32} />
-                <h2>Demo 加载失败</h2>
-                <p>加载超时或资源不可用。请重试，或在新标签页打开。</p>
+                <AlertCircle size={32} aria-hidden="true" />
+                <h2>{t("preview.loadFailed")}</h2>
+                <p>{t("preview.loadFailedBody")}</p>
                 <div className="preview-error-actions">
-                  <button type="button" onClick={retry} aria-label="重试加载">
-                    <RotateCcw size={16} />
-                    重试
+                  <button type="button" onClick={retry} aria-label={t("preview.retryAria")}>
+                    <RotateCcw size={16} aria-hidden="true" />
+                    {t("preview.retry")}
                   </button>
-                  <a href={demoUrl} target="_blank" rel="noreferrer">
-                    在新标签页打开
+                  <a href={demoUrlValue} target="_blank" rel="noreferrer">
+                    {t("preview.openInTab")}
                   </a>
                 </div>
               </div>

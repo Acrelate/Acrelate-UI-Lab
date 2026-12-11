@@ -1,0 +1,54 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { createMemoryRouter, RouterProvider } from "react-router-dom";
+import { expect, test } from "vitest";
+import { catalog } from "../lib/catalog";
+import { Gallery } from "./Gallery";
+import { I18nProvider } from "../i18n";
+
+function renderHome() {
+  const router = createMemoryRouter(
+    [
+      { path: "/", element: <I18nProvider><Gallery /></I18nProvider> },
+      { path: "/projects/:id", element: <div>project detail</div> },
+      { path: "/preview/:id", element: <div>preview</div> },
+    ],
+    { initialEntries: ["/"] },
+  );
+  render(<RouterProvider router={router} />);
+  return router;
+}
+
+test("home leads to the detail page of the featured work and of every indexed work", () => {
+  renderHome();
+  for (const item of catalog) {
+    const detail = screen.getByRole("link", { name: `${item.title}：查看作品详情` });
+    expect(detail.getAttribute("href")).toBe(`/projects/${item.id}`);
+    const preview = screen.getByRole("link", { name: `${item.title}：打开 Live Preview` });
+    expect(preview.getAttribute("href")).toBe(`/preview/${item.id}`);
+  }
+  // 链接互相嵌套是无效 HTML，键盘与读屏器也无法分别到达两个入口
+  expect(document.querySelectorAll("a a")).toHaveLength(0);
+});
+
+test("activating a work card opens the project detail page", async () => {
+  const user = userEvent.setup();
+  const router = renderHome();
+  const item = catalog[0];
+
+  await user.click(screen.getByRole("link", { name: `${item.title}：查看作品详情` }));
+
+  expect(router.state.location.pathname).toBe(`/projects/${item.id}`);
+  expect(screen.getByText("project detail")).toBeTruthy();
+});
+
+test("the Live Preview link on a card opens the preview page instead", async () => {
+  const user = userEvent.setup();
+  const router = renderHome();
+  const item = catalog[0];
+
+  await user.click(screen.getByRole("link", { name: `${item.title}：打开 Live Preview` }));
+
+  expect(router.state.location.pathname).toBe(`/preview/${item.id}`);
+  expect(screen.getByText("preview")).toBeTruthy();
+});

@@ -1,254 +1,155 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, Search, X } from "lucide-react";
-import rawCatalog from "../generated/catalog.json";
-import type { CatalogItem } from "../types";
-import { ProjectCard } from "./ProjectCard";
+import { useMemo, useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowDown, ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import {
+  categoryLabel,
+  categoryOrder,
+  catalog,
+  getFeatured,
+} from "../lib/catalog";
+import { EXPLORE_DEFAULTS, toExploreParams } from "../lib/explore";
+import { staggerDelay } from "../lib/motion";
+import { usePageMeta } from "../hooks/usePageMeta";
+import { usePageReady } from "../hooks/usePageReady";
+import { useI18n } from "../i18n";
 import { FeaturedHero } from "./FeaturedHero";
-
-const catalog = rawCatalog as unknown as CatalogItem[];
-
-const categories: { value: string; label: string }[] = [
-  { value: "all", label: "全部" },
-  { value: "ui-components", label: "UI 组件" },
-  { value: "saas-dashboard", label: "SaaS 面板" },
-  { value: "hero-sections", label: "Hero 首屏" },
-  { value: "landing-pages", label: "落地页" },
-  { value: "web-applications", label: "Web 应用" },
-  { value: "interactions", label: "交互实验" },
-  { value: "creative-web", label: "创意 Web" },
-];
+import { ProjectCard } from "./ProjectCard";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
+import { SiteFooter } from "./SiteFooter";
+import { SiteNav } from "./SiteNav";
+import { SkipLink } from "./SkipLink";
 
 export function Gallery() {
+  const { t, locale } = useI18n();
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
-  const [searchOpen, setSearchOpen] = useState(false);
+  usePageMeta({ title: "Acrelate UI Lab", description: t("home.metaDescription") });
+  usePageReady();
 
-  const counts = useMemo(() => {
-    const map: Record<string, number> = { all: catalog.length };
-    for (const c of categories) {
-      if (c.value === "all") continue;
-      map[c.value] = catalog.filter((item) => item.category === c.value).length;
-    }
-    return map;
-  }, []);
-  const visibleCategories = categories.filter(
-    (item) => item.value === "all" || counts[item.value] > 0,
-  );
+  const featured = useMemo(() => getFeatured(), []);
+  // 精选作品已在上方单独呈现，分类行里不再重复
+  const sections = useMemo(() => {
+    const rest = catalog.filter((item) => item.id !== featured?.id);
+    return categoryOrder
+      .map((value) => ({
+        value,
+        items: rest.filter((item) => item.category === value),
+        total: catalog.filter((item) => item.category === value).length,
+      }))
+      .filter((section) => section.items.length > 0);
+  }, [featured]);
 
-  const featured = useMemo(() => catalog.find((item) => item.featured), []);
-
-  const filteredItems = useMemo(() => {
-    let list = catalog;
-    if (category !== "all") {
-      list = list.filter((item) => item.category === category);
-    }
-    if (query.trim()) {
-      const q = query.toLowerCase();
-      list = list.filter(
-        (item) =>
-          item.title.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q) ||
-          item.tags.some((tag) => tag.toLowerCase().includes(q)) ||
-          item.technologies.some((tech) => tech.toLowerCase().includes(q)),
-      );
-    }
-    return list;
-  }, [query, category]);
-
-  const showFeatured = category === "all" && !query && featured;
-  const gridItems = showFeatured
-    ? filteredItems.filter((item) => item.id !== featured.id)
-    : filteredItems;
-  const hasFilters = category !== "all" || query.trim() !== "";
-
-  function clearFilters() {
-    setQuery("");
-    setCategory("all");
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const params = toExploreParams({ ...EXPLORE_DEFAULTS, query: query.trim() });
+    const search = params.toString();
+    navigate(`/explore${search ? `?${search}` : ""}`);
   }
 
-  function scrollToProjects() {
+  function scrollToWork() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const targetId = showFeatured ? "featured" : "gallery-index";
-    document.getElementById(targetId)?.scrollIntoView({
-      behavior: reducedMotion ? "auto" : "smooth",
-      block: "start",
-    });
+    const target = document.getElementById(featured ? "featured" : "home-categories");
+    target?.scrollIntoView?.({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   }
 
   return (
-    <div className="gallery">
-      <nav className="gallery-nav" aria-label="主导航">
-        <Link to="/" className="gallery-nav-brand" aria-label="Acrelate UI Lab 首页">
-          <img
-            src={`${import.meta.env.BASE_URL}brand/icon-512.png`}
-            alt=""
-            className="gallery-nav-logo"
-          />
-          <span className="gallery-nav-wordmark">ACRELATE</span>
-          <span className="gallery-nav-brand-divider">/</span>
-          <span className="gallery-nav-brand-sub">UI LAB</span>
-        </Link>
-        <span className="gallery-nav-caption">Interface &amp; interaction studies</span>
-        <div className="gallery-nav-right">
-          <a
-            href="https://acrelate.github.io/"
-            className="gallery-nav-link gallery-nav-studio"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Acrelate
-            <ArrowUpRight size={14} />
-          </a>
-          <button
-            className="gallery-nav-search"
-            onClick={() => setSearchOpen(!searchOpen)}
-            aria-label={searchOpen ? "关闭搜索" : "搜索"}
-            aria-expanded={searchOpen}
-            aria-controls="gallery-search"
-          >
-            <Search size={17} />
-            <span>Search</span>
-          </button>
-          <a
-            href="https://github.com/Acrelate/Acrelate-UI-Lab"
-            className="gallery-nav-link gallery-nav-github"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span>GitHub</span>
-            <ArrowUpRight size={14} />
-          </a>
-        </div>
-      </nav>
-
-      <main className="gallery-content">
-        <header className="gallery-hero">
-          <div className="gallery-hero-heading">
-            <span className="gallery-hero-eyebrow">Acrelate UI Lab · Interface &amp; interaction index</span>
-            <h1>
-              Interfaces,<br />
-              <span>in the open.</span>
+    <div className="page-surface home">
+      <SkipLink />
+      <SiteNav />
+      <main id="main-content" tabIndex={-1} className="page-main home-main">
+        <header className="home-hero">
+          <div className="home-hero-glow" aria-hidden="true" />
+          <div className="home-hero-heading">
+            <span className="kicker kicker-accent rise" style={staggerDelay(0)}>
+              {t("home.eyebrow")}
+            </span>
+            <h1 className="rise" style={staggerDelay(90)}>
+              {t("home.titleA")}
+              <br />
+              <span>{t("home.titleB")}</span>
             </h1>
           </div>
-          <div className="gallery-hero-aside">
-            <span className="gallery-hero-index">
-              {String(catalog.length).padStart(3, "0")} / Published studies
+          <div className="home-hero-aside rise" style={staggerDelay(220)}>
+            <span className="home-hero-index">
+              {String(catalog.length).padStart(3, "0")} {t("home.publishedCount")}
             </span>
-            <p>
-              从界面组件到交互实验。这里收录可查看源码、可实际操作、持续打磨的网页作品。
-            </p>
-            <button type="button" className="gallery-hero-scroll" onClick={scrollToProjects}>
-              {showFeatured ? "浏览精选" : "查看结果"}
-              <ArrowDown size={16} />
+            <p>{t("home.intro")}</p>
+            <form className="search-field" role="search" onSubmit={submitSearch}>
+              <Search size={18} aria-hidden="true" />
+              <input
+                type="search"
+                placeholder={t("home.searchPlaceholder")}
+                aria-label={t("home.searchLabel")}
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+              <button type="submit" className="search-submit">
+                {t("home.searchSubmit")}
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </form>
+            <button type="button" className="home-hero-scroll" onClick={scrollToWork}>
+              {t("home.browseFeatured")}
+              <ArrowDown size={16} aria-hidden="true" />
             </button>
           </div>
         </header>
 
-        {searchOpen && (
-          <div className="gallery-search-bar" id="gallery-search">
-            <div className="gallery-search-input">
-              <Search size={18} />
-              <input
-                type="search"
-                placeholder="搜索作品、标签或技术…"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                autoFocus
-                aria-label="搜索作品"
-              />
-              {query && (
-                <button onClick={() => setQuery("")} aria-label="清除搜索">
-                  <X size={16} />
-                </button>
-              )}
-            </div>
-          </div>
+        {featured && (
+          <Reveal>
+            <FeaturedHero item={featured} />
+          </Reveal>
         )}
 
-        <div className="gallery-categories" role="group" aria-label="作品分类">
-          {visibleCategories.map((item) => (
-            <button
-              key={item.value}
-              className={`gallery-category-pill ${category === item.value ? "active" : ""}`}
-              onClick={() => setCategory(item.value)}
-              aria-pressed={category === item.value}
-            >
-              {item.label}
-              <span className="gallery-category-count">{counts[item.value]}</span>
-            </button>
-          ))}
-          {hasFilters && (
-            <button
-              className="gallery-filter-clear"
-              onClick={clearFilters}
-              aria-label="清除所有筛选"
-            >
-              <X size={15} />
-              <span>Reset</span>
-            </button>
-          )}
-        </div>
-
-        {showFeatured && <FeaturedHero item={featured} />}
-
-        <section className="gallery-index" id="gallery-index" aria-labelledby="gallery-index-title">
-          <div className="gallery-index-heading">
-            <h2 id="gallery-index-title">
-              <span>{showFeatured ? "02" : "01"} /</span> Published index
-            </h2>
-            <span>{String(filteredItems.length).padStart(2, "0")} entries</span>
-          </div>
-          <div className="gallery-grid">
-            <p className="sr-only" role="status" aria-live="polite">
-              {filteredItems.length} 个作品
-            </p>
-            {gridItems.length > 0 ? (
-              gridItems.map((item) => <ProjectCard key={item.id} item={item} />)
-            ) : (
-              <div className="gallery-empty">
-                <p>没有找到符合条件的作品</p>
-                {hasFilters && (
-                  <button className="gallery-empty-clear" onClick={clearFilters}>
-                    清除筛选
-                  </button>
-                )}
+        <section className="home-categories" id="home-categories" aria-labelledby="home-categories-title">
+          <SectionHeading id="home-categories-title" index="02" title="Category index">
+            <Link to="/explore" className="text-link">
+              {t("explore.title")}
+              <ArrowUpRight className="icon-shift" size={14} aria-hidden="true" />
+            </Link>
+          </SectionHeading>
+          {sections.map((section) => (
+            <Reveal key={section.value} className="home-category">
+              <div className="home-category-aside">
+                <h3>{categoryLabel(section.value, locale)}</h3>
+                <span className="home-category-count">
+                  {String(section.total).padStart(2, "0")}
+                </span>
+                <Link
+                  to={`/explore?${toExploreParams({ ...EXPLORE_DEFAULTS, category: section.value })}`}
+                  className="text-link"
+                >
+                  {t("home.viewAll")}
+                  <ArrowUpRight className="icon-shift" size={14} aria-hidden="true" />
+                </Link>
               </div>
-            )}
-          </div>
+              <ul className="home-category-cards">
+                {section.items.map((item) => (
+                  <li key={item.id}>
+                    <ProjectCard item={item} variant="row" showCategory={false} />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
         </section>
-      </main>
 
-      <footer className="gallery-footer">
-        <div className="gallery-footer-main">
-          <div className="gallery-footer-brand">
-            <img
-              src={`${import.meta.env.BASE_URL}brand/icon-512.png`}
-              alt=""
-              className="gallery-footer-logo"
-            />
-            <span>/</span>
-            <span>UI LAB</span>
-          </div>
-          <p>A curated index of interface &amp; creative interactive studies.</p>
-        </div>
-        <div className="gallery-footer-links">
-          <a href="https://acrelate.github.io/" target="_blank" rel="noreferrer">
-            Acrelate <ArrowUpRight size={14} />
-          </a>
-          <a
-            href="https://github.com/Acrelate/Acrelate-UI-Lab"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub <ArrowUpRight size={14} />
-          </a>
-          <a href={`${import.meta.env.BASE_URL}licenses/`} target="_blank" rel="noreferrer">
-            Licenses <ArrowUpRight size={14} />
-          </a>
-        </div>
-        <p className="gallery-footer-credit">Built and curated by Acrelate</p>
-      </footer>
+        <Reveal>
+          <section className="home-cta" aria-labelledby="home-cta-title">
+            <div className="home-cta-text">
+              <span className="kicker kicker-accent">03 / Full index</span>
+              <h2 id="home-cta-title">{t("home.ctaTitle")}</h2>
+              <p>{t("home.ctaBody")}</p>
+            </div>
+            <Link to="/explore" className="btn btn-primary">
+              {t("home.ctaAction")}
+              <ArrowUpRight className="icon-shift" size={18} aria-hidden="true" />
+            </Link>
+          </section>
+        </Reveal>
+      </main>
+      <SiteFooter />
     </div>
   );
 }

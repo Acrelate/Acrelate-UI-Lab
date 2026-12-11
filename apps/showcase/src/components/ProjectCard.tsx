@@ -1,55 +1,66 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import type { CatalogItem } from "../types";
+import { categoryLabel, thumbnailUrl } from "../lib/catalog";
+import { actionLabel, useI18n } from "../i18n";
+import { WorkBadges } from "./WorkBadges";
+
+type CardVariant = "grid" | "row" | "compact";
 
 interface ProjectCardProps {
   item: CatalogItem;
+  /** grid：缩略图在上；row：缩略图与文字并排；compact：描述只留一行、不显示技术栈的紧凑行。 */
+  variant?: CardVariant;
+  /** 已按分类分组时关闭，避免重复显示分类名。 */
+  showCategory?: boolean;
 }
 
-const categoryLabels: Record<string, string> = {
-  "ui-components": "UI 组件",
-  "saas-dashboard": "SaaS 面板",
-  "hero-sections": "Hero 首屏",
-  "landing-pages": "落地页",
-  "web-applications": "Web 应用",
-  interactions: "交互实验",
-  "creative-web": "创意 Web",
-};
-
-export function ProjectCard({ item }: ProjectCardProps) {
-  const thumbnailUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}${item.thumbnailPath}`;
+export function ProjectCard({ item, variant = "grid", showCategory = true }: ProjectCardProps) {
+  const { t, locale } = useI18n();
   return (
-    <article className="project-card">
+    <article className={`project-card project-card--${variant}`}>
+      {/* 卡片主体进入作品详情；Live Preview 是并列的第二个入口，链接之间不能互相嵌套 */}
       <Link
-        to={`/preview/${item.id}`}
+        to={`/projects/${item.id}`}
         className="project-card-link"
-        aria-label={`${item.title}：打开 Live Preview`}
+        aria-label={actionLabel(item.title, t("card.openDetail"), locale)}
       >
         <div className="project-card-media">
           <img
-            src={thumbnailUrl}
-            alt={`${item.title} 实际 Demo 截图`}
+            src={thumbnailUrl(item)}
+            alt={`${item.title} ${t("home.demoScreenshotAlt")}`}
             loading="lazy"
             decoding="async"
           />
         </div>
-        <div className="project-card-info">
-          <div>
-            <h3 className="project-card-title">
-              {item.title}
-              <ArrowUpRight size={16} />
-            </h3>
-            <p className="project-card-description">{item.description}</p>
-          </div>
-          <span className="project-card-meta">
-            {categoryLabels[item.category] ?? item.category}
-          </span>
+        <div className="project-card-body">
+          <h3 className="project-card-title">
+            <span>{item.title}</span>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </h3>
+          <p className="project-card-description">{item.description}</p>
         </div>
-        <div className="project-card-technologies" aria-label="技术栈">
-          {item.technologies.slice(0, 3).map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
+        <div className="project-card-foot">
+          {showCategory && (
+            <span className="project-card-meta">{categoryLabel(item.category, locale)}</span>
+          )}
+          <WorkBadges item={item} />
         </div>
+        {variant !== "compact" && (
+          <ul className="project-card-tech" aria-label={t("card.techStack")}>
+            {item.technologies.slice(0, 3).map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
+          </ul>
+        )}
+      </Link>
+      <Link
+        to={`/preview/${item.id}`}
+        className="project-card-preview"
+        aria-label={actionLabel(item.title, t("card.openPreview"), locale)}
+      >
+        {t("card.openPreview")}
+        <ArrowUpRight size={14} aria-hidden="true" />
       </Link>
     </article>
   );
