@@ -16,7 +16,9 @@
     "status",
     "responsive",
     "theme",
-    "license"
+    "license",
+    "source",
+    "preview"
   ],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
@@ -33,6 +35,26 @@
     "status": { "type": "string", "enum": ["draft", "published", "archived"] },
     "responsive": { "type": "boolean" },
     "theme": { "type": "array", "items": { "type": "string", "enum": ["light", "dark"] }, "uniqueItems": true },
-    "license": { "type": "string", "minLength": 1 }
+    "license": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository"],
+      "properties": {
+        "repository": { "type": "string", "pattern": "^https://" },
+        "upstream": { "type": "string", "pattern": "^https://\\S+/(?:blob|commit)/[0-9a-f]{40}(?:/\\S*)?$" },
+        "upstreamLabel": { "type": "string", "minLength": 1 }
+      }
+    },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trust"],
+      "properties": {
+        "trust": { "type": "string", "enum": ["isolated", "trusted"] },
+        "allowPopups": { "type": "boolean" },
+        "timeoutMs": { "type": "integer", "minimum": 3000, "maximum": 60000 }
+      }
+    }
   }
 }

@@ -48,6 +48,11 @@ button {
   color: inherit;
 }
 
+:where(a, button, input):focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 4px;
+}
+
 img,
 svg {
   display: block;
@@ -131,6 +136,8 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  min-width: 44px;
+  min-height: 44px;
   font-size: 0.85rem;
   color: var(--text-secondary);
   transition: color 0.2s ease;
@@ -209,6 +216,11 @@ svg {
   color: var(--text-tertiary);
 }
 
+.gallery-search-input:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
 .gallery-search-input button {
   color: var(--text-secondary);
   transition: color 0.2s ease;
@@ -233,6 +245,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  min-height: 44px;
   padding: 0.5rem 1rem;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -271,8 +284,8 @@ svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--border);
   color: var(--text-secondary);
@@ -553,6 +566,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  min-height: 44px;
   padding: 0.5rem 0.75rem;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
@@ -594,6 +608,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  min-height: 44px;
   padding: 0.5rem 0.85rem;
   border-radius: var(--radius-sm);
   background: var(--bg);
@@ -610,11 +625,12 @@ svg {
 .preview-main {
   flex: 1;
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
   min-height: 0;
 }
 
 .preview-sidebar {
+  min-width: 0;
   padding: 1.5rem;
   border-right: 1px solid var(--border);
   overflow-y: auto;
@@ -670,6 +686,11 @@ svg {
   text-align: right;
 }
 
+.preview-source-links {
+  display: grid;
+  gap: 0.5rem;
+}
+
 .preview-readme {
   display: block;
   width: 100%;
@@ -690,6 +711,7 @@ svg {
 .preview-stage {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   min-height: 0;
   background: #020617;
 }
@@ -713,6 +735,10 @@ svg {
 }
 
 .preview-viewports button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   padding: 0.45rem;
   border-radius: 6px;
   color: var(--text-secondary);
@@ -739,11 +765,16 @@ svg {
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  width: 100%;
+  min-width: 0;
   overflow: auto;
   padding: 1.5rem;
 }
 
 .preview-frame-container iframe {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
   height: calc(100vh - 180px);
   min-height: 600px;
   border: none;
@@ -760,6 +791,61 @@ svg {
   place-items: center;
   color: var(--text-secondary);
   pointer-events: none;
+}
+
+.preview-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  background: #020617;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.preview-error svg {
+  color: var(--accent-hover);
+}
+
+.preview-error h2 {
+  color: var(--text);
+  font-size: 1.15rem;
+}
+
+.preview-error p {
+  max-width: 32rem;
+  font-size: 0.875rem;
+}
+
+.preview-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.preview-error-actions button,
+.preview-error-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.preview-fullscreen-error {
+  color: var(--accent-hover);
+  font-size: 0.75rem;
 }
 
 .preview-load-overlay {
@@ -787,23 +873,33 @@ svg {
 
 @media (max-width: 960px) {
   .preview-main {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .preview-stage {
+    order: 1;
   }
 
   .preview-sidebar {
+    order: 2;
     border-right: none;
-    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
     max-height: none;
+  }
+
+  .preview-toolbar {
+    flex-wrap: wrap;
   }
 
   .preview-frame-container iframe {
     height: 70vh;
-    min-height: auto;
+    min-height: 420px;
   }
 
   .preview-hint {
-    display: none;
+    display: block;
+    width: 100%;
   }
 }
 
@@ -817,8 +913,7 @@ svg {
     gap: 1rem;
   }
 
-  .gallery-nav-left .gallery-nav-link:not(:first-child),
-  .gallery-nav-right .gallery-nav-link:not(:first-child) {
+  .gallery-nav-left .gallery-nav-link:not(:first-child) {
     display: none;
   }
 
@@ -860,6 +955,26 @@ svg {
 
   .preview-header {
     padding: 0.75rem 1rem;
+  }
+
+  .preview-frame-container {
+    padding: 0.75rem;
+  }
+
+  .preview-frame-container iframe {
+    height: 65vh;
+    min-height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

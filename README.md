@@ -2,88 +2,90 @@
 
 > 精选网页 UI 设计、SaaS 界面与创意交互体验作品集。
 
-Acrelate UI Lab 是 Acrelate 组织用于整理、制作和展示网页界面与创意 Web 作品的项目库。项目关注 UI 设计、SaaS 页面、Landing Page、交互实验、Three.js 与 WebGL 等方向。
+Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 实验室。作品保持独立源码、依赖和运行方式，统一 Showcase 负责发现、说明和预览，不直接导入作品源码。
 
-当前仓库处于基础架构整理阶段。现阶段保留一个完整示例项目，其余旧 Demo 已从当前工作树清理。统一 Gallery、作品目录自动发现、预览框架和自动部署将在后续阶段逐步建设。
+线上地址：https://acrelate.github.io/Acrelate-UI-Lab/
 
 ## 当前状态
 
-- **保留项目**：[居心 · HOMELINK](./projects/interactive-home-homelink/)（授权待核，暂为 `draft`）。
-- **原创示例项目**：[Hello Hero](./projects/hello-hero/)（已 `published`，用于验证 Showcase）。
-- **项目清单规范**：已建立 `project.json` 与 JSON Schema。
-- **自动 Catalog**：提供基础生成脚本。
-- **统一 Showcase**：已实现 Gallery + Preview 最小闭环（`apps/showcase`）。
-- **独立预览**：通过 iframe 加载各项目构建产物（`apps/showcase/public/demos/`）。
-- **自动部署**：尚未实现（Phase 3，需确认 GitHub Pages 条件）。
+| 作品 | 状态 | 授权与用途 |
+| --- | --- | --- |
+| [Background Paths Hero](./projects/background-paths-hero/) | `published` / Featured | MIT；基于固定 kokonutUI 上游提交的改编研究 |
+| [Hello Hero](./projects/hello-hero/) | `published` | MIT-0；原创响应式 Hero 示例 |
+| [居心 · HOMELINK](./projects/interactive-home-homelink/) | `draft` | `UNLICENSED`；授权待核，不进入 Catalog、Demo 构建或 Pages 产物 |
+
+当前 Gallery 只有两个 Hero 作品，尚未完成 SaaS、Landing Page 和 Creative/3D 的内容多样性目标。
+
+已实现：
+
+- React + TypeScript + Vite 的 Gallery 与独立 Preview。
+- `project.json` + JSON Schema（Ajv）+ 文件系统校验。
+- 自动 Catalog、按发布状态筛选的 Demo 构建、最终 `dist` 完整性校验。
+- Preview 的桌面/平板/移动容器、全屏、新标签页、源码与上游来源链接。
+- Preview 的加载状态重置、超时错误、重试、显式 iframe sandbox 和移动布局。
+- CI 回归测试与 GitHub Pages 部署。
+
+规划中的 Explore、独立 Project Detail 和 About 尚未实现，不在本文中提前标记完成。
 
 ## 仓库结构
 
 ```text
 Acrelate-UI-Lab/
-├── apps/
-│   └── showcase/             # Gallery 与 Preview 主站（后续实现）
-├── projects/
-│   └── interactive-home-homelink/
-│       ├── project.json      # 作品元数据
-│       ├── README.md
-│       ├── package.json
-│       ├── public/
-│       ├── src/
-│       └── tests/
-├── packages/                 # 仅在出现真实共享需求时增加
-├── schemas/
-│   └── project.schema.json
+├── apps/showcase/             # Gallery + Preview 主站
+├── projects/                  # 独立作品源码与 project.json
+├── schemas/project.schema.json
 ├── scripts/
-│   ├── validate-projects.mjs
-│   └── generate-catalog.mjs
+│   ├── validate-projects.mjs  # Schema + 文件系统校验
+│   ├── generate-catalog.mjs
+│   ├── build-demos.mjs        # 只构建 published 作品
+│   └── verify-build.mjs       # 发布目录与本地资源完整性
+├── tests/                     # 公共 CLI 与构建产物回归测试
 ├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── PROJECT-STANDARDS.md
-│   └── LICENSE-GUIDE.md
-├── CONTRIBUTING.md
-├── REFERENCES.md
-├── package.json
-└── pnpm-workspace.yaml
+├── .github/workflows/
+└── CONTRIBUTING.md
 ```
 
 ## 快速开始
 
-当前作品是独立子项目，进入项目目录运行：
+安装 Showcase 与仓库级工具的 workspace 依赖（`projects/` 保持独立）：
 
 ```bash
-cd projects/interactive-home-homelink
-npm install
-npm run dev
+pnpm install
 ```
 
-构建和测试：
+`projects/` 不属于 pnpm workspace。`build:demos` 和作品测试使用各作品自己的 `package-lock.json` 执行 `npm ci`，确保 React、TypeScript 与类型包版本互不污染，也不会与根目录安装重复。
 
-```bash
-npm run build
-npm test
-```
-
-仓库根目录的项目元数据检查与 Catalog 生成脚本：
+校验、测试和生产构建：
 
 ```bash
 pnpm validate:projects
-pnpm catalog:generate
+pnpm test
+pnpm build:showcase
 ```
 
-启动 Showcase（会自动把各项目构建产物放到 `apps/showcase/public/demos/`）：
+本地开发 Showcase：
 
 ```bash
 pnpm build:demos
 pnpm dev:showcase
 ```
 
-生产构建 Showcase：
+`catalog.json`、`public/demos/`、`public/projects/` 和各项目 `dist/` 都是生成物，不应手工编辑或提交。
 
-```bash
-pnpm build:showcase
+GitHub Pages 工作流使用 `BASE_URL=/Acrelate-UI-Lab/`。在 Windows 本机需要复现同一 base 时，可使用原生命令环境：
+
+```bat
+cmd /d /c "set BASE_URL=/Acrelate-UI-Lab/&& pnpm build:showcase"
 ```
 
-生成的 Catalog 位于 `apps/showcase/src/generated/catalog.json`。它是构建产物，不应手动编辑。
+## Preview 安全与可靠性
+
+- `preview.trust=isolated`：默认 `allow-scripts`，使用 opaque origin，不授予同源存储访问。
+- `preview.trust=trusted`：仅用于明确审查且确需同源 API 的作品，会增加 `allow-same-origin`。
+- `allowPopups` 按作品单独开启；摄像头、麦克风、剪贴板和顶层导航不默认开放。
+- isolated Demo 应将存储视为可选能力，在不可用时提供内存降级。
+- sandbox 中的 ES Module 需要 CORS；GitHub Pages 已提供相应响应头，本地 Vite dev/preview 也已配置。
+- 重型 Creative Web 作品由用户主动启动；加载超时后可重试或打开独立 Demo URL。
 
 ## 项目收录方向
 
@@ -100,29 +102,27 @@ pnpm build:showcase
 ## 设计原则
 
 1. **作品独立**：每个作品有自己的源码、依赖和运行说明。
-2. **主站统一**：Showcase 只负责索引、展示和预览，不直接耦合各作品源码。
-3. **元数据驱动**：作品信息由项目目录中的 `project.json` 提供。
-4. **按需抽象**：不为了目录完整而提前创建共享包或复杂工具链。
-5. **来源可追溯**：记录参考项目、第三方代码、图片、字体、模型和其他素材的来源与授权。
-6. **不虚报完成度**：规划中的能力只有在代码和实际运行验证完成后，才标记为已实现。
+2. **主站统一**：Showcase 只消费 Catalog 和构建产物。
+3. **元数据驱动**：作品信息来自 `project.json`，Catalog 不可手改。
+4. **按需抽象**：不提前创建共享包、CMS 或复杂同步设施。
+5. **来源可追溯**：记录第三方代码、图片、字体、模型和其他素材的来源与授权。
+6. **不虚报完成度**：只有经过实际验证的能力才标记完成。
 
 ## 开发文档
 
 - [贡献指南](./CONTRIBUTING.md)
-- [参考来源](./REFERENCES.md)
 - [架构说明](./docs/ARCHITECTURE.md)
 - [作品目录规范](./docs/PROJECT-STANDARDS.md)
 - [版权与授权指南](./docs/LICENSE-GUIDE.md)
-- [参考网站分析与应用方案](./docs/REFERENCE-ANALYSIS.md)
+- [参考来源](./REFERENCES.md)
+- [参考网站分析](./docs/REFERENCE-ANALYSIS.md)
 
 ## 版权与许可证
 
-仓库中保留的作品包含第三方参考实现。根目录许可证不能自动覆盖各作品中的第三方代码与素材。在逐项核查完成前，不应将整个仓库理解为统一采用某一种开源许可证。
-
-详见 [版权与授权指南](./docs/LICENSE-GUIDE.md)。
+仓库不是对所有作品统一授权。每个作品及第三方素材分别适用自己的许可证与来源记录；Draft 状态也不是私有访问控制，公开仓库中不得提交秘密或无权公开的内容。
 
 ---
 
 <p align="center">
-  <sub>Built and curated by <a href="https://github.com/Acrelate">Acrelate</a>.</sub>
+  <sub>Built and curated by <a href="https://acrelate.github.io/">Acrelate</a>.</sub>
 </p>

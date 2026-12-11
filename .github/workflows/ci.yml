@@ -36,6 +36,9 @@ jobs:
       - name: Validate project metadata
         run: pnpm validate:projects
 
+      - name: Run regression tests
+        run: pnpm test
+
       - name: Build showcase
         env:
           BASE_URL: /Acrelate-UI-Lab/

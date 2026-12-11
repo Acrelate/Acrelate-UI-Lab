@@ -7,7 +7,14 @@
     "validate:projects": "node scripts/validate-projects.mjs",
     "catalog:generate": "node scripts/generate-catalog.mjs",
     "build:demos": "node scripts/build-demos.mjs",
+    "test": "pnpm validate:projects && pnpm catalog:generate && pnpm test:pipeline && pnpm test:showcase && pnpm test:homelink",
+    "test:pipeline": "node --test tests/*.test.mjs",
+    "test:showcase": "pnpm --filter ./apps/showcase test",
+    "test:homelink": "npm --prefix projects/interactive-home-homelink ci && npm --prefix projects/interactive-home-homelink test",
     "dev:showcase": "pnpm --filter ./apps/showcase dev",
-    "build:showcase": "pnpm catalog:generate && pnpm build:demos && pnpm --filter ./apps/showcase build"
+    "build:showcase": "pnpm validate:projects && pnpm catalog:generate && pnpm build:demos && pnpm --filter ./apps/showcase build && node scripts/verify-build.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
   }
 }

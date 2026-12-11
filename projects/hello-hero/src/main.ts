@@ -1,11 +1,19 @@
+function reveal(): void {
+  document.body.classList.add("ready");
+}
+
 function boot(): void {
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () =>
-      document.body.classList.add("ready"),
-    );
+    document.addEventListener("DOMContentLoaded", reveal, { once: true });
   } else {
-    document.body.classList.add("ready");
+    reveal();
   }
+
+  document.querySelector<HTMLButtonElement>("#replay")?.addEventListener("click", () => {
+    document.body.classList.remove("ready");
+    void document.body.offsetWidth;
+    reveal();
+  });
 }
 
 boot();

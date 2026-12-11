@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 const root = process.cwd();
 const projectsDir = path.join(root, "projects");
 const demosDir = path.join(root, "apps", "showcase", "public", "demos");
+const projectsPublicDir = path.join(root, "apps", "showcase", "public", "projects");
 
 function run(command, args, cwd) {
   return new Promise((resolve, reject) => {
@@ -13,6 +14,7 @@ function run(command, args, cwd) {
       stdio: "inherit",
       shell: true,
     });
+    child.on("error", reject);
     child.on("close", (code) => {
       if (code === 0) resolve();
       else reject(new Error(`命令退出码 ${code}: ${command} ${args.join(" ")}`));
@@ -20,7 +22,21 @@ function run(command, args, cwd) {
   });
 }
 
+async function assertFile(filePath, label) {
+  let details;
+  try {
+    details = await stat(filePath);
+  } catch {
+    throw new Error(`缺少 ${label}: ${filePath}`);
+  }
+  if (!details.isFile()) throw new Error(`${label} 不是文件: ${filePath}`);
+}
+
 async function main() {
+  await rm(demosDir, { recursive: true, force: true });
+  await rm(projectsPublicDir, { recursive: true, force: true });
+  await mkdir(demosDir, { recursive: true });
+
   const entries = await readdir(projectsDir, { withFileTypes: true });
   const projectDirs = entries
     .filter((entry) => entry.isDirectory())
@@ -28,84 +44,92 @@ async function main() {
 
   const buildable = [];
   for (const dir of projectDirs) {
-    const pkgPath = path.join(dir, "package.json");
+    const name = path.basename(dir);
+    let metadata;
     try {
-      await stat(pkgPath);
-      const pkg = JSON.parse(await readFile(pkgPath, "utf8"));
-      if (pkg.scripts?.build) buildable.push({ dir, name: path.basename(dir) });
-    } catch {
-      // 无 package.json 或 build 脚本则跳过
+      metadata = JSON.parse(await readFile(path.join(dir, "project.json"), "utf8"));
+    } catch (error) {
+      throw new Error(`读取 ${name}/project.json 失败：${error.message}`);
     }
+    if (metadata.status !== "published") {
+      console.log(`跳过 ${name}（${metadata.status}）。`);
+      continue;
+    }
+    if (metadata.license === "UNLICENSED") {
+      throw new Error(`UNLICENSED 项目 ${name} 不得发布。`);
+    }
+
+    let pkg;
+    try {
+      pkg = JSON.parse(await readFile(path.join(dir, "package.json"), "utf8"));
+    } catch (error) {
+      throw new Error(`读取 ${name}/package.json 失败：${error.message}`);
+    }
+    if (typeof pkg.scripts?.build !== "string" || !pkg.scripts.build.trim()) {
+      throw new Error(`已发布项目 ${name} 缺少 build 脚本。`);
+    }
+    buildable.push({ dir, name, metadata });
   }
 
   if (buildable.length === 0) {
-    console.log("没有发现可构建的项目。");
+    console.log("没有已发布的可构建项目，已清空旧产物。");
     return;
   }
 
-  // 清空旧的 demos 产物和项目资源
-  const projectsPublicDir = path.join(root, "apps", "showcase", "public", "projects");
-  try {
-    await rm(demosDir, { recursive: true, force: true });
-    await rm(projectsPublicDir, { recursive: true, force: true });
-  } catch {
-    // ignore
-  }
-  await mkdir(demosDir, { recursive: true });
-
-  for (const { dir, name } of buildable) {
+  for (const { dir, name, metadata } of buildable) {
     console.log(`\n▶ 构建 ${name} ...`);
-    const hasLockfile = await stat(path.join(dir, "package-lock.json"))
-      .then(() => true)
-      .catch(() => false);
-    // Use npm ci when a lockfile exists to guarantee reproducible, isolated installs.
-    // Otherwise fall back to npm install and clean node_modules first.
-    if (hasLockfile) {
-      await run("npm", ["ci"], dir);
-    } else {
-      try {
-        await rm(path.join(dir, "node_modules"), { recursive: true, force: true });
-      } catch {
-        // ignore
-      }
-      await run("npm", ["install"], dir);
-    }
+    await assertFile(path.join(dir, "package-lock.json"), `${name}/package-lock.json`);
+    await rm(path.join(dir, "dist"), { recursive: true, force: true });
+    await run("npm", ["ci"], dir);
     await run("npm", ["run", "build"], dir);
 
     const distDir = path.join(dir, "dist");
     const targetDir = path.join(demosDir, name);
-    try {
-      await stat(distDir);
-    } catch {
-      console.warn(`  ⚠ ${name} 构建后未生成 dist/，已跳过。`);
-      continue;
-    }
-
+    await assertFile(path.join(distDir, "index.html"), `${name}/dist/index.html`);
     await cp(distDir, targetDir, { recursive: true, force: true });
+    await assertFile(path.join(targetDir, "index.html"), `${name} 发布入口 index.html`);
     console.log(`  ✓ 已复制到 apps/showcase/public/demos/${name}/`);
 
-    // Copy thumbnail and README so gallery cards and preview links work under the base path.
     try {
-      const metadata = JSON.parse(
-        await readFile(path.join(dir, "project.json"), "utf8"),
-      );
-      const publicTarget = path.join(root, "apps", "showcase", "public", "projects", name);
-      if (metadata.thumbnail) {
-        const src = path.join(dir, metadata.thumbnail);
-        const dest = path.join(publicTarget, metadata.thumbnail);
-        await mkdir(path.dirname(dest), { recursive: true });
-        await cp(src, dest, { force: true });
+      const publicTarget = path.join(projectsPublicDir, name);
+      if (typeof metadata.thumbnail !== "string" || !metadata.thumbnail) {
+        throw new Error("project.json 缺少 thumbnail");
       }
+      const src = path.resolve(dir, metadata.thumbnail);
+      const dest = path.resolve(publicTarget, metadata.thumbnail);
+      if (!src.startsWith(dir + path.sep) || !dest.startsWith(publicTarget + path.sep)) {
+        throw new Error("thumbnail 路径不得越出项目目录");
+      }
+      await assertFile(src, `${name} 封面`);
+      await mkdir(path.dirname(dest), { recursive: true });
+      await cp(src, dest, { force: true });
+      await assertFile(dest, `${name} 发布封面`);
+
+      const readmeSource = path.join(dir, "README.md");
+      const readmeTarget = path.join(publicTarget, "README.md");
+      await assertFile(readmeSource, `${name}/README.md`);
       await mkdir(publicTarget, { recursive: true });
-      await cp(path.join(dir, "README.md"), path.join(publicTarget, "README.md"), {
-        force: true,
-      });
-    } catch {
-      console.warn(`  ⚠ ${name} 封面/README 复制失败，已跳过。`);
+      await cp(readmeSource, readmeTarget, { force: true });
+      await assertFile(readmeTarget, `${name} 发布 README.md`);
+
+      for (const optionalFile of ["LICENSE", "THIRD_PARTY_NOTICES.txt", "THIRD_PARTY_NOTICES.md"]) {
+        const source = path.join(dir, optionalFile);
+        const details = await stat(source).catch((error) => {
+          if (error.code === "ENOENT") return null;
+          throw error;
+        });
+        if (!details) continue;
+        if (!details.isFile()) throw new Error(`${optionalFile} 不是文件`);
+        const target = path.join(publicTarget, optionalFile);
+        await cp(source, target, { force: true });
+        await assertFile(target, `${name} 发布 ${optionalFile}`);
+      }
+    } catch (error) {
+      throw new Error(`${name} 封面/README 发布失败：${error.message}`);
     }
   }
 
-  console.log("\nDemo 构建完成。");
+  console.log(`\nDemo 构建完成：${buildable.length} 个已发布项目。`);
 }
 
 main().catch((error) => {

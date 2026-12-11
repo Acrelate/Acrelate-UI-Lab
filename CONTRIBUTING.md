@@ -2,35 +2,59 @@
 
 感谢关注 Acrelate UI Lab。仓库目标是整理和展示高质量网页界面、SaaS 页面与创意 Web 作品。
 
-## 当前阶段
+## 当前作品
 
-仓库正在从早期多 Demo Playground 迁移到 Gallery + Independent Preview 架构。当前仅保留 `projects/interactive-home-homelink` 作为迁移样例。新作品在正式收录前应先确认其来源、授权、运行方式和维护价值。
+- `background-paths-hero`：Published，MIT，具有固定上游提交和第三方许可记录。
+- `hello-hero`：Published，MIT-0，原创示例。
+- `interactive-home-homelink`：Draft / UNLICENSED，授权待核，不得公开发布其 Demo。
+
+新作品在正式收录前应先确认来源、授权、运行方式和维护价值。
 
 ## 新增作品
 
 1. 在 `projects/` 下创建独立目录，使用 kebab-case 命名。
-2. 添加 `project.json`，并符合 [项目 Schema](./schemas/project.schema.json)。
-3. 添加作品自己的 `README.md`、运行说明和必要的依赖配置。
-4. 记录参考来源、第三方代码和素材授权。
-5. 确保作品可以独立安装、运行和构建。
-6. 本地执行 `pnpm validate:projects`，确认元数据和目录结构有效。
+2. 添加符合 [项目 Schema](./schemas/project.schema.json) 的 `project.json`。
+3. 添加 `README.md`、`package.json`、`package-lock.json`、`index.html` 和可复现的 build 脚本。
+4. 声明 `source.repository`；有上游代码时使用固定 URL 和 `source.upstream`。
+5. 选择 `preview.trust`：默认 `isolated`，只有明确审查且确需同源 API 时才使用 `trusted`。
+6. 记录第三方代码与素材授权，添加相应 LICENSE / THIRD_PARTY_NOTICES。
+7. 保持主要交互真实有效，不添加无目标链接或虚假按钮。
+8. 根目录 `pnpm install` 只安装 Showcase 与仓库级工具；每个作品使用自己的 `package-lock.json` 执行独立 `npm ci`，避免不同 React/TypeScript 版本在 workspace 中互相污染。
+9. 运行完整验证：
+
+```bash
+pnpm validate:projects
+pnpm test
+pnpm build:showcase
+```
+
+## 发布状态
+
+- `draft`：仍在制作或授权核查，不进入 Catalog 和公开构建产物。
+- `published`：进入 Catalog、Demo 构建和 Pages，必须具有可复现构建、有效许可证与来源记录。
+- `archived`：保留源码但不再公开发布。
+
+状态不是访问控制。公开仓库中的 Draft 源码仍然公开，不得提交秘密或无权公开的内容。
 
 ## 作品要求
 
 - 不提交密钥、个人凭证、构建缓存和不必要的大型生成文件。
 - 不提交来源或授权不明的图片、字体、模型、音频等素材。
 - 不复制第三方网站的品牌资产或受版权保护内容，除非获得明确授权。
-- 交互控件应具备真实行为，不应使用无效按钮或虚假交互。
-- 作品说明应明确标注实验性质、已知限制和运行要求。
+- 标注实验性质、已知限制和运行要求。
+- isolated Preview 中应处理存储不可用和模块脚本 CORS 要求。
+- 检查键盘、可见焦点、移动布局和 reduced-motion。
 
 ## Pull Request
 
 请在 PR 描述中说明：
-- 新增或修改了什么作品；
+
+- 新增或修改了什么作品或 Showcase 能力；
 - 参考来源和授权情况；
-- 本地运行与构建结果；
-- 是否涉及依赖、公共脚本或元数据规范变更。
+- `pnpm test` 与生产构建结果；
+- 实际浏览器视口、主要交互和截图；
+- 是否涉及依赖、公共脚本、Schema 或部署变更。
 
 ## 质量原则
 
-优先保持项目结构简单、边界清晰。不要为了抽象而抽象；共享包、复杂构建编排和端到端测试框架只有在出现真实复用或维护需求时再引入。
+优先保持结构简单、边界清晰。不要为了抽象而抽象；共享包、复杂构建编排和额外测试设施只有在出现真实复用或维护需求时再引入。

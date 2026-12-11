@@ -48,7 +48,8 @@ export function Gallery() {
         (item) =>
           item.title.toLowerCase().includes(q) ||
           item.description.toLowerCase().includes(q) ||
-          item.tags.some((tag) => tag.toLowerCase().includes(q)),
+          item.tags.some((tag) => tag.toLowerCase().includes(q)) ||
+          item.technologies.some((tech) => tech.toLowerCase().includes(q)),
       );
     }
     return list;
@@ -94,7 +95,9 @@ export function Gallery() {
           <button
             className="gallery-nav-search"
             onClick={() => setSearchOpen(!searchOpen)}
-            aria-label="搜索"
+            aria-label={searchOpen ? "关闭搜索" : "搜索"}
+            aria-expanded={searchOpen}
+            aria-controls="gallery-search"
           >
             <Search size={18} />
             <span>Search</span>
@@ -120,7 +123,7 @@ export function Gallery() {
 
       {/* Search Bar (toggleable) */}
       {searchOpen && (
-        <div className="gallery-search-bar">
+        <div className="gallery-search-bar" id="gallery-search">
           <div className="gallery-search-input">
             <Search size={18} />
             <input
@@ -141,19 +144,24 @@ export function Gallery() {
       )}
 
       {/* Category Pills */}
-      <div className="gallery-categories">
+      <div className="gallery-categories" role="group" aria-label="作品分类">
         {categories.map((c) => (
           <button
             key={c.value}
             className={`gallery-category-pill ${category === c.value ? "active" : ""}`}
             onClick={() => setCategory(c.value)}
+            aria-pressed={category === c.value}
           >
             {c.label}
             <span className="gallery-category-count">{counts[c.value]}</span>
           </button>
         ))}
         {hasFilters && (
-          <button className="gallery-filter-clear" onClick={clearFilters}>
+          <button
+            className="gallery-filter-clear"
+            onClick={clearFilters}
+            aria-label="清除所有筛选"
+          >
             <X size={14} />
           </button>
         )}
@@ -164,6 +172,9 @@ export function Gallery() {
 
       {/* Project Grid */}
       <main className="gallery-grid" aria-label="作品列表">
+        <p className="sr-only" role="status" aria-live="polite">
+          {filteredItems.length} 个作品
+        </p>
         {gridItems.length > 0 ? (
           gridItems.map((item) => <ProjectCard key={item.id} item={item} />)
         ) : (
