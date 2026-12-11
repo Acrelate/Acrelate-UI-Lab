@@ -98,6 +98,7 @@ pnpm catalog:generate
 - [架构说明](./docs/ARCHITECTURE.md)
 - [作品目录规范](./docs/PROJECT-STANDARDS.md)
 - [版权与授权指南](./docs/LICENSE-GUIDE.md)
+- [参考网站分析与应用方案](./docs/REFERENCE-ANALYSIS.md)
 
 ## 版权与许可证
 
