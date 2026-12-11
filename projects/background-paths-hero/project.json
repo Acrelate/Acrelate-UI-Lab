@@ -5,7 +5,7 @@
   "category": "hero-sections",
   "tags": ["hero", "svg", "framer-motion", "animation", "react"],
   "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion"],
-  "thumbnail": "public/thumbnail.svg",
+  "thumbnail": "public/thumbnail.png",
   "featured": true,
   "status": "published",
   "responsive": true,
