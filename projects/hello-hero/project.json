@@ -6,7 +6,7 @@
   "tags": ["hero", "responsive", "animation", "css"],
   "technologies": ["HTML", "CSS", "TypeScript", "Vite"],
   "thumbnail": "public/thumbnail.svg",
-  "featured": true,
+  "featured": false,
   "status": "published",
   "responsive": true,
   "theme": ["light"],

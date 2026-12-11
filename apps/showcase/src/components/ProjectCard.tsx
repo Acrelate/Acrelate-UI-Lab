@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Monitor, Smartphone, Sun, Moon, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { CatalogItem } from "../types";
 
 interface ProjectCardProps {
@@ -26,33 +26,17 @@ export function ProjectCard({ item }: ProjectCardProps) {
             alt={`${item.title} 封面`}
             loading="lazy"
           />
-          <span className="project-card-arrow" aria-hidden="true">
-            <ArrowUpRight size={18} />
+          <span className="project-card-category">
+            {categoryLabels[item.category] ?? item.category}
           </span>
-        </div>
-        <div className="project-card-body">
-          <div className="project-card-meta">
-            <span className="project-card-category">
-              {categoryLabels[item.category] ?? item.category}
-            </span>
-            <span className="project-card-badges">
-              {item.responsive && (
-                <span title="响应式">
-                  <Monitor size={14} />
-                  <Smartphone size={14} />
-                </span>
-              )}
-              {item.theme.includes("dark") ? (
-                <span title="暗色主题">
-                  <Moon size={14} />
-                </span>
-              ) : (
-                <span title="亮色主题">
-                  <Sun size={14} />
-                </span>
-              )}
+          <div className="project-card-overlay" aria-hidden="true">
+            <span className="project-card-view">
+              查看作品
+              <ArrowUpRight size={16} />
             </span>
           </div>
+        </div>
+        <div className="project-card-body">
           <h2 className="project-card-title">{item.title}</h2>
           <p className="project-card-description">{item.description}</p>
           <div className="project-card-tags">

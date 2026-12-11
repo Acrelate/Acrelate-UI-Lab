@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, X, Sparkles } from "lucide-react";
 import rawCatalog from "../generated/catalog.json";
 import type { CatalogItem } from "../types";
 import { ProjectCard } from "./ProjectCard";
+import { FeaturedHero } from "./FeaturedHero";
 
 const catalog = rawCatalog as unknown as CatalogItem[];
 
@@ -21,8 +22,22 @@ export function Gallery() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
 
-  const items = useMemo(() => {
-    let list: CatalogItem[] = catalog;
+  const counts = useMemo(() => {
+    const map: Record<string, number> = { all: catalog.length };
+    for (const c of categories) {
+      if (c.value === "all") continue;
+      map[c.value] = catalog.filter((item) => item.category === c.value).length;
+    }
+    return map;
+  }, []);
+
+  const featured = useMemo(
+    () => catalog.find((item) => item.featured),
+    [],
+  );
+
+  const filteredItems = useMemo(() => {
+    let list = catalog;
     if (category !== "all") {
       list = list.filter((item) => item.category === category);
     }
@@ -38,12 +53,25 @@ export function Gallery() {
     return list;
   }, [query, category]);
 
+  const showFeatured = category === "all" && !query && featured;
+  const gridItems = showFeatured
+    ? filteredItems.filter((item) => item.id !== featured.id)
+    : filteredItems;
+
+  const hasFilters = category !== "all" || query.trim() !== "";
+
+  function clearFilters() {
+    setQuery("");
+    setCategory("all");
+  }
+
   return (
     <div className="gallery">
       <header className="gallery-header">
         <div className="gallery-brand">
-          <h1>Acrelate UI Lab</h1>
-          <p>精选网页 UI、SaaS 界面与创意交互体验</p>
+          <span className="gallery-eyebrow">Acrelate UI Lab</span>
+          <h1>精选网页 UI 与创意交互体验</h1>
+          <p>以独立作品为核心的设计与交互实验室</p>
         </div>
       </header>
 
@@ -57,7 +85,17 @@ export function Gallery() {
             onChange={(e) => setQuery(e.target.value)}
             aria-label="搜索作品"
           />
+          {query && (
+            <button
+              className="search-clear"
+              onClick={() => setQuery("")}
+              aria-label="清除搜索"
+            >
+              <X size={14} />
+            </button>
+          )}
         </div>
+
         <div className="category-tabs" role="tablist" aria-label="分类筛选">
           {categories.map((c) => (
             <button
@@ -68,26 +106,37 @@ export function Gallery() {
               onClick={() => setCategory(c.value)}
             >
               {c.label}
+              <span className="category-count">{counts[c.value]}</span>
             </button>
           ))}
         </div>
+
+        {hasFilters && (
+          <button className="filter-clear" onClick={clearFilters}>
+            <X size={14} />
+            清除筛选
+          </button>
+        )}
       </section>
 
-      <main className="gallery-grid" aria-label="作品列表">
-        {items.length > 0 ? (
-          items.map((item) => <ProjectCard key={item.id} item={item} />)
+      <main className="gallery-main" aria-label="作品列表">
+        {showFeatured && <FeaturedHero item={featured} />}
+
+        {gridItems.length > 0 ? (
+          <section className="gallery-grid" aria-label="作品网格">
+            {gridItems.map((item) => (
+              <ProjectCard key={item.id} item={item} />
+            ))}
+          </section>
         ) : (
           <div className="gallery-empty">
+            <Sparkles size={40} aria-hidden="true" />
             <p>没有找到符合条件的作品。</p>
-            <button
-              className="button-reset"
-              onClick={() => {
-                setQuery("");
-                setCategory("all");
-              }}
-            >
-              清除筛选
-            </button>
+            {hasFilters && (
+              <button className="button-reset" onClick={clearFilters}>
+                清除筛选
+              </button>
+            )}
           </div>
         )}
       </main>
