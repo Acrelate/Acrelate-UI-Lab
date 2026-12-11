@@ -53,6 +53,12 @@ async function main() {
 
   for (const { dir, name } of buildable) {
     console.log(`\n▶ 构建 ${name} ...`);
+    // Ensure an isolated npm install so project-specific dependencies and binaries are present.
+    try {
+      await rm(path.join(dir, "node_modules"), { recursive: true, force: true });
+    } catch {
+      // ignore
+    }
     await run("npm", ["install"], dir);
     await run("npm", ["run", "build"], dir);
 
