@@ -43,9 +43,11 @@ async function main() {
     return;
   }
 
-  // 清空旧的 demos 产物
+  // 清空旧的 demos 产物和项目资源
+  const projectsPublicDir = path.join(root, "apps", "showcase", "public", "projects");
   try {
     await rm(demosDir, { recursive: true, force: true });
+    await rm(projectsPublicDir, { recursive: true, force: true });
   } catch {
     // ignore
   }
@@ -81,6 +83,26 @@ async function main() {
 
     await cp(distDir, targetDir, { recursive: true, force: true });
     console.log(`  ✓ 已复制到 apps/showcase/public/demos/${name}/`);
+
+    // Copy thumbnail and README so gallery cards and preview links work under the base path.
+    try {
+      const metadata = JSON.parse(
+        await readFile(path.join(dir, "project.json"), "utf8"),
+      );
+      const publicTarget = path.join(root, "apps", "showcase", "public", "projects", name);
+      if (metadata.thumbnail) {
+        const src = path.join(dir, metadata.thumbnail);
+        const dest = path.join(publicTarget, metadata.thumbnail);
+        await mkdir(path.dirname(dest), { recursive: true });
+        await cp(src, dest, { force: true });
+      }
+      await mkdir(publicTarget, { recursive: true });
+      await cp(path.join(dir, "README.md"), path.join(publicTarget, "README.md"), {
+        force: true,
+      });
+    } catch {
+      console.warn(`  ⚠ ${name} 封面/README 复制失败，已跳过。`);
+    }
   }
 
   console.log("\nDemo 构建完成。");

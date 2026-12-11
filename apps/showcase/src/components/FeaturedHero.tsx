@@ -6,11 +6,12 @@ interface FeaturedHeroProps {
 }
 
 export function FeaturedHero({ item }: FeaturedHeroProps) {
+  const thumbnailUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}${item.thumbnailPath}`;
   return (
     <section className="featured-hero" aria-label="精选作品">
       <Link to={`/preview/${item.id}`} className="featured-hero-link">
         <div className="featured-hero-media">
-          <img src={item.thumbnailPath} alt={`${item.title} 封面`} />
+          <img src={thumbnailUrl} alt={`${item.title} 封面`} />
         </div>
         <div className="featured-hero-info">
           <span className="featured-hero-label">Featured</span>

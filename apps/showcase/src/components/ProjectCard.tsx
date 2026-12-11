@@ -16,12 +16,13 @@ const categoryLabels: Record<string, string> = {
 };
 
 export function ProjectCard({ item }: ProjectCardProps) {
+  const thumbnailUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}${item.thumbnailPath}`;
   return (
     <article className="project-card">
       <Link to={`/preview/${item.id}`} className="project-card-link">
         <div className="project-card-media">
           <img
-            src={item.thumbnailPath}
+            src={thumbnailUrl}
             alt={`${item.title} 封面`}
             loading="lazy"
           />
