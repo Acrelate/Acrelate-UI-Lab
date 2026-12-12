@@ -1,8 +1,12 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { expect, test, vi } from "vitest";
-import rawCatalog from "../generated/catalog.json";
+import catalogData from "../generated/catalog.json";
 import { Preview } from "./Preview";
+
+import type { CatalogItem } from "../types";
+
+const rawCatalog = catalogData as CatalogItem[];
 
 function renderPreview(id = "background-paths-hero") {
   const router = createMemoryRouter(
