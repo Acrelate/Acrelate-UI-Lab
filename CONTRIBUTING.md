@@ -2,23 +2,15 @@
 
 感谢关注 Acrelate UI Lab。仓库目标是整理和展示高质量网页界面、SaaS 页面与创意 Web 作品。
 
-## 当前作品
+## 收录范围
 
-- `background-paths-hero`：Published，MIT，具有固定上游提交和第三方许可记录。
-- `hello-hero`：Published，MIT-0，原创示例。
-- `shadermate`：Published，MIT，ShaderMate 提交 `e176473` 的官方网站、库、文档、示例和 Playground。
-- `threeui-demo`：Published，MIT，ThreeUI Community（MIT，固定上游提交）三个组件的精选改编。
-- `poco-landing`：Published，MIT，Poco HTML 提交 `4394cbe` 的完整站点，与线上演示同一套页面、样式和脚本。
-- `timer-hugo`：Published，MIT，Timer Hugo 提交 `b34f1ca` 的主题与 exampleSite；上游演示图不可再分发，已换成 Unsplash 许可图片与原创字标。
-- `hugo-saasify`：Published，MIT，Hugo Saasify 提交 `582b152` 的主题与 exampleSite。
+请先查阅[作品目录](./README.md#作品目录)和[收录原则](./README.md#收录原则)，确认来源、授权、运行方式和维护价值。
 
-新作品在正式收录前应先确认来源、授权、运行方式和维护价值。例如 `rishabdesigns/vive` 因其自定义限制性许可证（禁止复制与再发布）不予收录，仅作研究参考。
-
-收录时按作品类型处理：完整网页直接收录原项目并保留原有体验；创意交互优先收录，重点保留动画与交互；开发者工具在有独立 Playground 或可交互 Demo 时收录；组件库挑选有代表性的组件；重复模板只保留有独立设计价值的一份。不能按原体验收录的，不放入 Gallery。当前仍空的分类是 SaaS Dashboard、Interactions 与 Web Applications。
+收录时按作品类型处理：完整网页直接收录原项目并保留原有体验；创意交互优先收录，重点保留动画与交互；开发者工具在有独立 Playground 或可交互 Demo 时收录；组件库挑选有代表性的组件；重复模板只保留有独立设计价值的一份。不能按原体验收录的，不放入 Gallery。
 
 作品 README 会渲染在 Project Detail 页：
 
-- 相对链接与相对图片按发布目录 `/projects/<id>/` 解析；只有 README、LICENSE、THIRD_PARTY_NOTICES 和缩略图会被发布，指向其他本地文件的引用无法在站点上打开（`verify-build` 会在构建期拦下缺失的链接）。
+- 相对链接与相对图片按发布目录 `/projects/<id>/` 解析；发布内容包括 README、许可与第三方声明、素材和字体授权说明及缩略图，指向其他本地文件的引用无法在站点上打开（`verify-build` 会在构建期拦下缺失的链接）。
 - 标题在页面内整体降一级，README 自己的一级标题不会与页面标题冲突。
 - 页内锚点保持原样，由页面接管滚动，不依赖 HashRouter。
 
