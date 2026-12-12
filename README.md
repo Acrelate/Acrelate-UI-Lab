@@ -14,7 +14,7 @@ Acrelate UI Lab 是一个精选高质量开源 Web UI 作品的展示平台，�
 
 ## 作品目录
 
-下表列出当前发布的 15 个作品。点击作品名称查看源码与运行说明，或从右侧直接打开预览。上游版本及第三方素材说明见[来源记录](./REFERENCES.md)。
+下表列出当前发布的 19 个作品。点击作品名称查看源码与运行说明，或从右侧直接打开预览。上游版本及第三方素材说明见[来源记录](./REFERENCES.md)。
 
 | 作品与源码 | 体验内容 | 在线预览 |
 | --- | --- | --- |
@@ -29,6 +29,10 @@ Acrelate UI Lab 是一个精选高质量开源 Web UI 作品的展示平台，�
 | [Skeuomorphic Toggle](./projects/threeui-skeuomorphic-toggle/) | 三种拟物开关 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-skeuomorphic-toggle) |
 | [Liquid Metal Button](./projects/threeui-liquid-metal-button/) | 三种液态金属按钮 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-liquid-metal-button) |
 | [Text Path Studies](./projects/threeui-globe-study/) | 六种文字运动实验 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-globe-study) |
+| [Sketchbook](./projects/threeui-sketchbook/) | 新加坡手绘风格旅行册 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-sketchbook) |
+| [Bookshelf](./projects/threeui-bookshelf/) | 三维书架与翻书交互 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-bookshelf) |
+| [Generative Tree](./projects/threeui-generative-tree/) | 随风生长的生成树 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-generative-tree) |
+| [Sylva Living World](./projects/threeui-sylva-living-world/) | 苔藓与微观植物景观 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-sylva-living-world) |
 | [Poco Landing](./projects/poco-landing/) | 设计机构官网，含服务、作品、博客和联系页 | [浏览网站](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/poco-landing) |
 | [Timer Hugo](./projects/timer-hugo/) | 企业网站主题，含服务介绍、作品展示与博客 | [浏览网站](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/timer-hugo) |
 | [Pehtheme Hugo](./projects/pehtheme-hugo/) | 天文博客，含文章、分类、标签和分页 | [阅读博客](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/pehtheme-hugo) |
