@@ -1,8 +1,16 @@
 # Acrelate UI Lab
 
-[浏览作品集](https://acrelate.github.io/Acrelate-UI-Lab/) · [按标签探索](https://acrelate.github.io/Acrelate-UI-Lab/#/explore) · [贡献指南](./CONTRIBUTING.md)
+**Curated Open-source Web UI Showcase**
 
-Acrelate UI Lab 收录开源网站、界面组件和创意交互。你可以按分类、标签或技术栈查找作品，在桌面、平板和手机视口中预览，再从详情页查看源码、上游版本和适配说明。
+Acrelate UI Lab 是一个精选高质量开源 Web UI 作品的展示平台，专注于收录具有优秀视觉设计、交互体验和可研究源码的网页项目。
+
+这里的每个作品都应该值得浏览、体验和研究。你可以探索不同类型的网站、界面组件与创意交互，在桌面、平板和手机视口中预览实际效果，并进一步查看源码、上游项目及适配说明。
+
+我们关注的不只是网页的视觉呈现，也包括其实现方式、代码质量、技术选型和授权信息。
+
+**Browse · Experience · Explore the Source**
+
+[浏览作品集](https://acrelate.github.io/Acrelate-UI-Lab/) · [按标签探索](https://acrelate.github.io/Acrelate-UI-Lab/#/explore) · [贡献指南](./CONTRIBUTING.md)
 
 ## 作品目录
 
