@@ -42,19 +42,19 @@ Whether you're launching a new SaaS product or refreshing your marketing site, H
 
 ## Documentation
 
-**📖 [Complete Documentation →](docs/README.md)**
+**📖 [Complete Documentation →](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/README.md)**
 
 Comprehensive guides covering everything you need:
 
-- **[Installation Guide](docs/INSTALLATION.md)** - Get started quickly
-- **[Configuration Guide](docs/CONFIGURATION.md)** - All configuration options
-- **[Internationalization Guide](docs/INTERNATIONALIZATION.md)** - Complete i18n and multilingual setup guide
-- **[Layouts Guide](docs/LAYOUTS.md)** - Understanding layouts and templates
-- **[Shortcodes Reference](docs/SHORTCODES.md)** - All 21 shortcodes documented
-- **[Styling Guide](docs/STYLING.md)** - Customize colors, fonts, and styles
-- **[Content Creation Guide](docs/CONTENT-CREATION.md)** - Create pages and blog posts
-- **[Deployment Guide](docs/DEPLOYMENT.md)** - Deploy to various platforms
-- **[Troubleshooting Guide](docs/TROUBLESHOOTING.md)** - Common issues and solutions
+- **[Installation Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/INSTALLATION.md)** - Get started quickly
+- **[Configuration Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/CONFIGURATION.md)** - All configuration options
+- **[Internationalization Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/INTERNATIONALIZATION.md)** - Complete i18n and multilingual setup guide
+- **[Layouts Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/LAYOUTS.md)** - Understanding layouts and templates
+- **[Shortcodes Reference](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/SHORTCODES.md)** - All 21 shortcodes documented
+- **[Styling Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/STYLING.md)** - Customize colors, fonts, and styles
+- **[Content Creation Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/CONTENT-CREATION.md)** - Create pages and blog posts
+- **[Deployment Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/DEPLOYMENT.md)** - Deploy to various platforms
+- **[Troubleshooting Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/TROUBLESHOOTING.md)** - Common issues and solutions
 
 ## Requirements
 
@@ -325,7 +325,7 @@ fontFamily: {
 }
 ```
 
-Both fonts are loaded from Google Fonts by default. To serve them yourself instead (no third-party requests), set `googleFonts = false` under `[params.fonts]` and follow the [Styling Guide](docs/STYLING.md#font-loading).
+Both fonts are loaded from Google Fonts by default. To serve them yourself instead (no third-party requests), set `googleFonts = false` under `[params.fonts]` and follow the [Styling Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/STYLING.md#font-loading).
 
 ### Layout Components
 
@@ -360,7 +360,7 @@ This is perfect for:
 - A/B testing scripts
 - Chat widgets
 
-See the [Configuration Guide](docs/CONFIGURATION.md#custom-head-content) for more details.
+See the [Configuration Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/CONFIGURATION.md#custom-head-content) for more details.
 
 ## Multilingual Support
 
@@ -422,7 +422,7 @@ content/
 
 The language switcher will automatically appear in the header when multiple languages are configured.
 
-**📖 [Full Multilingual Guide →](docs/INTERNATIONALIZATION.md)**
+**📖 [Full Multilingual Guide →](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/INTERNATIONALIZATION.md)**
 
 **💡 Want to see a complete working example?** Check out the [demo site repository](https://github.com/chaoming/hugo-saasify-demo) for a full multilingual setup with English and Simplified Chinese, including all configuration files, translated content, and i18n files.
 
@@ -477,7 +477,7 @@ This theme is released under the [MIT license](https://github.com/chaoming/hugo-
 
 ## Quick Links
 
-- 📖 [Documentation](docs/README.md)
+- 📖 [Documentation](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/README.md)
 - 🎨 [Demo Site](https://saasify-demo.chaoming.li)
 - 🐛 [Report Issues](https://github.com/chaoming/hugo-saasify-theme/issues)
 - 💬 [Discussions](https://github.com/chaoming/hugo-saasify-theme/discussions)
@@ -486,8 +486,8 @@ This theme is released under the [MIT license](https://github.com/chaoming/hugo-
 
 Need help? Check the documentation first:
 
-1. **[Complete Documentation](docs/README.md)** - Start here
-2. **[Troubleshooting Guide](docs/TROUBLESHOOTING.md)** - Common issues
+1. **[Complete Documentation](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/README.md)** - Start here
+2. **[Troubleshooting Guide](https://github.com/chaoming/hugo-saasify-theme/blob/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af/docs/TROUBLESHOOTING.md)** - Common issues
 3. **[GitHub Issues](https://github.com/chaoming/hugo-saasify-theme/issues)** - Report bugs or request features
 
 ## Contributing
