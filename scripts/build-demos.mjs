@@ -125,7 +125,7 @@ async function publishSidecar({ dir, name, metadata }) {
     await cp(readmeSource, readmeTarget, { force: true });
     await assertFile(readmeTarget, `${name} 发布 README.md`);
 
-    for (const optionalFile of ["LICENSE", "THIRD_PARTY_NOTICES.txt", "THIRD_PARTY_NOTICES.md", "LICENSE.md"]) {
+    for (const optionalFile of ["LICENSE", "THIRD_PARTY_NOTICES.txt", "THIRD_PARTY_NOTICES.md", "LICENSE.md", "ASSET-LICENSES.md", "FONT-LICENSES.md"]) {
       const source = path.join(dir, optionalFile);
       const details = await stat(source).catch((error) => {
         if (error.code === "ENOENT") return null;

@@ -13,7 +13,7 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 作品收藏和展示�
 | [Background Paths Hero](./projects/background-paths-hero/) | `published` / Featured | MIT；基于固定 kokonutUI 上游提交的改编研究 |
 | [Hello Hero](./projects/hello-hero/) | `published` | MIT-0；原创响应式 Hero 示例 |
 | [ShaderMate](./projects/shadermate/) | `published` | MIT；ShaderMate 提交 `e176473` 的官方网站，由上游 `build:site` 生成 |
-| [ThreeUI Selected](./projects/threeui-demo/) | `published` | MIT；ThreeUI Community（MIT，固定上游提交）组件精选改编 |
+| [ThreeUI Community](./projects/threeui-demo/) | `published` | MIT；官方 Community 完整站点，43 组组件、104 条组件路由 |
 | [Poco Landing](./projects/poco-landing/) | `published` | MIT；Poco HTML 提交 `4394cbe` 的完整站点，与线上演示同一套页面、样式和脚本 |
 | [Timer Hugo](./projects/timer-hugo/) | `published` | MIT；Timer Hugo 提交 `b34f1ca` 的主题与 exampleSite，演示图已换成 Unsplash 许可图片 |
 | [Hugo Saasify](./projects/hugo-saasify/) | `published` | MIT；Hugo Saasify 提交 `582b152` 的主题与 exampleSite，只修正子路径资源地址 |

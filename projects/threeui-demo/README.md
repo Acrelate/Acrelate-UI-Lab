@@ -1,36 +1,110 @@
-# ThreeUI Selected
+# ThreeUI Community
 
-从 [ThreeUI Community](https://github.com/MengTo/threeui)（MIT）精选三个自包含的 shader
-背景组件，改编为一个单页演示：
+本仓库采用 [上游 68802d5](https://github.com/MengTo/threeui/commit/68802d5428071ada5c20db8094b1649e6bb770ed) 的完整公开版。上游同步报告列出 43 组、104 条路由、163 个变体。Pro、Beta 不属于公开版。运行 `npm ci` 和 `npm run build` 调用原生 `build:site`，输出到 `dist/`。完整库构建入口为 `npm run build:all`。
 
-| 组件 | 上游路径 | 说明 |
-| --- | --- | --- |
-| Dot Matrix | `src/shaders/dot-matrix/` | 指针感应的点阵脉冲网格 |
-| Ribbon Field | `src/shaders/ribbon-field/` | 流动的 WebGL 丝带场 |
-| Condensation | `src/shaders/condensation/` | 冷凝结露的透明背景层 |
+Pages 适配使用相对资源路径和 `?route=`，保留浏览器前进、后退与刷新。移除原站 Google Analytics，调整站点路径断言、Windows 测试路径和 CSS 换行。保留 [MIT](LICENSE)、[资源说明](ASSET-LICENSES.md)、[字体授权](FONT-LICENSES.md) 与 [第三方声明](THIRD_PARTY_NOTICES.md)。目录缩略图、视频和部分场景依赖上游网络。隔离预览限制存储与嵌套页面访问，完整交互可独立打开。
 
-## 改编范围
+以下为上游说明。
 
-- 组件源码（`.tsx` / `.ts`）原样取自固定上游提交
-  [`68802d5`](https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/src/shaders/community.css)，
-  未修改组件逻辑；放入 `src/threeui/`。
-- 上游组件通过 `three128` 别名导入 three@0.128；本作品在 `vite.config.ts` 中把该别名
-  统一解析到随项目安装的 three@0.149（组件仅使用稳定的 WebGLRenderer /
-  ShaderMaterial 基础 API）。
-- 页面布局、标签切换与样式为本仓库原创；`.threeui-background` 等价布局规则改写自
-  上游 `community.css`（MIT），未复制该文件的其余部分。
-- 不包含上游的字体、图片等素材（见上游 `FONT-LICENSES.md` / `ASSET-LICENSES.md`）。
+> **Sponsor ThreeUI:** Linked README placements start at $500/month, with website placements from $1,500/month. [View sponsorship plans](https://threeui.com/sponsorship).
 
-## 运行
+The open-source, login-free edition of ThreeUI. It uses the same application shell, layout, navigation, browse grid, search, themes, responsive behavior, component pages, live renderers, controls, variant picker, and source tabs as the main project.
+
+The catalog is the only product-level difference: Pro and Beta components are removed. Every Community component keeps all of its free variants and controls.
+
+[Browse ThreeUI](https://threeui.com) · [View the source on GitHub](https://github.com/MengTo/threeui)
+
+![ThreeUI Community preview](assets/preview.jpg)
+
+## Sponsor ThreeUI
+
+Sponsorship keeps the open-source Community library maintained and puts your product in front of ThreeUI's developer audience. Website traffic is currently estimated at roughly 90,000 views per day as of 26 August 2026; this is directional traffic context, not a guarantee of sponsor impressions, clicks, or results.
+
+| Plan | Price | Placement and involvement |
+| --- | ---: | --- |
+| Ecosystem Sponsor | $500/month | Linked banner near the top of the public GitHub README, plus a thank-you credit in this sponsorship section. Up to 6 sponsors. |
+| Featured Sponsor | $1,500/month | Everything in Ecosystem, plus a small linked banner in the ThreeUI website documentation sidebar. Up to 2 sponsors. |
+| Ultimate Sponsor | $3,000/month | Both banner placements, one approved fixed-scope integration project per agreement, and priority consideration for maintenance needs, sponsor feedback, and reasonable special requests. All work is mutually agreed in writing. |
+
+[See the complete sponsorship details](https://threeui.com/sponsorship) or email [support@designcode.io](mailto:support@designcode.io?subject=ThreeUI%20sponsorship). Sponsorship does not guarantee roadmap changes, editorial control, exclusivity, or private support.
+
+## Included
+
+- 50 Community parent components
+- 111 Community routes
+- 141 free variant records, plus 23 singleton components (164 browse results)
+- Complete Community implementation source and required assets
+- No authentication, account state, checkout runtime, Pro implementation, or Beta implementation
+- `Get Pro` links to `https://threeui.com/pricing`
+
+## Run locally
 
 ```bash
-npm ci
-npm run dev     # 本地开发
-npm run build   # 产出 dist/
+npm install
+npm run dev
 ```
 
-## 来源与授权
+Run the complete publication boundary, type, and production-build checks:
 
-- 上游：[MengTo/threeui](https://github.com/MengTo/threeui)，MIT，固定上游提交
-  [`68802d5`](https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/src/shaders/community.css)。
-- 上游组件与其衍生部分保留 MIT 授权，见 `LICENSE` 与 `THIRD_PARTY_NOTICES.txt`。
+```bash
+npm run build:all
+```
+
+## Install the React package
+
+Install the public Community component library from npm:
+
+```bash
+npm install @designcodeio/threeui
+```
+
+Import a component and the shared styles:
+
+```tsx
+import { AtTheHorizon } from "@designcodeio/threeui";
+import "@designcodeio/threeui/style.css";
+
+export function Hero() {
+  return <AtTheHorizon />;
+}
+```
+
+For the smallest development import graph, use a component subpath:
+
+```tsx
+import { AtTheHorizon } from "@designcodeio/threeui/components/AtTheHorizon";
+```
+
+Components that render full HTML documents expect their runtime files at the same root-relative URLs used by the ThreeUI preview. Copy the needed files from `node_modules/@designcodeio/threeui/lib-dist/assets/` into your app's public directory, or override the component's `sourceUrl` or `assetBaseUrl` prop where available.
+
+## Pro source access
+
+Pro implementation source is deliberately not published to npm. Active ThreeUI Pro members authenticate through the browser and download an entitled source bundle with the public CLI:
+
+```bash
+npx @designcodeio/threeui-cli add cross-beam
+```
+
+The CLI uses OAuth with PKCE, stores its refreshable session with owner-only permissions, checks the account entitlement on every server request, and refuses to overwrite changed project files unless `--force` is supplied. Run `npx @designcodeio/threeui-cli --help` for login, logout, destination, and development endpoint options.
+
+## Synchronization
+
+The checked-in repository runs independently. Maintainers can refresh its Community subset from a separately held main-project snapshot:
+
+```bash
+npm run sync:community -- /path/to/main-threeui
+```
+
+The sync fails closed, filters Pro and Beta before generating the public import graph, preserves all free metadata and options, removes restricted font assets, and writes:
+
+- `public/community-sync-report.json` — counts plus per-component variant/control parity
+- `public/source-code.json` — Community source bundles used by the Code tab
+- `src/data/shaders.tsx` — Community-only catalog and renderer imports
+
+The private ThreeUI repository runs this synchronization after every successful push to `main`. A no-op sync exits without a release. Changes update the `automation/community-sync` branch and open one reviewed pull request here. New public components, variants, or controls infer a minor release; removals infer a major release; compatible source changes infer a patch release. Merging a versioned sync pull request publishes the new package through npm trusted publishing with provenance.
+
+The public workflow also runs a clean build, boundary audit, package creation, and anonymous installation smoke test before release. The Pro installer is versioned and published separately; changes to Pro component content do not require a CLI release.
+
+## License
+
+Application code, Community component code, and ThreeUI-authored Community imagery are MIT licensed. Bundled open fonts remain under the SIL Open Font License 1.1, and bundled Three.js runtime files remain MIT licensed. Remote catalog thumbnails and previews loaded from `https://threeui.com` are not redistributed by this repository. See `ASSET-LICENSES.md`, `FONT-LICENSES.md`, and `THIRD_PARTY_NOTICES.md`.
