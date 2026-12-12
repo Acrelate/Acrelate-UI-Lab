@@ -34,7 +34,7 @@ export function Gallery() {
     return categoryOrder
       .map((value) => ({
         value,
-        items: rest.filter((item) => item.category === value),
+        items: rest.filter((item) => item.category === value).slice(0, 3),
         total: catalog.filter((item) => item.category === value).length,
       }))
       .filter((section) => section.items.length > 0);

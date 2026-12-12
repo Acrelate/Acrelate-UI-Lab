@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { expect, test } from "vitest";
-import { catalog } from "../lib/catalog";
+import { catalog, categoryOrder, getFeatured } from "../lib/catalog";
 import { Gallery } from "./Gallery";
 import { I18nProvider } from "../i18n";
 
@@ -19,9 +19,28 @@ function renderHome() {
   return router;
 }
 
-test("home leads to the detail page of the featured work and of every indexed work", () => {
+test("home shows up to three non-featured works per category with full counts and Explore links", () => {
   renderHome();
-  for (const item of catalog) {
+  const featured = getFeatured();
+  const displayed = featured ? [featured] : [];
+  const sections = Array.from(document.querySelectorAll(".home-category"));
+  for (const category of categoryOrder) {
+    const all = catalog.filter((item) => item.category === category);
+    const picks = all.filter((item) => item !== featured).slice(0, 3);
+    if (!picks.length) continue;
+    const section = sections.shift()!;
+    expect(section.querySelector(".home-category-count")?.textContent).toBe(
+      String(all.length).padStart(2, "0"),
+    );
+    expect(section.querySelector(".home-category-aside a")?.getAttribute("href")).toBe(
+      `/explore?category=${category}`,
+    );
+    expect(Array.from(section.querySelectorAll(".project-card-link"), (link) => link.getAttribute("href")))
+      .toEqual(picks.map((item) => `/projects/${item.id}`));
+    displayed.push(...picks);
+  }
+  expect(sections).toHaveLength(0);
+  for (const item of displayed) {
     const detail = screen.getByRole("link", { name: `${item.title}：查看作品详情` });
     expect(detail.getAttribute("href")).toBe(`/projects/${item.id}`);
     const preview = screen.getByRole("link", { name: `${item.title}：打开 Live Preview` });
