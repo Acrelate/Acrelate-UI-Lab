@@ -26,8 +26,8 @@ async function createOutput(root) {
     writeFile(path.join(dist, "assets", "index.js"), "console.log('showcase');"),
     writeFile(path.join(dist, "assets", "index.css"), '.hero { background-image: url("./cover.png"); }'),
     writeFile(path.join(dist, "assets", "cover.png"), "image"),
-    writeFile(path.join(dist, "demos", "published-project", "index.html"), '<script type="module" src="./assets/demo.js"></script>'),
-    writeFile(path.join(dist, "demos", "published-project", "assets", "demo.js"), 'import "./extra.js";\nconsole.log("demo");'),
+    writeFile(path.join(dist, "demos", "published-project", "index.html"), '<link rel=canonical href=./><script type="module" src="./assets/demo.js"></script>'),
+    writeFile(path.join(dist, "demos", "published-project", "assets", "demo.js"), 'import "./extra.js";\nconsole.log(`import "example/style.css";`);'),
     writeFile(path.join(dist, "demos", "published-project", "assets", "extra.js"), "console.log('extra');"),
     writeFile(path.join(dist, "projects", "published-project", "README.md"), "# Published\n"),
     writeFile(path.join(dist, "projects", "published-project", "public", "thumbnail.png"), "image"),
@@ -78,6 +78,12 @@ test("build output contains exactly the published catalog and its complete stati
   assert.match(missingImport.stderr, /extra\.js/);
 
   await writeFile(extraScript, "console.log('extra');");
+  await writeFile(demoScript, 'import("./missing-chunk.js");');
+  const missingChunk = runScript("verify-build.mjs", root);
+  assert.equal(missingChunk.status, 1);
+  assert.match(missingChunk.stderr, /missing-chunk\.js/);
+
+  await writeFile(demoScript, 'import "./extra.js";');
   await rm(path.join(dist, "assets", "cover.png"));
   const missingCssAsset = runScript("verify-build.mjs", root);
   assert.equal(missingCssAsset.status, 1);

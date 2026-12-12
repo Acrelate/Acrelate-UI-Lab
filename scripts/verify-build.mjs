@@ -1,3 +1,5 @@
+import { parse } from "acorn";
+import { simple } from "acorn-walk";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
@@ -54,7 +56,7 @@ function attributeValues(tag, name) {
   const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]+)"|'([^']+)'|([^\\s>]+))`, "i"));
   if (!match) return [];
   let value = match[1] ?? match[2] ?? match[3];
-  if (match[3] && tag.endsWith("/>") && value.endsWith("/")) value = value.slice(0, -1);
+  if (match[3] && tag.endsWith("/>") && value.endsWith("/") && !value.endsWith("./")) value = value.slice(0, -1);
   if (name === "srcset") {
     return value.split(",").map((candidate) => candidate.trim().split(/\s+/, 1)[0]);
   }
@@ -93,14 +95,22 @@ async function verifyCss(assetPath) {
 
 async function verifyJsContent(assetPath, source) {
   const references = [];
-  const patterns = [
-    /(?:import|export)\s+(?:[^"'()]*?\s+from\s*)?["']([^"']+)["']/g,
-    /\bimport\(\s*["']([^"']+)["']\s*\)/g,
-    /\bnew\s+URL\(\s*["']([^"']+)["']\s*,\s*import\.meta\.url\s*\)/g,
-  ];
-  for (const pattern of patterns) {
-    for (const match of source.matchAll(pattern)) references.push(match[1]);
+  // Documentation bundles contain import examples inside strings and templates.
+  const program = parse(source, { ecmaVersion: "latest", sourceType: "module" });
+  function collect(node) {
+    if (typeof node?.value === "string") references.push(node.value);
   }
+  simple(program, {
+    ImportDeclaration: node => collect(node.source),
+    ExportNamedDeclaration: node => collect(node.source),
+    ExportAllDeclaration: node => collect(node.source),
+    ImportExpression: node => collect(node.source),
+    NewExpression(node) {
+      const [target, base] = node.arguments;
+      if (node.callee.name === "URL" && base?.object?.type === "MetaProperty" &&
+          base.object.meta.name === "import" && base.property.name === "url") collect(target);
+    },
+  });
   for (const reference of references) await verifyReference(assetPath, reference);
 }
 
