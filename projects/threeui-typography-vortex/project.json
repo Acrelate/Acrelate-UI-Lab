@@ -1,0 +1,32 @@
+{
+  "id": "threeui-typography-vortex",
+  "title": "Typography Vortex",
+  "description": "环形文字随指针散开，点击或轻触会将字符吸入旋涡。",
+  "category": "interactions",
+  "tags": [
+    "typography",
+    "particles",
+    "canvas"
+  ],
+  "technologies": [
+    "React",
+    "TypeScript",
+    "Canvas 2D"
+  ],
+  "thumbnail": "assets/preview.jpg",
+  "featured": false,
+  "status": "published",
+  "responsive": true,
+  "theme": [
+    "dark"
+  ],
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/Acrelate/Acrelate-UI-Lab/tree/main/projects/threeui-typography-vortex",
+    "upstream": "https://github.com/MengTo/threeui/commit/68802d5428071ada5c20db8094b1649e6bb770ed",
+    "upstreamLabel": "MengTo/threeui · 68802d5 · MIT"
+  },
+  "preview": {
+    "trust": "isolated"
+  }
+}

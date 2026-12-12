@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #080808;
+  color: #eee;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+#root { position: relative; }
+
+/* Three.js writes fixed inline dimensions. Keep the canvas tracking its host
+   so the renderer reads the new client size on viewport changes. */
+.temple-night-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}

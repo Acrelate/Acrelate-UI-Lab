@@ -14,13 +14,18 @@ Acrelate UI Lab 是一个精选高质量开源 Web UI 作品的展示平台，�
 
 ## 作品目录
 
-下表列出当前发布的 7 个作品。点击作品名称查看源码与运行说明，或从右侧直接打开预览。上游版本及第三方素材说明见[来源记录](./REFERENCES.md)。
+下表列出当前发布的 12 个作品。点击作品名称查看源码与运行说明，或从右侧直接打开预览。上游版本及第三方素材说明见[来源记录](./REFERENCES.md)。
 
 | 作品与源码 | 体验内容 | 在线预览 |
 | --- | --- | --- |
 | [Background Paths Hero](./projects/background-paths-hero/) | SVG 路径动画与动态标题 | [查看首屏](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/background-paths-hero) |
 | [ShaderMate](./projects/shadermate/) | WebGL 着色器示例、文档和 GLSL Playground | [试用编辑器](https://acrelate.github.io/Acrelate-UI-Lab/demos/shadermate/examples/livecode/) |
 | [ThreeUI Community](./projects/threeui-demo/) | Three.js 组件、实时参数调节与源码 | [浏览组件](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-demo) |
+| [Liquid Form](./projects/threeui-liquid-form/) | 液态金属与指针形变 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-liquid-form) |
+| [Typography Vortex](./projects/threeui-typography-vortex/) | 环形文字与吸入动画 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-typography-vortex) |
+| [Semantic Bloom](./projects/threeui-semantic-bloom/) | 可编辑文字粒子与主题切换 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-semantic-bloom) |
+| [Temple Night](./projects/threeui-temple-night/) | 月夜山寺与视差粒子 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-temple-night) |
+| [Animated Top Dock](./projects/threeui-animated-top-dock/) | 四种交互导航样式 | [体验作品](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/threeui-animated-top-dock) |
 | [Poco Landing](./projects/poco-landing/) | 设计机构官网，含服务、作品、博客和联系页 | [浏览网站](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/poco-landing) |
 | [Timer Hugo](./projects/timer-hugo/) | 企业网站主题，含服务介绍、作品展示与博客 | [浏览网站](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/timer-hugo) |
 | [Pehtheme Hugo](./projects/pehtheme-hugo/) | 天文博客，含文章、分类、标签和分页 | [阅读博客](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/pehtheme-hugo) |

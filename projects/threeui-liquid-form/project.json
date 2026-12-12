@@ -1,0 +1,34 @@
+{
+  "id": "threeui-liquid-form",
+  "title": "Liquid Form",
+  "description": "移动指针改变液态金属的反射和形变，观察片元着色器如何模拟流动表面。",
+  "category": "creative-web",
+  "tags": [
+    "webgl",
+    "glsl",
+    "liquid",
+    "metal"
+  ],
+  "technologies": [
+    "React",
+    "TypeScript",
+    "WebGL",
+    "GLSL"
+  ],
+  "thumbnail": "assets/preview.jpg",
+  "featured": false,
+  "status": "published",
+  "responsive": true,
+  "theme": [
+    "dark"
+  ],
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/Acrelate/Acrelate-UI-Lab/tree/main/projects/threeui-liquid-form",
+    "upstream": "https://github.com/MengTo/threeui/commit/68802d5428071ada5c20db8094b1649e6bb770ed",
+    "upstreamLabel": "MengTo/threeui · 68802d5 · MIT"
+  },
+  "preview": {
+    "trust": "isolated"
+  }
+}
