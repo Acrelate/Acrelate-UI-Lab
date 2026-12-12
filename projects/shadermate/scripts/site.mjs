@@ -12,7 +12,7 @@ import { join, dirname, extname, relative, posix, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { renderMarkdown, highlightCode } from './markdown.mjs';
 import {
-   ROOT_DIR as ROOT, pkg, SITE_URL, REPO, esc, absUrl, headTags, announceHtml, navHtml, footerHtml, scriptsHtml, markSvg,
+   ROOT_DIR as ROOT, pkg, REPO, esc, absUrl, headTags, announceHtml, navHtml, footerHtml, scriptsHtml, markSvg,
 } from './templates.mjs';
 
 export { ROOT };
@@ -262,7 +262,6 @@ export function buildSite(out = OUT_DIR) {
          if (name.endsWith('.html')) {
             const depth = r.split('/').length - 1;
             let html = transformHtml(readFileSync(src, 'utf8'), '../'.repeat(depth) || './', r);
-            if (r === '404.html') html = html.replace('<head>', `<head>\n<base href="${new URL(SITE_URL).pathname}">`);   // 404 is served from any depth
             writeFileSync(dst, explicitLinks(html)); pages++;
          } else cpSync(src, dst);
       }

@@ -1,6 +1,6 @@
 # ShaderMate
 
-Acrelate UI Lab 收录的是提交 `e1764736e10fb1521b70788bbf222e53bfe19a3c` 的官方仓库，包含库源码、类型、测试和 `site/` 整站。页面、样式、文档、示例和 Playground 保持上游内容。Windows 检出的文档是 CRLF，读取时先转成 LF，否则官方 front matter 解析会失败、标题退回文件名。`npm run build` 先执行官方 `build:site`（库构建后由 `scripts/build-site.mjs` 写入 `_site/`），再把完整 `_site/` 复制到 UI Lab 需要的 `dist/`。`npm test` 仍只构建库并运行上游测试。文档和首页里的安装示例继续指向 jsDelivr 上的官方包。Showcase 预览是隔离 iframe，不能授予摄像头或麦克风；站点本身不依赖这两项。
+Acrelate UI Lab 收录的是提交 `e1764736e10fb1521b70788bbf222e53bfe19a3c` 的官方仓库，包含库源码、类型、测试和 `site/` 整站。页面、样式、文档、示例和 Playground 保持上游内容。作品内的 404.html 使用相对路径，不接管整站的错误路由。Windows 检出的文档是 CRLF，读取时先转成 LF，否则官方 front matter 解析会失败、标题退回文件名。`npm run build` 先执行官方 `build:site`（库构建后由 `scripts/build-site.mjs` 写入 `_site/`），再把完整 `_site/` 复制到 UI Lab 需要的 `dist/`。`npm test` 仍只构建库并运行上游测试。文档和首页里的安装示例继续指向 jsDelivr 上的官方包。Showcase 预览是隔离 iframe，不能授予摄像头或麦克风；站点本身不依赖这两项。
 
 # ShaderMate
 
@@ -53,7 +53,7 @@ What's in the box: multipass and ping-pong float buffers, images / video / webca
 | [ShaderToy & FragCoord.xyz](https://tezumie.github.io/ShaderMate/docs/shadertoy-fragcoord/) | Paste-compatibility |
 | [Recipes](https://tezumie.github.io/ShaderMate/docs/recipes/) | Backgrounds, hover buttons, trails, many scenes on one canvas |
 
-The docs live in [`site/docs/`](site/docs/) as Markdown and the examples in [`site/examples/`](site/examples/).
+The docs live in [`site/docs/`](https://github.com/Tezumie/ShaderMate/tree/e1764736e10fb1521b70788bbf222e53bfe19a3c/site/docs/) as Markdown and the examples in [`site/examples/`](https://github.com/Tezumie/ShaderMate/tree/e1764736e10fb1521b70788bbf222e53bfe19a3c/site/examples/).
 
 ## Development
 
