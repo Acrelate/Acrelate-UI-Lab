@@ -192,7 +192,10 @@
             <div class="map-area">
                 <div class="container">
                     <div class="map">
-                        <div id="map" data-aos="fade-up"></div>
+                        <div id="map" data-aos="fade-up">
+                            <iframe title="Google Maps" width="100%" height="100%" style="border:0" loading="lazy"
+                                src="https://maps.google.com/maps?ll=-34.397,150.644&amp;z=8&amp;output=embed"></iframe>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -360,23 +363,8 @@
         <script src="assets/js/vendor/jquery-1.12.4.min.js"></script>
         <script src="assets/js/popper.min.js"></script>
         <script src="assets/js/bootstrap.min.js"></script>
-        <script src="assets/js/main.js"></script>
         <script src="assets/js/aos.js"></script>
-        <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC5AEaa68Gwdkn83EdC48CzkZPZldbEsyM&callback=initMap"></script>
-        <script>
-            let map;
-
-            function initMap() {
-                map = new google.maps.Map(document.getElementById("map"), {
-                    center: { lat: -34.397, lng: 150.644 },
-                    zoom: 8,
-                });
-            }
-            AOS.init({
-                    duration: 1000,
-                });
-            
-        </script>
+        <script src="assets/js/main.js"></script>
                 <!-- Purchase Button -->
         <div class="templatecookie-btn">
             <a href="https://1.envato.market/e4QrVj" class="purchase-btn">
