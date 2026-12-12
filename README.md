@@ -2,7 +2,7 @@
 
 > 精选网页 UI 设计、SaaS 界面与创意交互体验作品集。
 
-Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 实验室。作品保持独立源码、依赖和运行方式，统一 Showcase 负责发现、说明和预览，不直接导入作品源码。
+Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 作品收藏和展示平台。我们优先收录具有设计价值、交互特色或实际参考意义的开源网页项目，尽可能保留上游项目的原始源码、页面结构、视觉设计和完整功能。Showcase 统一负责作品发现、介绍和预览；作品可以使用各自原生技术栈，并根据运行要求采用本地构建或独立部署。
 
 线上地址：https://acrelate.github.io/Acrelate-UI-Lab/
 
@@ -17,7 +17,7 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 实验室。作品保�
 | [Poco Landing](./projects/poco-landing/) | `published` | MIT；Poco HTML 提交 `4394cbe` 的完整站点，与线上演示同一套页面、样式和脚本 |
 | [Timer Hugo](./projects/timer-hugo/) | `published` | MIT；Timer Hugo 提交 `b34f1ca` 的主题与 exampleSite，演示图已换成 Unsplash 许可图片 |
 
-当前 Gallery 有两个 Hero 作品、一个 Creative/3D shader 演示、一个组件精选演示和两份落地页。SaaS、Dashboard、Web 应用和 Interactions 仍空。`rishabdesigns/vive` 经评估因其自定义限制性许可证（禁止复制与再发布代码）不收录，仅作为设计研究参考。
+当前 Gallery 有两个 Hero 作品、一个 Creative/3D shader 演示、一个组件精选演示和两份落地页。SaaS、Dashboard、Web 应用和 Interactions 仍空。\`rishabdesigns/vive\` 经评估因其自定义限制性许可证（禁止复制与再发布代码）不收录，仅作为设计研究参考。
 
 已实现：
 
@@ -68,7 +68,7 @@ Acrelate-UI-Lab/
 pnpm install
 ```
 
-`projects/` 不属于 pnpm workspace。`build:demos` 和作品测试使用各作品自己的 `package-lock.json` 执行 `npm ci`，确保 React、TypeScript 与类型包版本互不污染，也不会与根目录安装重复。
+`projects/` 不属于 pnpm workspace。\`build:demos\` 和作品测试使用各作品自己的 `package-lock.json` 执行 `npm ci`，确保 React、TypeScript 与类型包版本互不污染，也不会与根目录安装重复。
 
 校验、测试和生产构建：
 
@@ -115,10 +115,23 @@ cmd /d /c "set BASE_URL=/Acrelate-UI-Lab/&& pnpm build:showcase"
 | Interactions | 滚动动画、微交互、页面转场 |
 | Creative Web | Three.js、WebGL、3D 场景与实验 |
 
-## 设计原则
+## Acrelate UI Lab 收录原则
+
+Acrelate UI Lab 以收录和呈现优秀的原始网页作品为目标。对于许可证允许使用和分发的项目，优先采用上游原始源码，尽可能保留原版设计与完整体验，而不是仅借鉴视觉后重新制作一个简化版本。
+
+1. **优先使用原始源码**：对于 MIT、Apache 等允许相应使用和分发的许可证，优先直接引入上游原始代码。遵守对应许可证的版权声明、许可文本、署名及其他义务；GPL 等许可证单独评估并按其要求履行义务。
+2. **保留原版完整体验**：不擅自删减页面、动画、交互、文档和功能。收录目标是让访问者体验原项目，而不是用截图、视觉仿制或简化 Demo 替代原作。确实无法保留的部分必须说明原因。
+3. **允许不同技术栈共存**：不要求所有项目统一使用 React、Vite 或其他框架。优先使用上游项目自己的技术栈、依赖和构建流程，只做必要且可追溯的适配。
+4. **允许独立部署**：需要服务器、后端服务或特殊运行环境的项目，可以保持原有架构并独立部署，再通过 UI Lab 提供统一作品入口。能否嵌入 Preview，取决于目标站点的 iframe、安全策略和运行条件；无法嵌入时可提供独立打开入口。不得为了强行静态化而破坏原版功能。
+5. **保留上游来源和授权**：记录上游仓库地址、固定提交 SHA、许可证、第三方素材来源，以及为适配 UI Lab 所做的必要修改。确保作品来源可追溯、版本可复现。
+6. **不允许未经授权的素材混用**：仓库源码许可证不自动覆盖所有图片、字体、视频、Logo、音频、3D 模型、纹理或其他第三方素材。对这些资源单独核实授权；无法确认再分发权限时，应取得许可、替换为明确可用的素材，或避免公开分发该资源。
+
+**收录判断要区分授权、技术和展示方式**：技术栈不同、需要独立部署或无法嵌入 iframe，不等于许可证不允许使用；应先评估保留原版体验的可行集成方式。只有在授权不允许、关键素材无法合法使用，或技术上确实无法合理运行时，才考虑不收录。不得把“只能借鉴模仿”当作默认方案。
+
+## 工程与维护原则
 
 1. **作品独立**：每个作品有自己的源码、依赖和运行说明。
-2. **主站统一**：Showcase 只消费 Catalog 和构建产物。
+2. **主站统一**：Showcase 统一消费 Catalog 和构建产物，并为作品提供一致的发现、详情和预览入口。
 3. **元数据驱动**：作品信息来自 `project.json`，Catalog 不可手改。
 4. **按需抽象**：不提前创建共享包、CMS 或复杂同步设施。
 5. **来源可追溯**：记录第三方代码、图片、字体、模型和其他素材的来源与授权。
