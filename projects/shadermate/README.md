@@ -1,8 +1,10 @@
 # ShaderMate
 
-Acrelate UI Lab 收录的是提交 `e1764736e10fb1521b70788bbf222e53bfe19a3c` 的官方仓库，包含库源码、类型、测试和 `site/` 整站。页面、样式、文档、示例和 Playground 保持上游内容。作品内的 404.html 使用相对路径，不接管整站的错误路由。Windows 检出的文档是 CRLF，读取时先转成 LF，否则官方 front matter 解析会失败、标题退回文件名。`npm run build` 先执行官方 `build:site`（库构建后由 `scripts/build-site.mjs` 写入 `_site/`），再把完整 `_site/` 复制到 UI Lab 需要的 `dist/`。`npm test` 仍只构建库并运行上游测试。文档和首页里的安装示例继续指向 jsDelivr 上的官方包。Showcase 预览是隔离 iframe，不能授予摄像头或麦克风；站点本身不依赖这两项。
+Acrelate UI Lab 收录的是[上游提交 e176473](https://github.com/Tezumie/ShaderMate/commit/e1764736e10fb1521b70788bbf222e53bfe19a3c) 的官方仓库，包含库源码、类型、测试和 `site/` 整站。页面、样式、文档、示例和 Playground 保持上游内容。作品内的 404.html 使用相对路径，不接管整站的错误路由。Windows 检出的文档是 CRLF，读取时先转成 LF，否则官方 front matter 解析会失败、标题退回文件名。`npm run build` 先执行官方 `build:site`（库构建后由 `scripts/build-site.mjs` 写入 `_site/`），再把完整 `_site/` 复制到 UI Lab 需要的 `dist/`。`npm test` 仍只构建库并运行上游测试。文档和首页里的安装示例继续指向 jsDelivr 上的官方包。Showcase 预览是隔离 iframe，不能授予摄像头或麦克风；站点本身不依赖这两项。
 
-# ShaderMate
+在作品目录先运行 `npm ci`。如需同时测试库和预览站点，请先运行 `npm test`，再运行 `npm run build`。截图和录制请使用独立打开入口。依赖及字体见[第三方声明](THIRD_PARTY_NOTICES.txt)。
+
+## 上游项目说明
 
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-♥-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Tezumie)
 [![npm](https://img.shields.io/npm/v/shadermate?color=c6ff3d&labelColor=05050a)](https://www.npmjs.com/package/shadermate)

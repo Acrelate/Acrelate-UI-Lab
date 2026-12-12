@@ -6,6 +6,8 @@ Acrelate UI Lab 收录开源网站、界面组件和创意交互。你可以按�
 
 ## 作品目录
 
+下表列出当前发布的 7 个作品。点击作品名称查看源码与运行说明，或从右侧直接打开预览。上游版本及第三方素材说明见[来源记录](./REFERENCES.md)。
+
 | 作品与源码 | 体验内容 | 在线预览 |
 | --- | --- | --- |
 | [Background Paths Hero](./projects/background-paths-hero/) | SVG 路径动画与动态标题 | [查看首屏](https://acrelate.github.io/Acrelate-UI-Lab/#/preview/background-paths-hero) |
@@ -27,7 +29,7 @@ pnpm build:demos
 pnpm dev:showcase
 ```
 
-主站位于 [apps/showcase](./apps/showcase/)，使用 React、TypeScript 和 Vite。各作品在 [projects](./projects/) 下独立管理依赖。修改作品元数据后运行 `pnpm catalog:generate`，修改作品源码、封面或说明后运行 `pnpm build:demos`。
+主站位于 [apps/showcase](./apps/showcase/)，使用 React、TypeScript 和 Vite。各作品在 [projects](./projects/) 下独立管理依赖。只改元数据时运行 `pnpm catalog:generate`，只改源码、封面内容或说明时运行 `pnpm build:demos`。新增、移除作品或更改发布状态、预览地址、封面路径时，两条命令都要执行。
 
 ## 测试与发布
 
@@ -50,6 +52,6 @@ pnpm build:showcase
 
 ## 开发文档
 
-[贡献指南](./CONTRIBUTING.md) · [架构说明](./docs/ARCHITECTURE.md) · [作品目录规范](./docs/PROJECT-STANDARDS.md) · [版权与授权指南](./docs/LICENSE-GUIDE.md) · [来源记录](./REFERENCES.md)
+[贡献指南](./CONTRIBUTING.md) · [主站开发](./apps/showcase/README.md) · [架构说明](./docs/ARCHITECTURE.md) · [作品目录规范](./docs/PROJECT-STANDARDS.md) · [版权与授权指南](./docs/LICENSE-GUIDE.md) · [来源记录](./REFERENCES.md)
 
 各作品及第三方素材分别适用其自身的许可证，具体条款见作品目录中的许可文件和来源说明。

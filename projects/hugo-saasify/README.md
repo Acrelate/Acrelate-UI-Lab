@@ -1,6 +1,10 @@
 # Hugo Saasify Theme
 
-Acrelate UI Lab 收录的是提交 `582b152e7b28d4cc30b1a2115cd7a7443fe5a2af` 的原主题和 exampleSite。示例文案、图片和菜单保持上游内容。为了能在 Showcase 子路径里打开，exampleSite 使用 `baseURL = "/"` 与 `relativeURLs = true`，样式表和社交图标改为 `relURL`，并关闭了 `enableGitInfo`（本目录不保留上游 Git 历史）。Google Fonts 仍会在浏览器里请求 Inter 与 Plus Jakarta Sans。订阅表单仍是上游的 Formspree 占位。`/signin`、`/get-started` 和 `/demo` 在示例内容里没有对应页面。
+Acrelate UI Lab 收录的是[上游提交 582b152](https://github.com/chaoming/hugo-saasify-theme/commit/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af) 的原主题和 exampleSite。示例文案、图片和菜单保持上游内容。为了能在 Showcase 子路径里打开，exampleSite 使用 `baseURL = "/"` 与 `relativeURLs = true`，样式表和社交图标改为 `relURL`，并关闭了 `enableGitInfo`（本目录不保留上游 Git 历史）。Google Fonts 仍会在浏览器里请求 Inter 与 Plus Jakarta Sans。订阅表单仍是上游的 Formspree 占位。`/signin`、`/get-started` 和 `/demo` 在示例内容里没有对应页面。
+
+在项目目录执行 `npm ci` 和 `npm run build`，先生成 Tailwind 样式，再用 Hugo 构建到 `dist/`。Gallery 使用[示例首页截图](images/saasify-home.png)。主题授权见 [MIT 许可证](LICENSE)。
+
+## 上游主题说明
 
 A modern and elegant Hugo theme specifically designed for building **SaaS marketing websites**. Built with TailwindCSS, this theme provides a clean, professional look while maintaining excellent performance and customization options.
 

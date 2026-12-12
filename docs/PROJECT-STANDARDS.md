@@ -1,139 +1,54 @@
 # 作品目录规范
 
-## 目录结构
+每个作品放在 `projects/<id>/`。接入前先核对[来源与授权](./LICENSE-GUIDE.md)，固定上游提交，保留原生构建、页面、文档、示例和核心交互。作品 README 应说明实际保留的范围、适配改动和已知限制。
 
-每个作品独立放在 `projects/{project-id}/`：
+## 文件与依赖
 
-- `project.json`（必需）
-- `README.md`（必需）
-- `package.json` 与 `package-lock.json`（当前流水线必需）
-- `index.html`（必需）
-- `src/`、`public/`、`tests/`（按需）
-- `LICENSE`、`THIRD_PARTY_NOTICES`（按授权情况必需）
+| 文件 | 约定 |
+| --- | --- |
+| `project.json` | 目录、详情和预览使用的元数据 |
+| `README.md` | 独立运行步骤、上游版本、修改记录、运行限制及授权说明 |
+| `package.json`、`package-lock.json` | 当前流水线使用 npm 锁文件。所有已发布项目都须声明非空的 `scripts.build` |
+| `index.html` | 校验要求的根入口。原生入口在其他位置时，可在此说明源码入口和构建方式 |
+| 封面 | `thumbnail` 指定的项目内文件，建议使用 16∶10 的真实页面截图 |
+| 许可证与第三方声明 | 保留原始文件及版权信息，按实际依赖和素材附加必要声明 |
 
-Published 项目必须提供 build 脚本并生成 `dist/index.html`。无运行时依赖的静态作品也应使用可复现的轻量构建脚本，而不是跳过输出检查。设置了 `preview.href` 的外部预览不在此列，见下文。
-
-## 谁按这份规范执行
-
-Codex、Cursor 和 zcode 在收录、构建、授权审查和发布时执行本文件与 [LICENSE-GUIDE.md](./LICENSE-GUIDE.md)。README 和 CONTRIBUTING 说明原则；这里把原则写成构建和发布步骤。两份文档不一致时，以能保留原体验、且许可允许再分发的做法为准，并先改文档再改作品。
-
-Showcase 只读取 Catalog 和构建产物，不把 `projects/` 源码打进主站包。这不等于禁止把已授权的原项目放进 `projects/`。架构说明里的「不直接导入作品源码」指的是这条应用边界。
-
-## 收录如何落地
-
-先按 [LICENSE-GUIDE.md](./LICENSE-GUIDE.md) 确认可以再分发，再选一条路径。不要用自制页面代替原体验。
-
-1. **完整网页**：把原仓库的固定提交放进 `projects/{id}/`。保留原页面、样式、交互、素材和官方构建。只做能在 `/demos/{id}/` 下打开的最少路径调整（相对 URL、`baseURL`）。不要重写一套页面，也不要用少量场景冒充完整站点。
-2. **原体验依赖服务端**：cookie、Server Actions 或自有 API 是原体验的一部分时，不要拆成静态页。有真实独立部署地址后，把绝对 `https` 地址写入 `preview.href`。官方站点禁止嵌入时，`preview.embed` 设为 `link`，只提供新标签页。没有部署地址就不发布。
-3. **创意交互**：优先收录，并保留原动画与交互。原素材不能再分发，或官方站点不能嵌入时，不发布程序化替代品。
-4. **开发者工具**：只在有官方 Playground 或可交互 Demo 时收录，并使用那套官方站点和构建。
-5. **组件库**：挑选有代表性的组件。作品本身就是官方文档站加 Playground 时，按完整网页收录整站。
-6. **重复模板**：只保留有独立设计价值的一份。
-7. **不能保留原体验**：不进入 Gallery，不用改编版占位。无权再分发的源码不要放进 `projects/`。
-
-## 构建
-
-- 已发布且没有 `preview.href` 的项目，`npm run build` 必须产出 `dist/index.html`。`build-demos` 会先删除旧 `dist/`，再执行 `npm ci` 和 `npm run build`。
-- 上游若把站点写到 `_site/`、`out/` 或其他目录，`npm run build` 只做薄包装：先跑官方构建，再把完整输出复制到 `dist/`。不要重写站点生成器。
-- 官方 `build` 若先把库写进 `dist/`、再把网站写到别处，同一次 `npm run build` 里必须先完成库构建和站点生成，最后用站点覆盖 `dist/`。库测试应调用库构建，避免测到被站点覆盖后的目录。
-- 校验要求项目根目录有 `index.html`。原站入口在子目录时，根上的文件只说明源码位置；发布入口仍是 `dist/index.html`。
-- 引入的上游仓库去掉嵌套 `.git`，由本仓库跟踪文件。
-- `dist/`、`_site/`、`node_modules/` 和 Showcase 的 `public/demos/`、`public/projects/`、`catalog.json` 不提交。
-- `source.upstream` 使用固定提交 URL。子路径托管用相对资源地址。不改文案、版式和交互。
-- 上游解析器只认 LF、而 Windows 检出是 CRLF 时，在读取处把换行规范成 LF，不改写正文。
-
-## 发布平台
-
-GitHub Pages 是默认发布平台，`BASE_URL=/Acrelate-UI-Lab/`。独立部署只用于 Pages 提供不了的运行能力。
-
-- 纯 HTML、Hugo、可静态导出的 Next，以及浏览器内的 Canvas、WebGL、Three.js，走统一 Pages。调用作品自己的构建工具，不把它改写成 Vite。
-- 统一部署必须在仓库子路径下检查资源 URL、路由、刷新、字体、图片、脚本、Shader 和动态导入。只在 localhost 根路径通过不算完成。
-- 必须有 Node 服务、SSR、数据库或其他 Pages 不提供的能力时，使用真实独立部署，并把地址写入 `preview.href`。UI Lab 仍提供卡片、详情、来源和授权说明。
-- 能否嵌入取决于目标站点的 CSP、`X-Frame-Options` 和功能需求。不能嵌入就用 `preview.embed=link`。不要放宽 sandbox 去绕过上游安全策略。
-- 静态化会使登录、API、持久化或服务端渲染失效时，改为独立部署，不删功能来迁就 Pages。
-
-## 标为 published 之前
-
-- 上游仓库、固定提交或版本已写入 `source.upstream`。
-- 源码许可证和素材授权已按 LICENSE-GUIDE 通过。
-- 用的是上游实现，不是按截图重做的仿制。
-- 原页面、路由、示例、文档、动画和交互的保留范围已写在作品 README。
-- 已选择 Pages 或独立部署，并写明理由。
-- 子路径资源、站内导航、深层路由和移动布局已在浏览器里验证。
-- 核心交互、动画、表单、Canvas 或 WebGL 已实测。
-- LICENSE、版权声明、上游来源和第三方通知还在。
-- 为适配 UI Lab 做的修改和已知限制写在作品 README。
-
-## 作品类型与分类
-
-- `ui-components`：可复用 UI 组件与界面元素。
-- `saas-dashboard`：SaaS 数据面板、运营后台和管理控制台。
-- `hero-sections`：产品首屏、视觉主图和交互式 Hero。
-- `landing-pages`：产品官网与营销页面。
-- `web-applications`：完整 Web 应用原型。
-- `interactions`：滚动动画、微交互和页面转场实验。
-- `creative-web`：Three.js、WebGL/GLSL、3D 场景、粒子、流体与沉浸式网页。
-
-不要为每一种技术或视觉风格新增主分类；具体技术和风格优先放入 `tags`。
+所有状态均需通过文件校验。作品不属于根 pnpm workspace。保留上游原生工具和锁文件，移除嵌套的 `.git`。不提交依赖目录、构建缓存、生成的 Catalog 或发布产物。
 
 ## 元数据
 
-所有项目必须符合 [project.schema.json](../schemas/project.schema.json)，并由 Ajv 实际执行校验。
+字段以 [JSON Schema](../schemas/project.schema.json) 为准。可对照 [Hugo Saasify](../projects/hugo-saasify/project.json) 查看完整实例。
 
-- `id` 必须与目录名一致且全仓库唯一。
-- `thumbnail` 必须是项目目录内真实存在的相对路径。
-- `status=draft/archived` 不进入 Catalog 和公开产物。
-- `status=published` 才能进入默认展示，且不能使用 `UNLICENSED`。
-- `source.repository` 指向可检查的项目源码。
-- 有上游代码时，`source.upstream` 使用固定提交 URL，并在 README、REFERENCES 和许可文件中记录范围。
-- `preview.trust` 与可选弹窗能力见下文。
+- `id` 使用小写字母、数字和连字符，全仓唯一且与目录名一致。`title` 和 `description` 用于展示与搜索，描述最多 240 个字符。
+- `category` 选择一个主分类。组件、后台、首屏、落地页、应用、交互和创意网页分别对应 `ui-components`、`saas-dashboard`、`hero-sections`、`landing-pages`、`web-applications`、`interactions`、`creative-web`。用 `tags` 和 `technologies` 补充风格和技术栈。
+- `theme` 记录支持的 `light` 或 `dark` 模式。`responsive` 和 `featured` 分别标识响应式支持和首页精选。`thumbnail` 使用相对路径，不能指向目录外。
+- `source.repository` 使用可访问的 HTTPS 源码地址。引用上游代码时，`source.upstream` 固定到含 40 位小写十六进制 SHA 的 `/commit/<sha>` 或 `/blob/<sha>/<path>`，可用 `upstreamLabel` 提供说明。
+- `license` 填实际许可证名称。`UNLICENSED` 不得发布。`status` 可取 `draft`、`published` 或 `archived`，只有 `published` 进入展示目录。
+- `preview` 必须明确指定 `trust`。元数据不接受 Schema 未定义的字段。
 
-## Preview 信任策略
+## 构建与发布
 
-### isolated
+**本地站点**使用 `npm ci` 和 `npm run build`。构建脚本在安装前清理作品旧的 `dist/`，最终必须生成 `dist/index.html`。如果上游输出到 `_site/` 或 `out/`，先调用原生构建，再将完整站点复制到 `dist/`。例如 [ShaderMate](../projects/shadermate/README.md) 单独保留库测试入口。
 
-默认策略。iframe 使用 `allow-scripts`，具有 opaque origin；`allowPopups=true` 时追加 `allow-popups`。
+**外部站点**适用于静态部署无法保留核心运行能力的作品。配置 `preview.href` 后，流水线跳过该作品的 npm 安装和构建，不要求本地 `dist/index.html`。目录、根文件、构建脚本和授权检查仍然适用。
 
-- 不假设 `localStorage`、Cookie 或其他同源 API 可用。
-- 存储失败不得阻止 Demo 渲染和基本交互。
-- ES Module 资源必须允许 CORS。
-- 不默认开放摄像头、麦克风、剪贴板、下载或顶层导航。
+两种方式都会把封面及 README 发布到 `projects/<id>/`，并复制存在的 `LICENSE`、`LICENSE.md`、`THIRD_PARTY_NOTICES.txt`、`THIRD_PARTY_NOTICES.md`、`ASSET-LICENSES.md` 和 `FONT-LICENSES.md`。其他源码、图片和文档不会自动复制到这个目录。README 引用这些文件时使用指向对应版本的绝对链接。
 
-### trusted
+## 预览配置
 
-仅用于明确审查且确需同源 API 的作品，会增加 `allow-same-origin`。同源且允许脚本时不能作为不可信代码的安全边界，必须记录选择理由。
+| 字段 | 行为 |
+| --- | --- |
+| `preview.trust` | 优先选 `isolated`，沙箱默认仅允许脚本。`trusted` 追加 `allow-same-origin`，须说明同源能力的必要性和审查结果 |
+| `preview.allowPopups` | 设为 `true` 时追加 `allow-popups` |
+| `preview.timeoutMs` | 默认 15000 毫秒，可设为 3000 到 60000 的整数 |
+| `preview.href` | 外部预览使用绝对 HTTPS 地址 |
+| `preview.embed` | 默认 `iframe`。使用 `link` 时必须同时填写 `href`，仅提供新标签页入口 |
 
-`preview.timeoutMs` 可在 3000–60000ms 内按项目设置，默认 15000ms。
+iframe 的权限策略声明为 `fullscreen; unload`，沙箱标志由上述配置决定。隔离预览中存储可能不可用，模块脚本需支持 CORS。不要假设作品拥有下载、顶层导航、摄像头、麦克风或剪贴板权限。目标站点禁止嵌入时尊重其 CSP 和 X-Frame-Options。使用独立打开入口，保持沙箱限制。
 
-可选 `preview.href` 必须是绝对 `https` 地址。设置后，预览 iframe 和新标签页都指向该地址，`build-demos` 跳过该项目的 `npm ci` / `npm run build`，也不再要求 `dist/index.html`。`preview.embed` 默认为 `iframe`；设为 `link` 时必须同时提供 `href`，预览页只保留新标签页入口，不挂载 iframe。
+## 验收
 
-## 技术栈与运行独立性
-
-- 每个项目自行声明依赖和脚本；根目录不假设统一工具链。
-- Showcase 与仓库级工具由根 `pnpm-lock.yaml` 管理；`projects/` 不属于 pnpm workspace，每个作品通过自己的 `package-lock.json` 和 `npm ci` 独立复现。
-- Demo 构建先执行独立 `npm ci` 并删除旧 `dist/`，不与其他作品共享 React、TypeScript 或类型包解析。
-- 可以使用 React、Vue、原生 HTML/CSS/JS、Three.js、WebGL 等合适技术。
-- 构建输出和 Showcase 复制产物不得提交到 Git。
-- 项目必须能够按 README 独立安装、运行、测试和构建。
-
-## 作品质量
-
-公开发布前至少检查：
-
-- 页面内容和主要交互完整，不存在无目标 CTA；
-- 桌面与移动端布局合理，或明确标注支持范围；
-- 无明显运行时错误；
-- `pnpm test` 与生产构建成功；
-- 有清晰封面、项目介绍和技术栈；
-- 来源、第三方代码和素材授权清楚；
-- 对 WebGL、音频、存储等浏览器能力有提示和失败处理；
-- 在实际浏览器中验证，而不只检查源码。
-
-## Preview 与性能
-
-- Gallery 使用静态封面，不同时启动多个重型场景。
-- 大型 3D/Shader Demo 采用用户主动启动。
-- 尊重 `prefers-reduced-motion`。
-- 支持键盘操作和可见焦点状态。
-- 不支持 WebGL 的环境应显示解释性提示，而不是空白画面。
-- 移动端先展示画布，项目信息不得把画布推到首屏之外。
+1. 对照固定版本核对页面、动画和交互。按[贡献指南](../CONTRIBUTING.md)执行独立构建、测试与整站构建。
+2. 在 Pages 子路径下检查封面、README、字体、图片、动态导入、内部导航和刷新。区分已有示例占位与集成造成的故障。
+3. 在桌面和手机视口检查独立打开与隔离预览、键盘焦点和减少动态效果偏好。对 WebGL、音频或存储等能力验证失败时的反馈。
+4. 核对许可证、第三方声明与[来源记录](../REFERENCES.md)，确认未提交秘密、未授权资源或构建产物。
