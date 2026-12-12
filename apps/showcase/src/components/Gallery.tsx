@@ -72,7 +72,7 @@ export function Gallery() {
           </div>
           <div className="home-hero-aside rise" style={staggerDelay(220)}>
             <span className="home-hero-index">
-              {String(catalog.length).padStart(3, "0")} {t("home.publishedCount")}
+              {String(catalog.length).padStart(2, "0")} {t("home.publishedCount")}
             </span>
             <p>{t("home.intro")}</p>
             <form className="search-field" role="search" onSubmit={submitSearch}>

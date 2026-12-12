@@ -112,6 +112,12 @@
   color: inherit;
 }
 
+/* 标签胶囊比行首开关矮 8px：顶部补足差的一半让首行居中对齐，底部留白与分隔线分开，换行之间留行距 */
+.filter-options:has(.pill-chip) {
+  gap: 0.5rem 1.75rem;
+  padding: 0.25rem 0 0.5rem;
+}
+
 /* 标签数量多，改用胶囊式以便成组扫读 */
 .pill-chip {
   min-height: 36px;
@@ -160,8 +166,10 @@
     gap: 0 1.25rem;
   }
 
+  /* 窄屏下标签位在上方单独一行，顶部不再需要居中补偿 */
   .filter-options:has(.pill-chip) {
-    gap: 0.5rem;
+    gap: 0.5rem 1.25rem;
+    padding-top: 0.25rem;
   }
 }
 

@@ -30,7 +30,7 @@ const zh = {
   "home.eyebrow": "Acrelate UI Lab · Interface & interaction index",
   "home.titleA": "Interfaces,",
   "home.titleB": "in the open.",
-  "home.publishedCount": "/ Published studies",
+  "home.publishedCount": "/ Published works",
   "home.intro": "从界面组件到交互实验。这里收录可查看源码、可实际操作、持续打磨的网页作品。",
   "home.browseFeatured": "浏览精选",
   "home.searchPlaceholder": "搜索全部作品、标签或技术…",
@@ -178,7 +178,7 @@ const en: Record<TranslationKey, string> = {
   "home.eyebrow": "Acrelate UI Lab · Interface & interaction index",
   "home.titleA": "Interfaces,",
   "home.titleB": "in the open.",
-  "home.publishedCount": "/ Published studies",
+  "home.publishedCount": "/ Published works",
   "home.intro":
     "From interface components to interaction experiments. A curated index of web works you can read, run and keep polishing.",
   "home.browseFeatured": "Browse featured",

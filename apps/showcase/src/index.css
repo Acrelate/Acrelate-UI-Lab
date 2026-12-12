@@ -1203,6 +1203,14 @@ svg {
     display: none;
   }
 
+  /* 360px 级窄屏：品牌副标与链接、语言、GitHub 图标合计超出可用宽度，收起副标避免横向滚动 */
+  @media (max-width: 374px) {
+    .site-nav-wordmark-sub,
+    .site-nav-divider {
+      display: none;
+    }
+  }
+
   .site-footer {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 2.5rem;

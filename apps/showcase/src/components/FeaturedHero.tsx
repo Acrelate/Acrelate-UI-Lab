@@ -29,7 +29,7 @@ export function FeaturedHero({ item }: FeaturedHeroProps) {
         </div>
         <div className="featured-hero-info">
           <span className="featured-hero-label">
-            FIG. 001 · {categoryLabel(item.category, locale)}
+            Featured · {categoryLabel(item.category, locale)}
           </span>
           <h2 className="featured-hero-title" id="featured-title">
             {item.title}
