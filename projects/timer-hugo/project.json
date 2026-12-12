@@ -1,0 +1,24 @@
+{
+  "id": "timer-hugo",
+  "title": "Timer Hugo",
+  "description": "Themefisher Timer 组合站主题，固定在上游提交 b34f1ca。代码 MIT；演示照片已换成 Unsplash 许可图片，客户标识为原创字标。",
+  "category": "landing-pages",
+  "tags": ["landing", "agency", "hugo", "bootstrap", "portfolio", "multi-page"],
+  "technologies": ["Hugo", "HTML", "CSS", "JavaScript", "Bootstrap"],
+  "thumbnail": "public/thumbnail.jpg",
+  "featured": false,
+  "status": "published",
+  "responsive": true,
+  "theme": ["light"],
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/Acrelate/Acrelate-UI-Lab/tree/main/projects/timer-hugo",
+    "upstream": "https://github.com/themefisher/timer-hugo/commit/b34f1cae931ce058b5c76322d655cae03c37b4be",
+    "upstreamLabel": "themefisher/timer-hugo · MIT · 固定上游提交"
+  },
+  "preview": {
+    "trust": "isolated",
+    "allowPopups": true,
+    "timeoutMs": 20000
+  }
+}

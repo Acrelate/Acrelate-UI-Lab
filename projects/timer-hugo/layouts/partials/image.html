@@ -1,0 +1,10 @@
+{{/* Local stand-in for gethugothemes/hugo-modules/images so the demo builds without Go modules. */}}
+{{ $path := .Src }}
+{{ $class := .Class }}
+{{ $alt := .Alt | default "" }}
+{{ $image := resources.Get $path }}
+{{ if $image }}
+<img src="{{ $image.RelPermalink }}" alt="{{ $alt }}"{{ with $class }} class="{{ . }}"{{ end }} loading="lazy">
+{{ else }}
+<img src="{{ $path | relURL }}" alt="{{ $alt }}"{{ with $class }} class="{{ . }}"{{ end }} loading="lazy">
+{{ end }}

@@ -7,6 +7,7 @@
 | 本地项目 | 参考来源 | 使用关系 |
 | --- | --- | --- |
 | [poco-landing](./projects/poco-landing/) | [templatecookie/poco-html @ `4394cbe`](https://github.com/templatecookie/poco-html/commit/4394cbe038f49ff5f544e00dd0539db8565f48ce) | 收录该提交的整站，对应 [线上演示](https://poco-html.netlify.app/)。保留 LICENSE 与 THIRD_PARTY_NOTICES.txt。构建只复制静态文件。 |
+| [timer-hugo](./projects/timer-hugo/) | [themefisher/timer-hugo @ `b34f1ca`](https://github.com/themefisher/timer-hugo/commit/b34f1cae931ce058b5c76322d655cae03c37b4be) | 收录该提交的主题代码与 exampleSite。代码 MIT。上游演示图按仓库声明不可再分发，已替换为 Unsplash License 照片和原创 SVG 字标。 |
 | [background-paths-hero](./projects/background-paths-hero/) | [pulkitxm/claude-directory — background-paths-hero](https://github.com/pulkitxm/claude-directory/tree/main/components-ui/background-paths-hero) | 基于上游 [kokonutUI/background-paths.tsx](https://github.com/kokonut-labs/kokonutui/blob/9f3ef17b3e0967a7d4da9d041b86032e3fae284c/components/kokonutui/background-paths.tsx)（MIT）进行独立包装与二次开发；保留 THIRD_PARTY_NOTICES.txt 与可见署名。 |
 | [shadermate-demo](./projects/shadermate-demo/) | [Tezumie/ShaderMate](https://github.com/Tezumie/ShaderMate/blob/e1764736e10fb1521b70788bbf222e53bfe19a3c/package.json) | 以 npm 依赖方式使用上游 shader 运行库（MIT，固定上游提交）；GLSL 场景与页面实现为本仓库原创，保留 THIRD_PARTY_NOTICES.txt。 |
 | [threeui-demo](./projects/threeui-demo/) | [MengTo/threeui — ThreeUI Community](https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/src/shaders/community.css) | 精选 dot-matrix、ribbon-field、condensation 三个组件源码（MIT，固定上游提交）放入 `src/threeui/`，组件逻辑未修改；页面外壳与样式为原创。 |

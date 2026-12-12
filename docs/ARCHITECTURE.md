@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-仓库为 Public，完整的信息架构（Home、Explore、Project Detail、About、Preview）、CI 和 GitHub Pages 已实现，共 5 个 Published 作品。SaaS、Dashboard、Web 应用和 Interactions 仍空；真实设备与读屏器验证、以及与 Acrelate 官网的整合仍属于后续工作。
+仓库为 Public，完整的信息架构（Home、Explore、Project Detail、About、Preview）、CI 和 GitHub Pages 已实现，共 6 个 Published 作品。SaaS、Dashboard、Web 应用和 Interactions 仍空；真实设备与读屏器验证、以及与 Acrelate 官网的整合仍属于后续工作。
 
 ## 产品定位
 

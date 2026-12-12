@@ -1,0 +1,14 @@
+enable  : true
+title   : OUR HAPPY CLIENTS
+subtitle: Lorem ipsum dolor sit amet, consectetur adipisicing elit. Labore, error.
+clientsLogo:
+  - image : images/clients/logo-1.svg
+  - image : images/clients/logo-2.svg
+  - image : images/clients/logo-3.svg
+  - image : images/clients/logo-4.svg
+  - image : images/clients/logo-5.svg
+  - image : images/clients/logo-1.svg
+  - image : images/clients/logo-2.svg
+  - image : images/clients/logo-3.svg
+  - image : images/clients/logo-4.svg
+  - image : images/clients/logo-5.svg

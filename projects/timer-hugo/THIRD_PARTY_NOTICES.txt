@@ -1,0 +1,75 @@
+Timer Hugo
+
+This directory vendors themefisher/timer-hugo at commit
+b34f1cae931ce058b5c76322d655cae03c37b4be.
+
+Upstream: https://github.com/themefisher/timer-hugo/commit/b34f1cae931ce058b5c76322d655cae03c37b4be
+Upstream demo (different photographs): https://demo.gethugothemes.com/timer/
+
+MIT License
+
+Copyright (c) 2018 - Present, Themefisher
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Local adaptations
+- Replaced every demo photograph; upstream images are not licensed for redistribution.
+- Replaced site logo, favicon and client marks with original SVG wordmarks.
+- Disabled placeholder Google Analytics.
+- Dropped the gethugothemes hugo-modules/images import; layouts/partials/image.html is a local img helper.
+- Build writes relative URLs so the demo works under Showcase and GitHub Pages.
+
+Replacement photographs (Unsplash License: https://unsplash.com/license)
+
+Unsplash photos may be used freely, including commercially, without permission.
+Attribution is appreciated and is recorded here by photo id:
+
+- 1497366216548-37526070297c  slider.jpg
+- 1506794778202-cad84cf45f1d  about/about.jpg
+- 1497366811353-6870744d04b2  about/about-company.jpg
+- 1472099645785-5658abf4ff4e  author/about.jpg, author/author.jpg
+- 1486312338219-ce68d2c6f44d  author/author-bg.jpg, blog/post-1.jpg
+- 1438761681033-6461ffad8d80  avater.jpg
+- 1544005313-94ddf0286df2     avater-1.jpg
+- 1500648767791-00dcc994a43e  avater-2.jpg
+- 1454165804606-c3d57bc86b40  blog/post-2.jpg
+- 1516321318423-f06f85e504b3  blog/post-3.jpg
+- 1505740420928-5e560c06d30e  portfolio/item-1.jpg
+- 1523275335684-37898b6baf30  portfolio/item-2.jpg
+- 1441986300917-64674bd600d8  portfolio/item-3.jpg
+- 1526170375885-4d8ecf77b99f  portfolio/item-4.jpg
+- 1491553895911-0055eca6402d  portfolio/item-5.jpg
+- 1484704849700-f032a568e944  portfolio/item-6.jpg
+- 1460925895917-afdab827c52f  portfolio/post-1.jpg
+- 1522071820081-009f0129c71c  team.jpg
+- 1539571696357-5a69c17a67c6  team/team-1.jpg
+- 1534528741775-53994a69daeb  team/team-2.jpg
+- 1529626455594-4ff0802cfb7e  team/team-3.jpg (Picsum fallback if Unsplash 404)
+- 1488426862026-3ee34a7d66df  team/team-4.jpg (Picsum fallback if Unsplash 404)
+
+Picsum (https://picsum.photos/) redistributes Unsplash photographs under the same Unsplash License.
+
+Bundled vendor libraries shipped by the upstream commit (own licenses):
+
+- Bootstrap: static/plugins/bootstrap
+- jQuery: static/plugins/jQurey
+- Slick: static/plugins/slick
+- Fancybox: static/plugins/facncybox
+- Ionicons (MIT): static/plugins/ionicons
+- Animate.css, hover.css, WOW.js, slider plugin: static/plugins

@@ -9,6 +9,7 @@
 - `shadermate-demo`：Published，MIT，以 npm 依赖方式使用 ShaderMate（MIT，固定上游提交），shader 场景为原创。
 - `threeui-demo`：Published，MIT，ThreeUI Community（MIT，固定上游提交）三个组件的精选改编。
 - `poco-landing`：Published，MIT，Poco HTML 提交 `4394cbe` 的完整站点，与线上演示同一套页面、样式和脚本。
+- `timer-hugo`：Published，MIT，Timer Hugo 提交 `b34f1ca` 的主题与 exampleSite；上游演示图不可再分发，已换成 Unsplash 许可图片与原创字标。
 
 新作品在正式收录前应先确认来源、授权、运行方式和维护价值。例如 `rishabdesigns/vive` 因其自定义限制性许可证（禁止复制与再发布）不予收录，仅作研究参考。
 
