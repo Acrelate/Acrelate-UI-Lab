@@ -181,5 +181,5 @@ export function projectBaseUrl(item: CatalogItem): string {
 }
 
 export function demoUrl(item: CatalogItem): string {
-  return withBase(`/demos/${item.id}/index.html`);
+  return item.preview.href ?? withBase(`/demos/${item.id}/index.html`);
 }

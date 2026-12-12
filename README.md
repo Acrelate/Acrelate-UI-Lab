@@ -2,7 +2,7 @@
 
 > 精选网页 UI 设计、SaaS 界面与创意交互体验作品集。
 
-Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 作品收藏和展示平台。我们优先收录具有设计价值、交互特色或实际参考意义的开源网页项目，尽可能保留上游项目的原始源码、页面结构、视觉设计和完整功能。Showcase 统一负责作品发现、介绍和预览；作品可以使用各自原生技术栈，并根据运行要求采用本地构建或独立部署。
+Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 作品收藏和展示平台。我们优先收录具有设计价值、交互特色或实际参考意义的开源网页项目，尽可能保留上游项目的原始源码、页面结构、视觉设计和完整功能。Showcase 统一负责作品发现、介绍和预览；作品可以使用各自原生技术栈，并根据运行要求采用本地构建或独立部署。这些原则如何进入构建、授权审查和发布，见[作品目录规范](./docs/PROJECT-STANDARDS.md)和[版权与授权指南](./docs/LICENSE-GUIDE.md)。
 
 线上地址：https://acrelate.github.io/Acrelate-UI-Lab/
 
@@ -12,12 +12,13 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 作品收藏和展示�
 | --- | --- | --- |
 | [Background Paths Hero](./projects/background-paths-hero/) | `published` / Featured | MIT；基于固定 kokonutUI 上游提交的改编研究 |
 | [Hello Hero](./projects/hello-hero/) | `published` | MIT-0；原创响应式 Hero 示例 |
-| [Shader Mate](./projects/shadermate-demo/) | `published` | MIT；基于 ShaderMate（MIT，固定上游提交）的原创 shader 场景演示 |
+| [ShaderMate](./projects/shadermate/) | `published` | MIT；ShaderMate 提交 `e176473` 的官方网站，由上游 `build:site` 生成 |
 | [ThreeUI Selected](./projects/threeui-demo/) | `published` | MIT；ThreeUI Community（MIT，固定上游提交）组件精选改编 |
 | [Poco Landing](./projects/poco-landing/) | `published` | MIT；Poco HTML 提交 `4394cbe` 的完整站点，与线上演示同一套页面、样式和脚本 |
 | [Timer Hugo](./projects/timer-hugo/) | `published` | MIT；Timer Hugo 提交 `b34f1ca` 的主题与 exampleSite，演示图已换成 Unsplash 许可图片 |
+| [Hugo Saasify](./projects/hugo-saasify/) | `published` | MIT；Hugo Saasify 提交 `582b152` 的主题与 exampleSite，只修正子路径资源地址 |
 
-当前 Gallery 有两个 Hero 作品、一个 Creative/3D shader 演示、一个组件精选演示和两份落地页。SaaS、Dashboard、Web 应用和 Interactions 仍空。\`rishabdesigns/vive\` 经评估因其自定义限制性许可证（禁止复制与再发布代码）不收录，仅作为设计研究参考。
+当前 Gallery 有 7 份作品，覆盖 UI Components、Hero Sections、Landing Pages 和 Creative Web。SaaS Dashboard、Interactions 与 Web Applications 仍空。完整网页收录原项目；不能保留原体验的改编不进入 Gallery。外部预览可在 `preview.href` 写入绝对 https 地址；`preview.embed` 为 `link` 时只提供新标签页，不挂 iframe。`rishabdesigns/vive` 经评估因其自定义限制性许可证（禁止复制与再发布代码）不收录，仅作为设计研究参考。
 
 已实现：
 
@@ -38,7 +39,7 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 作品收藏和展示�
 
 尚未完成，不在本文中提前标记：
 
-- 内容多样性：已发布作品 6 个。Landing Pages 已有两份改编；SaaS、Dashboard、Web 应用和 Interactions 仍空。
+- 内容多样性：已发布作品 7 个。SaaS Dashboard、Interactions 与 Web Applications 仍空。Studio Admin、TailAdmin、Startup、3D Portfolio、Pehtheme、Portfolio Template 与 Launch UI 已撤出 Gallery。
 - 逐路由的分享摘要：站点使用 HashRouter，不执行脚本的爬虫只能看到站点级摘要。
 - 真实设备、Safari / Firefox 与读屏器的实测；动效与布局目前只在桌面版 Chromium 的多种视口宽度下验证过。
 

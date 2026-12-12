@@ -1,0 +1,34 @@
+ShaderMate
+Copyright (c) 2025-2026 Tezumie
+https://github.com/Tezumie/ShaderMate/commit/e1764736e10fb1521b70788bbf222e53bfe19a3c
+MIT License. See LICENSE.
+
+lil-gui
+Copyright (c) 2021 George Always
+https://github.com/georgealways/lil-gui
+MIT License.
+The official GUI script build bundles lil-gui. The banner in dist/shadermate-gui.js records this.
+
+highlight.js
+Copyright (c) 2006 Ivan Sagalaev
+https://github.com/highlightjs/highlight.js
+BSD 3-Clause License.
+Used only while generating documentation HTML. It is not shipped as a runtime script.
+
+marked
+Copyright (c) 2018+ MarkedJS
+https://github.com/markedjs/marked
+MIT License.
+Used only while generating documentation HTML.
+
+Space Grotesk
+Copyright 2020 The Space Grotesk Project Authors
+https://github.com/floriankarsten/space-grotesk
+SIL Open Font License 1.1. See site/assets/fonts/space-grotesk-LICENSE.txt.
+Latin subset vendored by the upstream site via Fontsource.
+
+JetBrains Mono
+Copyright 2020 The JetBrains Mono Project Authors
+https://github.com/JetBrains/JetBrainsMono
+SIL Open Font License 1.1.
+Latin subset vendored by the upstream site via Fontsource. See site/assets/fonts/README.md.

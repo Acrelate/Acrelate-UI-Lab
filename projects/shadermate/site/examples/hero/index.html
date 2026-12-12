@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>Hero banner · ShaderMate examples</title>
+   <meta name="description" content="A luminous wave field behind real page content, with scroll parallax and a hover-reactive button.">
+   <!--HEAD-->
+   <style>
+      .hero { position: relative; height: 92vh; min-height: 520px; overflow: hidden; border-bottom: 1px solid var(--line) }
+      .hero canvas { width: 100%; height: 100%; display: block }   /* ShaderMate follows this box */
+      .hero .copy { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; padding: var(--nav-h) 20px 0 }
+      .hero .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--line-2); border-radius: 99px; background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--strong); font: 500 12px/1 var(--font-mono) }
+      .hero .badge i { width: 7px; height: 7px; border-radius: 99px; background: var(--lime); box-shadow: 0 0 12px var(--lime) }
+      .hero h1 { margin: 22px 0 0; color: var(--strong); font: 700 clamp(52px, 9vw, 128px)/.88 var(--font-display); letter-spacing: -.055em; text-shadow: 0 10px 50px rgba(5, 5, 10, .4) }
+      .hero p { margin: 20px auto 0; max-width: 46ch; color: #e3ecff; font-size: clamp(15px, 1.8vw, 19px); text-shadow: 0 2px 20px rgba(5, 5, 10, .6) }
+      .cta { pointer-events: auto; display: inline-flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; justify-content: center }
+      .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: min(1120px, 100% - 40px); margin: 0 auto; padding: 72px 0 120px }
+      .notes .head { grid-column: 1 / -1; margin-bottom: 8px }
+      .notes .head h2 { margin-top: 14px; color: var(--strong); font: 700 clamp(34px, 4.6vw, 60px)/.95 var(--font-display); letter-spacing: -.045em }
+      .note { padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--glass) }
+      .note h3 { color: var(--strong); font: 600 18px/1.2 var(--font-display); letter-spacing: -.02em }
+      .note p { margin-top: 8px; color: var(--dim); font-size: 15px; line-height: 1.55 }
+      .note code { color: var(--text); font: 13px var(--font-mono) }
+      @media (max-width: 860px) { .notes { grid-template-columns: minmax(0, 1fr) } }
+   </style>
+</head>
+<body>
+   <!--NAV overlay-->
+   <section class="hero">
+      <canvas id="hero"></canvas>
+      <div class="copy">
+         <span class="badge"><i></i>Hero banner</span>
+         <h1>Shaders,<br><span class="grad">anywhere.</span></h1>
+         <p>A luminous wave field in one fragment shader: it follows the cursor, swells when you hover the button, and parallaxes as you scroll.</p>
+         <div class="cta">
+            <button class="btn btn-primary" id="shot">Save a screenshot</button>
+            <a class="btn" href="https://github.com/Tezumie/ShaderMate/tree/main/site/examples/hero">View source</a>
+         </div>
+      </div>
+   </section>
+
+   <main class="notes">
+      <div class="head"><span class="kicker">How this works</span><h2>Real page,<br><span class="grad">shader behind it.</span></h2></div>
+      <div class="note"><h3>Sized by CSS</h3><p>The canvas is an ordinary element (<code>width: 100%; height: 92vh</code>). ShaderMate sizes its bitmap to match and keeps it in sync on resize.</p></div>
+      <div class="note"><h3>DOM on top</h3><p>The headline and buttons are normal HTML. The pointer still reaches the shader because ShaderMate listens on the window and maps coordinates into the canvas.</p></div>
+      <div class="note"><h3>Cheap when idle</h3><p>Hovering the button tweens <code>u_hover</code>; <code>u_scroll</code> adds parallax. Rendering pauses when the hero leaves the viewport or the tab is hidden.</p></div>
+   </main>
+   <!--FOOTER-->
+   <!--SCRIPTS-->
+
+   <script type="module">
+      import { createShader, glsl } from '../../lib/shadermate.esm.js';
+
+      const sm = createShader({
+         canvas: '#hero',
+         pointer: { smooth: 0.1 },
+         uniforms: { u_hover: 0 },
+         shader: glsl`
+            uniform float u_hover;
+
+            float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+            float noise(vec2 p) {
+               vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+               return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.0), f.x), f.y);
+            }
+            float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.1 + 3.7; a *= 0.5; } return v; }
+
+            void mainImage(out vec4 o, in vec2 fc) {
+               vec2 uv = fc / u_resolution;
+               float x = uv.x * u_aspect;
+               vec2 m = u_mouseUV * vec2(u_aspect, 1.0);
+               float t = u_time * 0.35;
+               float scroll = u_scroll.y / u_resolution.y;
+
+               // background: #181818 at the top fading into Codevre navy
+               vec3 col = mix(vec3(0.094), vec3(0.043, 0.153, 0.271), smoothstep(1.0, 0.1, uv.y));
+
+               // wave palette: indigo, deep blue, blue, teal (back to front)
+               vec3 fill[4]; fill[0] = vec3(0.216, 0.188, 0.639); fill[1] = vec3(0.039, 0.298, 0.549); fill[2] = vec3(0.0, 0.471, 0.831); fill[3] = vec3(0.090, 0.635, 0.722);
+               vec3 line = vec3(0.471, 0.745, 1.0);                       // #78beff
+
+               // cursor influence: a ripple that lifts the waves near the mouse
+               float near = exp(-pow(x - m.x, 2.0) * 1.5);
+               float amp = 1.0 + 0.8 * u_hover;
+
+               for (int i = 0; i < 4; i++) {
+                  float fi = float(i);
+                  float base = 0.50 - 0.11 * fi - scroll * (0.15 + 0.05 * fi);
+                  float y = base
+                     + (0.045 + 0.012 * fi) * amp * sin(x * (1.6 + 0.35 * fi) + t * (0.9 + 0.2 * fi) + fi * 1.9)
+                     + 0.035 * amp * (fbm(vec2(x * 1.8 + fi * 3.0, t * 0.6)) - 0.5)
+                     + 0.06 * near * sin(t * 3.0 + fi) * (0.4 + 0.6 * u_hover);
+                  float d = uv.y - y;
+                  // fill below the curve, darker with depth
+                  col = mix(col, fill[i] * (0.45 + 0.1 * fi), smoothstep(0.003, -0.003, d) * 0.92);
+                  // bright line + soft bloom
+                  col += line * exp(-abs(d) * 180.0) * (0.55 + 0.45 * u_hover);
+                  col += fill[i] * exp(-abs(d) * 22.0) * (0.22 + 0.2 * u_hover);
+               }
+
+               // soft light at the cursor + grain
+               col += vec3(0.3, 0.6, 1.0) * 0.08 * exp(-distance(vec2(x, uv.y), m) * 2.5) * (0.5 + u_hover);
+               col += (hash(fc + u_time) - 0.5) * 0.03;
+               o = vec4(col, 1.0);
+            }`,
+      });
+
+      const shot = document.getElementById('shot');
+      shot.addEventListener('pointerenter', () => sm.tween('u_hover', 1, { duration: 500, ease: 'outCubic' }));
+      shot.addEventListener('pointerleave', () => sm.tween('u_hover', 0, { duration: 1100, ease: 'outExpo' }));
+      shot.addEventListener('click', () => sm.download('hero.png'));
+   </script>
+</body>
+</html>

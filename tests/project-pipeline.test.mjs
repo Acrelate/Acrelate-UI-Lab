@@ -76,6 +76,47 @@ test("demo builder publishes only published projects and removes stale artifacts
   assert.equal(existsSync(emptyStale), false, "stale output must be removed even with no published projects");
 });
 
+test("demo builder skips the local build when preview.href is set", async (t) => {
+  const root = await mkdtemp(path.join(tmpdir(), "ui-lab-external-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await createProject(root, "external-project", {
+    metadata: {
+      preview: {
+        trust: "isolated",
+        href: "https://example.com/demo/",
+        embed: "link",
+      },
+    },
+    buildScript: "process.exit(1);\n",
+  });
+
+  const result = runScript("build-demos.mjs", root);
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const publicDir = path.join(root, "apps", "showcase", "public");
+  assert.equal(existsSync(path.join(publicDir, "demos", "external-project")), false);
+  assert.ok(existsSync(path.join(publicDir, "projects", "external-project", "README.md")));
+  assert.match(result.stdout, /外部预览 https:\/\/example.com\/demo\//);
+});
+
+test("project validation requires an https href when embedding is link-only", async (t) => {
+  const root = await mkdtemp(path.join(tmpdir(), "ui-lab-link-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await createProject(root, "link-only", {
+    metadata: { preview: { trust: "isolated", embed: "link" } },
+  });
+  const missing = runScript("validate-projects.mjs", root);
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /preview\.href/);
+
+  await rm(path.join(root, "projects", "link-only"), { recursive: true, force: true });
+  await createProject(root, "insecure-href", {
+    metadata: { preview: { trust: "isolated", href: "http://example.com/demo" } },
+  });
+  const insecure = runScript("validate-projects.mjs", root);
+  assert.equal(insecure.status, 1);
+  assert.match(insecure.stderr, /href/);
+});
+
 test("demo builder rejects a no-op build even when a stale dist index exists", async (t) => {
   const root = await mkdtemp(path.join(tmpdir(), "ui-lab-output-"));
   t.after(() => rm(root, { recursive: true, force: true }));

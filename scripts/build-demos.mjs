@@ -76,7 +76,14 @@ async function main() {
     return;
   }
 
-  for (const { dir, name, metadata } of buildable) {
+  for (const entry of buildable) {
+    const { dir, name, metadata } = entry;
+    if (typeof metadata.preview?.href === "string") {
+      console.log(`跳过构建 ${name}（外部预览 ${metadata.preview.href}）。`);
+      await publishSidecar(entry);
+      continue;
+    }
+
     console.log(`\n▶ 构建 ${name} ...`);
     await assertFile(path.join(dir, "package-lock.json"), `${name}/package-lock.json`);
     await rm(path.join(dir, "dist"), { recursive: true, force: true });
@@ -89,47 +96,50 @@ async function main() {
     await cp(distDir, targetDir, { recursive: true, force: true });
     await assertFile(path.join(targetDir, "index.html"), `${name} 发布入口 index.html`);
     console.log(`  ✓ 已复制到 apps/showcase/public/demos/${name}/`);
-
-    try {
-      const publicTarget = path.join(projectsPublicDir, name);
-      if (typeof metadata.thumbnail !== "string" || !metadata.thumbnail) {
-        throw new Error("project.json 缺少 thumbnail");
-      }
-      const src = path.resolve(dir, metadata.thumbnail);
-      const dest = path.resolve(publicTarget, metadata.thumbnail);
-      if (!src.startsWith(dir + path.sep) || !dest.startsWith(publicTarget + path.sep)) {
-        throw new Error("thumbnail 路径不得越出项目目录");
-      }
-      await assertFile(src, `${name} 封面`);
-      await mkdir(path.dirname(dest), { recursive: true });
-      await cp(src, dest, { force: true });
-      await assertFile(dest, `${name} 发布封面`);
-
-      const readmeSource = path.join(dir, "README.md");
-      const readmeTarget = path.join(publicTarget, "README.md");
-      await assertFile(readmeSource, `${name}/README.md`);
-      await mkdir(publicTarget, { recursive: true });
-      await cp(readmeSource, readmeTarget, { force: true });
-      await assertFile(readmeTarget, `${name} 发布 README.md`);
-
-      for (const optionalFile of ["LICENSE", "THIRD_PARTY_NOTICES.txt", "THIRD_PARTY_NOTICES.md"]) {
-        const source = path.join(dir, optionalFile);
-        const details = await stat(source).catch((error) => {
-          if (error.code === "ENOENT") return null;
-          throw error;
-        });
-        if (!details) continue;
-        if (!details.isFile()) throw new Error(`${optionalFile} 不是文件`);
-        const target = path.join(publicTarget, optionalFile);
-        await cp(source, target, { force: true });
-        await assertFile(target, `${name} 发布 ${optionalFile}`);
-      }
-    } catch (error) {
-      throw new Error(`${name} 封面/README 发布失败：${error.message}`);
-    }
+    await publishSidecar(entry);
   }
 
   console.log(`\nDemo 构建完成：${buildable.length} 个已发布项目。`);
+}
+
+async function publishSidecar({ dir, name, metadata }) {
+  try {
+    const publicTarget = path.join(projectsPublicDir, name);
+    if (typeof metadata.thumbnail !== "string" || !metadata.thumbnail) {
+      throw new Error("project.json 缺少 thumbnail");
+    }
+    const src = path.resolve(dir, metadata.thumbnail);
+    const dest = path.resolve(publicTarget, metadata.thumbnail);
+    if (!src.startsWith(dir + path.sep) || !dest.startsWith(publicTarget + path.sep)) {
+      throw new Error("thumbnail 路径不得越出项目目录");
+    }
+    await assertFile(src, `${name} 封面`);
+    await mkdir(path.dirname(dest), { recursive: true });
+    await cp(src, dest, { force: true });
+    await assertFile(dest, `${name} 发布封面`);
+
+    const readmeSource = path.join(dir, "README.md");
+    const readmeTarget = path.join(publicTarget, "README.md");
+    await assertFile(readmeSource, `${name}/README.md`);
+    await mkdir(publicTarget, { recursive: true });
+    await cp(readmeSource, readmeTarget, { force: true });
+    await assertFile(readmeTarget, `${name} 发布 README.md`);
+
+    for (const optionalFile of ["LICENSE", "THIRD_PARTY_NOTICES.txt", "THIRD_PARTY_NOTICES.md", "LICENSE.md"]) {
+      const source = path.join(dir, optionalFile);
+      const details = await stat(source).catch((error) => {
+        if (error.code === "ENOENT") return null;
+        throw error;
+      });
+      if (!details) continue;
+      if (!details.isFile()) throw new Error(`${optionalFile} 不是文件`);
+      const target = path.join(publicTarget, optionalFile);
+      await cp(source, target, { force: true });
+      await assertFile(target, `${name} 发布 ${optionalFile}`);
+    }
+  } catch (error) {
+    throw new Error(`${name} 封面/README 发布失败：${error.message}`);
+  }
 }
 
 main().catch((error) => {

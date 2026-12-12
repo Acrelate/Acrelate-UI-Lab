@@ -11,7 +11,58 @@
 - `src/`、`public/`、`tests/`（按需）
 - `LICENSE`、`THIRD_PARTY_NOTICES`（按授权情况必需）
 
-Published 项目必须提供 build 脚本并生成 `dist/index.html`。无运行时依赖的静态作品也应使用可复现的轻量构建脚本，而不是跳过输出检查。
+Published 项目必须提供 build 脚本并生成 `dist/index.html`。无运行时依赖的静态作品也应使用可复现的轻量构建脚本，而不是跳过输出检查。设置了 `preview.href` 的外部预览不在此列，见下文。
+
+## 谁按这份规范执行
+
+Codex、Cursor 和 zcode 在收录、构建、授权审查和发布时执行本文件与 [LICENSE-GUIDE.md](./LICENSE-GUIDE.md)。README 和 CONTRIBUTING 说明原则；这里把原则写成构建和发布步骤。两份文档不一致时，以能保留原体验、且许可允许再分发的做法为准，并先改文档再改作品。
+
+Showcase 只读取 Catalog 和构建产物，不把 `projects/` 源码打进主站包。这不等于禁止把已授权的原项目放进 `projects/`。架构说明里的「不直接导入作品源码」指的是这条应用边界。
+
+## 收录如何落地
+
+先按 [LICENSE-GUIDE.md](./LICENSE-GUIDE.md) 确认可以再分发，再选一条路径。不要用自制页面代替原体验。
+
+1. **完整网页**：把原仓库的固定提交放进 `projects/{id}/`。保留原页面、样式、交互、素材和官方构建。只做能在 `/demos/{id}/` 下打开的最少路径调整（相对 URL、`baseURL`）。不要重写一套页面，也不要用少量场景冒充完整站点。
+2. **原体验依赖服务端**：cookie、Server Actions 或自有 API 是原体验的一部分时，不要拆成静态页。有真实独立部署地址后，把绝对 `https` 地址写入 `preview.href`。官方站点禁止嵌入时，`preview.embed` 设为 `link`，只提供新标签页。没有部署地址就不发布。
+3. **创意交互**：优先收录，并保留原动画与交互。原素材不能再分发，或官方站点不能嵌入时，不发布程序化替代品。
+4. **开发者工具**：只在有官方 Playground 或可交互 Demo 时收录，并使用那套官方站点和构建。
+5. **组件库**：挑选有代表性的组件。作品本身就是官方文档站加 Playground 时，按完整网页收录整站。
+6. **重复模板**：只保留有独立设计价值的一份。
+7. **不能保留原体验**：不进入 Gallery，不用改编版占位。无权再分发的源码不要放进 `projects/`。
+
+## 构建
+
+- 已发布且没有 `preview.href` 的项目，`npm run build` 必须产出 `dist/index.html`。`build-demos` 会先删除旧 `dist/`，再执行 `npm ci` 和 `npm run build`。
+- 上游若把站点写到 `_site/`、`out/` 或其他目录，`npm run build` 只做薄包装：先跑官方构建，再把完整输出复制到 `dist/`。不要重写站点生成器。
+- 官方 `build` 若先把库写进 `dist/`、再把网站写到别处，同一次 `npm run build` 里必须先完成库构建和站点生成，最后用站点覆盖 `dist/`。库测试应调用库构建，避免测到被站点覆盖后的目录。
+- 校验要求项目根目录有 `index.html`。原站入口在子目录时，根上的文件只说明源码位置；发布入口仍是 `dist/index.html`。
+- 引入的上游仓库去掉嵌套 `.git`，由本仓库跟踪文件。
+- `dist/`、`_site/`、`node_modules/` 和 Showcase 的 `public/demos/`、`public/projects/`、`catalog.json` 不提交。
+- `source.upstream` 使用固定提交 URL。子路径托管用相对资源地址。不改文案、版式和交互。
+- 上游解析器只认 LF、而 Windows 检出是 CRLF 时，在读取处把换行规范成 LF，不改写正文。
+
+## 发布平台
+
+GitHub Pages 是默认发布平台，`BASE_URL=/Acrelate-UI-Lab/`。独立部署只用于 Pages 提供不了的运行能力。
+
+- 纯 HTML、Hugo、可静态导出的 Next，以及浏览器内的 Canvas、WebGL、Three.js，走统一 Pages。调用作品自己的构建工具，不把它改写成 Vite。
+- 统一部署必须在仓库子路径下检查资源 URL、路由、刷新、字体、图片、脚本、Shader 和动态导入。只在 localhost 根路径通过不算完成。
+- 必须有 Node 服务、SSR、数据库或其他 Pages 不提供的能力时，使用真实独立部署，并把地址写入 `preview.href`。UI Lab 仍提供卡片、详情、来源和授权说明。
+- 能否嵌入取决于目标站点的 CSP、`X-Frame-Options` 和功能需求。不能嵌入就用 `preview.embed=link`。不要放宽 sandbox 去绕过上游安全策略。
+- 静态化会使登录、API、持久化或服务端渲染失效时，改为独立部署，不删功能来迁就 Pages。
+
+## 标为 published 之前
+
+- 上游仓库、固定提交或版本已写入 `source.upstream`。
+- 源码许可证和素材授权已按 LICENSE-GUIDE 通过。
+- 用的是上游实现，不是按截图重做的仿制。
+- 原页面、路由、示例、文档、动画和交互的保留范围已写在作品 README。
+- 已选择 Pages 或独立部署，并写明理由。
+- 子路径资源、站内导航、深层路由和移动布局已在浏览器里验证。
+- 核心交互、动画、表单、Canvas 或 WebGL 已实测。
+- LICENSE、版权声明、上游来源和第三方通知还在。
+- 为适配 UI Lab 做的修改和已知限制写在作品 README。
 
 ## 作品类型与分类
 
@@ -53,6 +104,8 @@ Published 项目必须提供 build 脚本并生成 `dist/index.html`。无运行
 仅用于明确审查且确需同源 API 的作品，会增加 `allow-same-origin`。同源且允许脚本时不能作为不可信代码的安全边界，必须记录选择理由。
 
 `preview.timeoutMs` 可在 3000–60000ms 内按项目设置，默认 15000ms。
+
+可选 `preview.href` 必须是绝对 `https` 地址。设置后，预览 iframe 和新标签页都指向该地址，`build-demos` 跳过该项目的 `npm ci` / `npm run build`，也不再要求 `dist/index.html`。`preview.embed` 默认为 `iframe`；设为 `link` 时必须同时提供 `href`，预览页只保留新标签页入口，不挂载 iframe。
 
 ## 技术栈与运行独立性
 

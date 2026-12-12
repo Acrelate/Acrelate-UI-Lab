@@ -1,0 +1,24 @@
+{
+  "id": "hugo-saasify",
+  "title": "Hugo Saasify",
+  "description": "Chaoming 的 Hugo Saasify 主题与 exampleSite，固定在提交 582b152。示例内容保持原样，只修正了子路径下的样式和图标地址。",
+  "category": "landing-pages",
+  "tags": ["landing", "saas", "hugo", "tailwind", "marketing", "multi-page"],
+  "technologies": ["Hugo", "HTML", "Tailwind CSS", "JavaScript"],
+  "thumbnail": "images/tn.png",
+  "featured": false,
+  "status": "published",
+  "responsive": true,
+  "theme": ["light"],
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/Acrelate/Acrelate-UI-Lab/tree/main/projects/hugo-saasify",
+    "upstream": "https://github.com/chaoming/hugo-saasify-theme/commit/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af",
+    "upstreamLabel": "chaoming/hugo-saasify-theme · MIT · 固定上游提交"
+  },
+  "preview": {
+    "trust": "isolated",
+    "allowPopups": true,
+    "timeoutMs": 20000
+  }
+}

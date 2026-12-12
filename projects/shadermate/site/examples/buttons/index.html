@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>Shader buttons · ShaderMate examples</title>
+   <meta name="description" content="Sixteen real buttons with shader backgrounds: glow, liquid, ripple, plasma, neon, holographic, aurora, glitch, fire, chrome, pixel, electric, sunset, galaxy, marble and matrix. Hover tweens, press states and click ripples.">
+   <!--HEAD-->
+   <style>
+      body { background: radial-gradient(900px 500px at 50% 0%, rgba(124, 92, 255, .2), transparent 65%), var(--ink); background-repeat: no-repeat; }
+      main { width: min(1120px, 100% - 40px); margin: 0 auto; padding: clamp(48px, 8vw, 96px) 0 96px; }
+      .head h1 { margin-top: 18px; color: var(--strong); font: 700 clamp(44px, 7vw, 92px)/.9 var(--font-display); letter-spacing: -.055em; }
+      .head p { max-width: 58ch; margin-top: 18px; color: var(--dim); font-size: 18px; line-height: 1.5; }
+      .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 48px; }
+      @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+      /* A real <button>; the canvas is just its background. */
+      .shader-btn {
+         position: relative; overflow: hidden; isolation: isolate;
+         height: 64px; border: 1px solid var(--line-2); border-radius: 99px;
+         font: 600 16px var(--font-ui); letter-spacing: -.01em; color: #fff; cursor: pointer;
+         background: var(--panel); box-shadow: 0 14px 36px -18px #000;
+         transition: transform .25s var(--ease), box-shadow .25s, border-color .25s;
+      }
+      .shader-btn:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -18px rgba(124, 92, 255, .7); border-color: rgba(255, 255, 255, .3); }
+      .shader-btn:active { transform: translateY(0) scale(.97); }
+      .shader-btn canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; border-radius: inherit; clip-path: inset(0 round 999px); }   /* clip-path: GPU canvases can leak past overflow + border-radius */
+      .shader-btn.bleed { overflow: visible; background: transparent; border-color: transparent; box-shadow: none; }
+      .shader-btn.bleed:hover { box-shadow: none; }
+      .shader-btn.bleed canvas { inset: -24px; width: calc(100% + 48px); max-width: none; height: calc(100% + 48px); border-radius: 0; clip-path: none; }   /* BLEED_PX in effects.js */
+      .shader-btn span { text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+      .cell { display: flex; flex-direction: column; gap: 10px; }
+      .cell small { color: var(--faint); font: 400 11.5px/1 var(--font-mono); text-align: center; }
+      .note { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
+   </style>
+</head>
+<body>
+   <!--NAV current=Examples-->
+   <main>
+      <div class="head">
+         <span class="kicker">Interface · 16 instances</span>
+         <h1>Buttons,<br><span class="grad">but shaders.</span></h1>
+         <p>Hover, press and click. Each button owns a tiny canvas and its own ShaderMate instance; the label is normal DOM text, so it stays accessible and selectable.</p>
+      </div>
+      <div class="grid">
+         <div class="cell"><button class="shader-btn" data-fx="glow"><canvas></canvas><span>Glow</span></button><small>liquid neon · bleeds past its edge</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="liquid"><canvas></canvas><span>Liquid</span></button><small>metaballs</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="ripple"><canvas></canvas><span>Ripple</span></button><small>click rings</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="plasma"><canvas></canvas><span>Plasma</span></button><small>sine plasma</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="neon"><canvas></canvas><span>Neon edge</span></button><small>border sdf</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="holo"><canvas></canvas><span>Holographic</span></button><small>foil shift</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="aurora"><canvas></canvas><span>Aurora</span></button><small>fbm curtains</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="glitch"><canvas></canvas><span>Glitch</span></button><small>rgb split</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="fire"><canvas></canvas><span>Fire</span></button><small>rising flames</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="chrome"><canvas></canvas><span>Chrome</span></button><small>liquid metal</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="pixel"><canvas></canvas><span>Pixel</span></button><small>resolve on hover</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="electric"><canvas></canvas><span>Electric</span></button><small>arc to cursor</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="sunset"><canvas></canvas><span>Sunset</span></button><small>synthwave</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="galaxy"><canvas></canvas><span>Galaxy</span></button><small>log spiral</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="marble"><canvas></canvas><span>Marble</span></button><small>stirred ink</small></div>
+         <div class="cell"><button class="shader-btn" data-fx="matrix"><canvas></canvas><span>Matrix</span></button><small>digital rain</small></div>
+      </div>
+      <div class="note">
+         <pre class="chip-code"><code data-hl="js">shaderButton(button, 'liquid');   // effects.js, next to this page</code></pre>
+         <pre class="chip-code"><code data-hl="js">pointer: { target: button }        // react only while you're over it</code></pre>
+      </div>
+   </main>
+   <!--FOOTER-->
+   <!--SCRIPTS-->
+
+   <script type="module">
+      import { shaderButton } from './effects.js';
+      for (const btn of document.querySelectorAll('.shader-btn')) shaderButton(btn, btn.dataset.fx);
+   </script>
+</body>
+</html>

@@ -99,7 +99,7 @@ const zh = {
   "about.title": "关于 UI Lab",
   "about.mission": "使命",
   "about.missionBody":
-    "Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 实验室。作品保持独立源码、依赖和运行方式，统一 Showcase 负责发现、说明和预览，不直接导入作品源码。",
+    "Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 实验室。每个作品保持独立源码、依赖和运行方式。完整网页收录原项目并保留原体验；Showcase 只根据目录和构建产物做发现、说明和预览。",
   "about.method": "收录与授权方法",
   "about.method1": "每个作品独立构建，进入公开索引前必须通过 Schema 校验、可复现构建与产物完整性检查。",
   "about.method2": "第三方代码按固定上游提交收录，保留原许可证文本与署名；无法确认授权的资源不发布。",
@@ -162,6 +162,7 @@ const zh = {
   "preview.retry": "重试",
   "preview.retryAria": "重试加载",
   "preview.openInTab": "在新标签页打开",
+  "preview.embedBlocked": "该作品不能嵌入预览框。请在新标签页打开原始站点。",
 } as const;
 
 export type TranslationKey = keyof typeof zh;
@@ -244,7 +245,7 @@ const en: Record<TranslationKey, string> = {
   "about.title": "About UI Lab",
   "about.mission": "Mission",
   "about.missionBody":
-    "Acrelate UI Lab is Acrelate's web interface and creative web laboratory. Every work keeps its own source, dependencies and build; the shared Showcase discovers, documents and previews them without importing their code.",
+    "Acrelate UI Lab is Acrelate's web interface and creative web laboratory. Each work keeps its own source, dependencies and build. Complete sites are included as the original and keep that experience; Showcase discovers, documents and previews them from the catalog and build output.",
   "about.method": "Inclusion & licensing",
   "about.method1":
     "Each work builds independently and must pass schema validation, a reproducible build and dist integrity checks before entering the public index.",
@@ -306,6 +307,7 @@ const en: Record<TranslationKey, string> = {
   "preview.retry": "Retry",
   "preview.retryAria": "Retry loading",
   "preview.openInTab": "Open in a new tab",
+  "preview.embedBlocked": "This work cannot be embedded. Open the original site in a new tab.",
 };
 
 const dictionaries: Record<Locale, Record<TranslationKey, string>> = { "zh-CN": zh, en };

@@ -102,3 +102,38 @@ test("Preview never mounts a heavy iframe during heavy-to-heavy navigation witho
     rawCatalog.length = originalLength;
   }
 });
+
+test("Preview opens an external href in the iframe and skips the iframe when embedding is link-only", async () => {
+  const originalLength = rawCatalog.length;
+  rawCatalog.push(
+    {
+      ...rawCatalog[0],
+      id: "external-frame",
+      title: "External Frame",
+      preview: { ...rawCatalog[0].preview, href: "https://example.com/frame/" },
+    },
+    {
+      ...rawCatalog[0],
+      id: "external-link",
+      title: "External Link",
+      preview: { ...rawCatalog[0].preview, href: "https://example.com/site/", embed: "link" },
+    },
+  );
+  try {
+    const router = renderPreview("external-frame");
+    expect(screen.getByTitle("External Frame 预览").getAttribute("src")).toBe("https://example.com/frame/");
+    expect(screen.getByRole("link", { name: "在新标签页打开 Demo" }).getAttribute("href")).toBe(
+      "https://example.com/frame/",
+    );
+
+    await act(async () => {
+      await router.navigate("/preview/external-link");
+    });
+    expect(screen.queryByTitle("External Link 预览")).toBeNull();
+    expect(screen.getByText("该作品不能嵌入预览框。请在新标签页打开原始站点。")).toBeTruthy();
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(hrefs).toContain("https://example.com/site/");
+  } finally {
+    rawCatalog.length = originalLength;
+  }
+});

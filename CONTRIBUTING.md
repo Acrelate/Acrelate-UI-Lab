@@ -6,14 +6,15 @@
 
 - `background-paths-hero`：Published，MIT，具有固定上游提交和第三方许可记录。
 - `hello-hero`：Published，MIT-0，原创示例。
-- `shadermate-demo`：Published，MIT，以 npm 依赖方式使用 ShaderMate（MIT，固定上游提交），shader 场景为原创。
+- `shadermate`：Published，MIT，ShaderMate 提交 `e176473` 的官方网站、库、文档、示例和 Playground。
 - `threeui-demo`：Published，MIT，ThreeUI Community（MIT，固定上游提交）三个组件的精选改编。
 - `poco-landing`：Published，MIT，Poco HTML 提交 `4394cbe` 的完整站点，与线上演示同一套页面、样式和脚本。
 - `timer-hugo`：Published，MIT，Timer Hugo 提交 `b34f1ca` 的主题与 exampleSite；上游演示图不可再分发，已换成 Unsplash 许可图片与原创字标。
+- `hugo-saasify`：Published，MIT，Hugo Saasify 提交 `582b152` 的主题与 exampleSite。
 
 新作品在正式收录前应先确认来源、授权、运行方式和维护价值。例如 `rishabdesigns/vive` 因其自定义限制性许可证（禁止复制与再发布）不予收录，仅作研究参考。
 
-内容策略以原创为主；也可以改编固定上游提交的 MIT 来源，但必须保留原许可证与署名，并说明改编范围。当前优先补充为空的分类：SaaS Dashboard、Web Applications 和 Interactions。
+收录时按作品类型处理：完整网页直接收录原项目并保留原有体验；创意交互优先收录，重点保留动画与交互；开发者工具在有独立 Playground 或可交互 Demo 时收录；组件库挑选有代表性的组件；重复模板只保留有独立设计价值的一份。不能按原体验收录的，不放入 Gallery。当前仍空的分类是 SaaS Dashboard、Interactions 与 Web Applications。
 
 作品 README 会渲染在 Project Detail 页：
 

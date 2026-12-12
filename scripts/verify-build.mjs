@@ -172,8 +172,13 @@ async function main() {
       throw new Error(`${item.id} Catalog 预览路径与项目 ID 不一致。`);
     }
     const readme = path.join(projectPublic, "README.md");
-    await Promise.all([assertFile(demoIndex), assertFile(readme), assertFile(thumbnail)]);
-    await Promise.all([verifyHtml(demoIndex), verifyMarkdown(readme)]);
+    const externalPreview = typeof item.preview?.href === "string";
+    const checks = [assertFile(readme), assertFile(thumbnail)];
+    if (!externalPreview) checks.unshift(assertFile(demoIndex));
+    await Promise.all(checks);
+    const contentChecks = [verifyMarkdown(readme)];
+    if (!externalPreview) contentChecks.unshift(verifyHtml(demoIndex));
+    await Promise.all(contentChecks);
   }
   await verifyHtml(indexPath);
   console.log(`构建产物校验通过：${catalog.length} 个已发布项目。`);

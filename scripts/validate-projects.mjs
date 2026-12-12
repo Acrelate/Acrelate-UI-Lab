@@ -47,6 +47,9 @@ try {
       if (metadata.status === "published" && metadata.license === "UNLICENSED") {
         errors.push("UNLICENSED 项目不得发布");
       }
+      if (metadata.preview?.embed === "link" && typeof metadata.preview?.href !== "string") {
+        errors.push("preview.embed 为 link 时必须提供 preview.href");
+      }
 
       if (typeof metadata.thumbnail === "string" && metadata.thumbnail) {
         const thumbnailPath = path.resolve(dir, metadata.thumbnail);

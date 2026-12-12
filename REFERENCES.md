@@ -9,15 +9,21 @@
 | [poco-landing](./projects/poco-landing/) | [templatecookie/poco-html @ `4394cbe`](https://github.com/templatecookie/poco-html/commit/4394cbe038f49ff5f544e00dd0539db8565f48ce) | 收录该提交的整站，对应 [线上演示](https://poco-html.netlify.app/)。保留 LICENSE 与 THIRD_PARTY_NOTICES.txt。构建只复制静态文件。 |
 | [timer-hugo](./projects/timer-hugo/) | [themefisher/timer-hugo @ `b34f1ca`](https://github.com/themefisher/timer-hugo/commit/b34f1cae931ce058b5c76322d655cae03c37b4be) | 收录该提交的主题代码与 exampleSite。代码 MIT。上游演示图按仓库声明不可再分发，已替换为 Unsplash License 照片和原创 SVG 字标。 |
 | [background-paths-hero](./projects/background-paths-hero/) | [pulkitxm/claude-directory — background-paths-hero](https://github.com/pulkitxm/claude-directory/tree/main/components-ui/background-paths-hero) | 基于上游 [kokonutUI/background-paths.tsx](https://github.com/kokonut-labs/kokonutui/blob/9f3ef17b3e0967a7d4da9d041b86032e3fae284c/components/kokonutui/background-paths.tsx)（MIT）进行独立包装与二次开发；保留 THIRD_PARTY_NOTICES.txt 与可见署名。 |
-| [shadermate-demo](./projects/shadermate-demo/) | [Tezumie/ShaderMate](https://github.com/Tezumie/ShaderMate/blob/e1764736e10fb1521b70788bbf222e53bfe19a3c/package.json) | 以 npm 依赖方式使用上游 shader 运行库（MIT，固定上游提交）；GLSL 场景与页面实现为本仓库原创，保留 THIRD_PARTY_NOTICES.txt。 |
+| [shadermate](./projects/shadermate/) | [Tezumie/ShaderMate @ `e176473`](https://github.com/Tezumie/ShaderMate/commit/e1764736e10fb1521b70788bbf222e53bfe19a3c) | 收录该提交的库、类型、测试和官方网站。构建执行上游 `build:site`，再将 `_site/` 作为发布目录。保留 LICENSE 与 THIRD_PARTY_NOTICES.txt。 |
 | [threeui-demo](./projects/threeui-demo/) | [MengTo/threeui — ThreeUI Community](https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/src/shaders/community.css) | 精选 dot-matrix、ribbon-field、condensation 三个组件源码（MIT，固定上游提交）放入 `src/threeui/`，组件逻辑未修改；页面外壳与样式为原创。 |
 | [hello-hero](./projects/hello-hero/) | — | 完全原创示例作品，无第三方素材。 |
+| [hugo-saasify](./projects/hugo-saasify/) | [chaoming/hugo-saasify-theme @ `582b152`](https://github.com/chaoming/hugo-saasify-theme/commit/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af) | 收录该提交的主题与 exampleSite。示例内容、图片和菜单保持原样。只修正子路径样式与图标地址，并关闭 Git 信息。Google Fonts、Formspree 占位和缺失的 signin / get-started / demo 页面仍按上游保留。 |
 
 ## 不收录的上游来源
 
 | 来源 | 原因 |
 | --- | --- |
 | [rishabdesigns/vive](https://github.com/rishabdesigns/vive) | 自定义限制性许可证：允许查看、学习和运行，但明确禁止复制、再发布或修改后发布代码。不收录其代码；仅可作为设计与技术研究参考。 |
+| [arhamkhnz/next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/commit/a9258e60c8905df81ed33b3541b7f4251fee3cd9) | 完整后台依赖 cookie、Server Actions 和远程素材。不能拆成静态页来冒充原体验，目前也没有独立部署地址。本地改编已撤下。 |
+| [Naresh-Khatri/3d-portfolio](https://github.com/Naresh-Khatri/3d-portfolio/commit/0e9698831d68cbc5c1bab3d48a6de884fbe6a270) | 创意交互的原体验依赖未确认授权的模型、GIF 和音频，官方站点禁止被嵌入。程序化键盘改编已撤下。 |
+| [fauzanmy/pehtheme-hugo](https://github.com/fauzanmy/pehtheme-hugo/commit/28d138580ffc749353ccd753ffe63b2ca11a0d10) | 上游许可证版权行仍是占位符，不能复制源码。独立仿制版已撤下。 |
+| [Sofiane-Bahmed/portfolio-template](https://github.com/Sofiane-Bahmed/portfolio-template/commit/2672e7eea69f58ba00703d82735e1e458a66f0f8) | 代码是 MIT，但 HeroUI / Cloudinary 图片、示例简历和 Iconify 图标套件的再分发许可未解决。本地动效改编已撤下。 |
+| [launch-ui/launch-ui](https://github.com/launch-ui/launch-ui/commit/9387bec9436335ef9a109a2efe7fbe7631976158) | 公开页面与精选改编都已撤出 Gallery。 |
 
 ## 设计与技术参考
 
@@ -31,6 +37,9 @@
 | [Active Theory](https://activetheory.net/) | 实时图形、WebGL、WebXR、互动体验 | Creative Web / 3D 与实时图形 |
 | [Immersive Garden](https://immersive-g.com/) | 品牌体验、3D 场景、数字叙事 | Landing Pages / Creative Web |
 | [Unseen Studio — Projects](https://unseen.co/projects/) | 创意作品集、项目浏览与视觉编排 | Showcase Gallery |
+| [NextJSTemplates/startup-nextjs](https://github.com/NextJSTemplates/startup-nextjs) | SaaS 营销页、明暗主题、Next 静态导出边界 | 研究参考；与现有落地页重复，不独立收录 |
+| [TailAdmin/free-nextjs-admin-dashboard](https://github.com/TailAdmin/free-nextjs-admin-dashboard) | 轻量 Ecommerce 后台、表格与图表 | 研究参考；需要独立部署后才能按原后台体验收录。 |
+| [mdbootstrap/TW-Elements](https://github.com/mdbootstrap/TW-Elements) | Modal、Collapse、Carousel 等原生交互组件 | 研究参考；当前核心为 MIT，历史 Design Blocks 的 AGPL/商业与 Pro 素材边界不得混用 |
 
 ### 推荐研究顺序
 
@@ -39,7 +48,7 @@
 3. 再拆解 Background Paths 和 Synesthesia，分别代表可复用 UI 组件和完整创意实验。
 4. 使用 DappaSol 文章和 Communication Arts 页面作为补充研究入口；从二手文章选出的案例应再访问原始官网核实。
 
-详细分析见 [参考网站分析](./docs/REFERENCE-ANALYSIS.md)。
+详细分析见 [参考网站分析](./docs/REFERENCE-ANALYSIS.md) 与 [开源项目收录评估](./docs/curation/OPEN_SOURCE_PROJECT_REVIEW.md)。
 
 ## 参考与授权核查规则
 

@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   catalog,
   categoryLabel,
+  demoUrl,
   categoryOrder,
   filterCatalog,
   getAllTags,
@@ -114,6 +115,14 @@ test("related works exclude the item, prefer the same category and respect the l
 test("only creative-web needs click-to-load", () => {
   expect(isHeavyCategory("creative-web")).toBe(true);
   expect(categoryOrder.filter(isHeavyCategory)).toEqual(["creative-web"]);
+});
+
+test("demoUrl keeps local demos and passes through an absolute preview href", () => {
+  const item = catalog[0];
+  expect(demoUrl(item)).toContain(`/demos/${item.id}/index.html`);
+  expect(demoUrl({ ...item, preview: { ...item.preview, href: "https://example.com/demo/" } })).toBe(
+    "https://example.com/demo/",
+  );
 });
 
 test("exactly the featured items are returned as featured", () => {

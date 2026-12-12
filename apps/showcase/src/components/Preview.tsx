@@ -46,9 +46,10 @@ function PreviewContent({ id }: { id: string }) {
   const iframeContainerRef = useRef<HTMLDivElement>(null);
   const item = useMemo(() => getById(id), [id]);
   const isHeavy = item ? isHeavyCategory(item.category) : false;
+  const linkOnly = item?.preview.embed === "link";
   const timeoutMs = item?.preview.timeoutMs ?? 15_000;
   const [viewport, setViewport] = useState<Viewport>("desktop");
-  const [loadState, setLoadState] = useState<LoadState>(isHeavy ? "idle" : "loading");
+  const [loadState, setLoadState] = useState<LoadState>(isHeavy || linkOnly ? "idle" : "loading");
   const [clickedToLoad, setClickedToLoad] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [fullscreenError, setFullscreenError] = useState("");
@@ -250,7 +251,15 @@ function PreviewContent({ id }: { id: string }) {
             className={`preview-frame-container viewport-${viewport}`}
             aria-busy={loadState === "loading"}
           >
-            {isHeavy && !clickedToLoad ? (
+            {linkOnly ? (
+              <div className="preview-external">
+                <ExternalLink size={32} aria-hidden="true" />
+                <p>{t("preview.embedBlocked")}</p>
+                <a href={demoUrlValue} target="_blank" rel="noreferrer">
+                  {t("preview.openInTab")}
+                </a>
+              </div>
+            ) : isHeavy && !clickedToLoad ? (
               <button type="button" className="preview-load-overlay" onClick={startLoading}>
                 <Play size={40} aria-hidden="true" />
                 <span>{t("preview.clickToLoad")}</span>

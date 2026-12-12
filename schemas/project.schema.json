@@ -53,7 +53,9 @@
       "properties": {
         "trust": { "type": "string", "enum": ["isolated", "trusted"] },
         "allowPopups": { "type": "boolean" },
-        "timeoutMs": { "type": "integer", "minimum": 3000, "maximum": 60000 }
+        "timeoutMs": { "type": "integer", "minimum": 3000, "maximum": 60000 },
+        "href": { "type": "string", "pattern": "^https://\\S+$" },
+        "embed": { "type": "string", "enum": ["iframe", "link"] }
       }
     }
   }
