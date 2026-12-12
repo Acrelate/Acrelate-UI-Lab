@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { I18nProvider } from "../i18n";
-import { catalog, filterCatalog } from "../lib/catalog";
+import { catalog, filterCatalog, getAllTags } from "../lib/catalog";
 import { ExplorePage } from "./ExplorePage";
 
 // 语言偏好存在 localStorage 里，用例之间不能互相串用
@@ -135,9 +135,9 @@ test("tag filters stay expanded on wide screens", () => {
   expect(screen.getByRole("button", { name: "标签" }).getAttribute("aria-expanded")).toBe("true");
   const tags = screen.getByRole("group", { name: "标签" });
   expect(within(tags).getAllByRole("button").length).toBeGreaterThan(0);
-  // 标签与计数在可访问名称里用空格分开，读屏器不会念成 “hero2”
-  const heroCount = catalog.filter((item) => item.tags.includes("hero")).length;
-  expect(within(tags).getByRole("button", { name: `hero ${heroCount}` })).toBeTruthy();
+  // 标签与计数在可访问名称里用空格分开。
+  const { tag, count } = getAllTags()[0];
+  expect(within(tags).getByRole("button", { name: `${tag} ${count}` })).toBeTruthy();
   expect(screen.getByRole("button", { name: `全部 ${catalog.length}` })).toBeTruthy();
 });
 
@@ -151,10 +151,11 @@ test("tag filters stay collapsed on narrow screens and expand on demand", async 
 
   await user.click(toggle);
 
-  const tag = within(screen.getByRole("group", { name: "标签" })).getByRole("button", { name: /hero/ });
+  const { tag: label, count } = getAllTags()[0];
+  const tag = within(screen.getByRole("group", { name: "标签" })).getByRole("button", { name: `${label} ${count}` });
   await user.click(tag);
   expect(tag.getAttribute("aria-pressed")).toBe("true");
-  expect(router.state.location.search).toBe("?tag=hero");
+  expect(router.state.location.search).toBe(`?tag=${encodeURIComponent(label)}`);
 });
 
 test("a tag filter opened from a shared URL keeps the tag list visible", () => {

@@ -43,9 +43,9 @@ test("Preview resets loading and isolation state when the project changes", asyn
   expect(screen.queryByText("正在加载 Demo…")).toBeNull();
 
   await act(async () => {
-    await router.navigate("/preview/hello-hero");
+    await router.navigate("/preview/poco-landing");
   });
-  const nextFrame = screen.getByTitle("Hello Hero 预览");
+  const nextFrame = screen.getByTitle("Poco Landing 预览");
   expect(screen.queryByText("正在加载 Demo…")).not.toBeNull();
   expect(nextFrame.getAttribute("sandbox")).toBe("allow-scripts allow-popups");
   fireEvent.load(nextFrame);
@@ -55,7 +55,7 @@ test("Preview resets loading and isolation state when the project changes", asyn
 test("Preview exposes a timeout error and retries with a fresh loading cycle", () => {
   vi.useFakeTimers();
   try {
-    renderPreview("hello-hero");
+    renderPreview();
     act(() => {
       vi.advanceTimersByTime(15_001);
     });
@@ -64,7 +64,7 @@ test("Preview exposes a timeout error and retries with a fresh loading cycle", (
     fireEvent.click(screen.getByRole("button", { name: "重试加载" }));
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.queryByText("正在加载 Demo…")).not.toBeNull();
-    fireEvent.load(screen.getByTitle("Hello Hero 预览"));
+    fireEvent.load(screen.getByTitle("Background Paths Hero 预览"));
     expect(screen.queryByText("正在加载 Demo…")).toBeNull();
   } finally {
     vi.useRealTimers();

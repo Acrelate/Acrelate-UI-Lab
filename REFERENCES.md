@@ -11,7 +11,6 @@
 | [background-paths-hero](./projects/background-paths-hero/) | [pulkitxm/claude-directory — background-paths-hero](https://github.com/pulkitxm/claude-directory/tree/main/components-ui/background-paths-hero) | 基于上游 [kokonutUI/background-paths.tsx](https://github.com/kokonut-labs/kokonutui/blob/9f3ef17b3e0967a7d4da9d041b86032e3fae284c/components/kokonutui/background-paths.tsx)（MIT）进行独立包装与二次开发；保留 THIRD_PARTY_NOTICES.txt 与可见署名。 |
 | [shadermate](./projects/shadermate/) | [Tezumie/ShaderMate @ `e176473`](https://github.com/Tezumie/ShaderMate/commit/e1764736e10fb1521b70788bbf222e53bfe19a3c) | 收录该提交的库、类型、测试和官方网站。构建执行上游 `build:site`，再将 `_site/` 作为发布目录。保留 LICENSE 与 THIRD_PARTY_NOTICES.txt。 |
 | [threeui-demo](./projects/threeui-demo/) | [MengTo/threeui](https://github.com/MengTo/threeui/commit/68802d5428071ada5c20db8094b1649e6bb770ed) | Community 完整站点，MIT，字体 OFL。保留三个版本的 Three.js、上游源码和授权清单。目录媒体由上游提供，未打包。 |
-| [hello-hero](./projects/hello-hero/) | — | 完全原创示例作品，无第三方素材。 |
 | [pehtheme-hugo](./projects/pehtheme-hugo/) | [fauzanmy/pehtheme-hugo @ `28d1385`](https://github.com/fauzanmy/pehtheme-hugo/commit/28d138580ffc749353ccd753ffe63b2ca11a0d10) | README、theme.toml、示例包均声明 MIT。保留 LICENSE 原占位行，作者见 theme.toml。示例站八张 Unsplash 配图见第三方声明，头像和侧栏图片由原站提供。 |
 | [hugo-saasify](./projects/hugo-saasify/) | [chaoming/hugo-saasify-theme @ `582b152`](https://github.com/chaoming/hugo-saasify-theme/commit/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af) | 收录该提交的主题与 exampleSite。示例内容、图片和菜单保持原样。只修正子路径样式与图标地址，并关闭 Git 信息。Google Fonts、Formspree 占位和缺失的 signin / get-started / demo 页面仍按上游保留。 |
 

@@ -5,7 +5,7 @@ import { I18nProvider } from "../i18n";
 import { catalog } from "../lib/catalog";
 import { ProjectDetailPage } from "./ProjectDetailPage";
 
-const item = catalog.find((entry) => entry.id === "hello-hero") ?? catalog[0];
+const item = catalog[0];
 
 function renderDetail(id: string) {
   const router = createMemoryRouter(
