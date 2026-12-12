@@ -5,7 +5,7 @@
   "category": "landing-pages",
   "tags": ["landing", "saas", "hugo", "tailwind", "marketing", "multi-page"],
   "technologies": ["Hugo", "HTML", "Tailwind CSS", "JavaScript"],
-  "thumbnail": "images/tn.png",
+  "thumbnail": "images/saasify-home.png",
   "featured": false,
   "status": "published",
   "responsive": true,
