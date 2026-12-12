@@ -267,7 +267,7 @@ function PreviewContent({ id }: { id: string }) {
                   width: viewportWidths[viewport],
                   opacity: loadState === "loaded" ? 1 : 0,
                 }}
-                allow="fullscreen"
+                allow="fullscreen; unload"
                 sandbox={sandbox}
                 referrerPolicy="no-referrer"
                 loading="lazy"

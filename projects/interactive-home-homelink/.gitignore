@@ -1,5 +1,0 @@
-node_modules/
-# The static preview is committed for GitHub Pages.
-*.local
-*.tsbuildinfo
-test-results/

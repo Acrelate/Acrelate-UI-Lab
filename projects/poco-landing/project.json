@@ -1,0 +1,24 @@
+{
+  "id": "poco-landing",
+  "title": "Poco Landing",
+  "description": "Templatecookie 的 Poco HTML 机构站，固定在上游提交 4394cbe。预览使用同一套页面、样式、脚本和素材，对应线上演示。",
+  "category": "landing-pages",
+  "tags": ["landing", "agency", "bootstrap", "multi-page"],
+  "technologies": ["HTML", "CSS", "JavaScript", "Bootstrap"],
+  "thumbnail": "public/thumbnail.png",
+  "featured": false,
+  "status": "published",
+  "responsive": true,
+  "theme": ["light"],
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/Acrelate/Acrelate-UI-Lab/tree/main/projects/poco-landing",
+    "upstream": "https://github.com/templatecookie/poco-html/commit/4394cbe038f49ff5f544e00dd0539db8565f48ce",
+    "upstreamLabel": "templatecookie/poco-html · MIT · 固定上游提交"
+  },
+  "preview": {
+    "trust": "isolated",
+    "allowPopups": true,
+    "timeoutMs": 20000
+  }
+}

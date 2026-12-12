@@ -1,0 +1,37 @@
+Poco Landing
+
+This directory is the templatecookie/poco-html site at commit
+4394cbe038f49ff5f544e00dd0539db8565f48ce, including its HTML, CSS, JavaScript,
+images and font files. The build script only copies those files into dist/.
+
+Upstream: https://github.com/templatecookie/poco-html/commit/4394cbe038f49ff5f544e00dd0539db8565f48ce
+Live demo this snapshot matches: https://poco-html.netlify.app/
+
+MIT License
+
+Copyright (c) 2023 templatecookie.com
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Bundled with that commit, under their own notices where the template included them:
+
+- Bootstrap, jQuery, Popper, Slick, AOS, Magnific Popup, Circle Progress, CounterUp: vendor files in assets/js and assets/css.
+- Font Awesome Free: assets/css/fontawesome-all.min.css and assets/fonts/fa-*. Font Awesome Free is licensed under the SIL Open Font License 1.1, MIT, and CC BY 4.0 for the corresponding code, fonts and icons. https://fontawesome.com/license/free
+- Gilroy webfonts in assets/fonts/gilroy: shipped by the upstream commit. That commit does not include a separate Gilroy license file.
+- Hind and Teko: loaded at runtime from Google Fonts, which distributes them under the SIL Open Font License.

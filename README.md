@@ -14,9 +14,9 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 实验室。作品保�
 | [Hello Hero](./projects/hello-hero/) | `published` | MIT-0；原创响应式 Hero 示例 |
 | [Shader Mate](./projects/shadermate-demo/) | `published` | MIT；基于 ShaderMate（MIT，固定上游提交）的原创 shader 场景演示 |
 | [ThreeUI Selected](./projects/threeui-demo/) | `published` | MIT；ThreeUI Community（MIT，固定上游提交）组件精选改编 |
-| [居心 · HOMELINK](./projects/interactive-home-homelink/) | `draft` | `UNLICENSED`；授权待核，不进入 Catalog、Demo 构建或 Pages 产物 |
+| [Poco Landing](./projects/poco-landing/) | `published` | MIT；Poco HTML 提交 `4394cbe` 的完整站点，与线上演示同一套页面、样式和脚本 |
 
-当前 Gallery 有两个 Hero 作品、一个 Creative/3D shader 演示和一个组件精选演示；尚未完成 SaaS、Dashboard 和 Landing Page 的内容多样性目标。`rishabdesigns/vive` 经评估因其自定义限制性许可证（禁止复制与再发布代码）不收录，仅作为设计研究参考。
+当前 Gallery 有两个 Hero 作品、一个 Creative/3D shader 演示、一个组件精选演示和一份机构落地页。SaaS、Dashboard、Web 应用和 Interactions 仍空。`rishabdesigns/vive` 经评估因其自定义限制性许可证（禁止复制与再发布代码）不收录，仅作为设计研究参考。
 
 已实现：
 
@@ -37,7 +37,7 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 实验室。作品保�
 
 尚未完成，不在本文中提前标记：
 
-- 内容多样性：仍只有 4 个已发布作品，SaaS、Dashboard、Landing Page、Web 应用和 Interactions 分类为空。
+- 内容多样性：已发布作品 5 个。Landing Pages 已有一份改编；SaaS、Dashboard、Web 应用和 Interactions 仍空。
 - 逐路由的分享摘要：站点使用 HashRouter，不执行脚本的爬虫只能看到站点级摘要。
 - 真实设备、Safari / Firefox 与读屏器的实测；动效与布局目前只在桌面版 Chromium 的多种视口宽度下验证过。
 

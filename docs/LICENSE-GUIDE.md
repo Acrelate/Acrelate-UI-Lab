@@ -22,5 +22,3 @@
 5. 尚未完成授权核查的项目保持 draft，不作为已完成的开源作品宣传。
 6. `UNLICENSED` 项目不得标记为 `published`；Draft 和 Archived 不进入 Catalog、Demo 构建或 Pages 产物。
 7. 发布状态不是访问控制。公开仓库中的 Draft 源码仍公开，不得提交秘密或无权公开的代码与素材。
-
-当前保留的 HOMELINK 项目元数据暂标记为 `UNLICENSED` 与 `draft`，这不是对其最终许可证的判断，而是提醒发布前仍需核实。

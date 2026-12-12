@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-仓库为 Public，完整的信息架构（Home、Explore、Project Detail、About、Preview）、CI 和 GitHub Pages 已实现，共 4 个 Published 作品。内容多样性、真实设备与读屏器验证、以及与 Acrelate 官网的整合仍属于后续工作。
+仓库为 Public，完整的信息架构（Home、Explore、Project Detail、About、Preview）、CI 和 GitHub Pages 已实现，共 5 个 Published 作品。SaaS、Dashboard、Web 应用和 Interactions 仍空；真实设备与读屏器验证、以及与 Acrelate 官网的整合仍属于后续工作。
 
 ## 产品定位
 
@@ -86,7 +86,7 @@ apps/showcase/src/
 
 ## Preview 约束
 
-- 默认 `isolated` sandbox 只开放 `allow-scripts`，弹窗等能力按项目声明。
+- 默认 `isolated` sandbox 只开放 `allow-scripts`，弹窗等能力按项目声明。iframe 的 `allow` 包含 `fullscreen` 和 `unload`：Chrome 默认禁止跨源 iframe 注册 `unload`，jQuery 1.12 会注册它，不委托这项权限时控制台会报 Permissions policy violation。
 - `trusted` 会增加 `allow-same-origin`，不能被视为不可信代码的安全边界。
 - 同源模块脚本在 opaque origin 下需要 CORS；Demo 不得假设 localStorage 一定可用。
 - 状态模型为 `idle / loading / loaded / error`；项目 ID 改变时重置，Retry 创建新的 iframe 加载周期。
@@ -99,7 +99,7 @@ apps/showcase/src/
 
 ## 测试与部署
 
-- 根目录 `pnpm test` 运行公共 CLI/产物测试、Showcase 测试和 HOMELINK 单元测试。
+- 根目录 `pnpm test` 运行公共 CLI/产物测试和 Showcase 测试。
 - Showcase 测试覆盖 Preview 的加载状态机与 sandbox、路由滚动管理、Catalog 查询、README 渲染、探索状态与页面筛选，以及卡片 / 精选区 / 首页 / 探索页的详情与 Live Preview 双入口。
 - `verify-build.mjs` 阻止额外 Draft 目录、缺失入口、缺失 HTML/CSS/静态 JS import 资源和错误 Git Bash base 路径进入发布产物；动态运行时请求仍需浏览器验证。
 - CI 在构建前运行测试。

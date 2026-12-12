@@ -20,6 +20,7 @@ test("Preview applies the project sandbox, exposes source links and marks the se
   renderPreview();
   const frame = screen.getByTitle("Background Paths Hero 预览");
   expect(frame.getAttribute("sandbox")).toBe("allow-scripts allow-popups");
+  expect(frame.getAttribute("allow")).toBe("fullscreen; unload");
   expect(screen.getByRole("link", { name: "查看项目源码" }).getAttribute("href")).toBe(
     "https://github.com/Acrelate/Acrelate-UI-Lab/tree/main/projects/background-paths-hero",
   );

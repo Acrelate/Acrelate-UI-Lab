@@ -8,11 +8,11 @@
 - `hello-hero`：Published，MIT-0，原创示例。
 - `shadermate-demo`：Published，MIT，以 npm 依赖方式使用 ShaderMate（MIT，固定上游提交），shader 场景为原创。
 - `threeui-demo`：Published，MIT，ThreeUI Community（MIT，固定上游提交）三个组件的精选改编。
-- `interactive-home-homelink`：Draft / UNLICENSED，授权待核，不得公开发布其 Demo。
+- `poco-landing`：Published，MIT，Poco HTML 提交 `4394cbe` 的完整站点，与线上演示同一套页面、样式和脚本。
 
 新作品在正式收录前应先确认来源、授权、运行方式和维护价值。例如 `rishabdesigns/vive` 因其自定义限制性许可证（禁止复制与再发布）不予收录，仅作研究参考。
 
-内容策略以原创为主；也可以改编固定上游提交的 MIT 来源，但必须保留原许可证与署名，并说明改编范围。当前优先补充为空的分类：SaaS Dashboard、Landing Page、Web Applications 和 Interactions。
+内容策略以原创为主；也可以改编固定上游提交的 MIT 来源，但必须保留原许可证与署名，并说明改编范围。当前优先补充为空的分类：SaaS Dashboard、Web Applications 和 Interactions。
 
 作品 README 会渲染在 Project Detail 页：
 
