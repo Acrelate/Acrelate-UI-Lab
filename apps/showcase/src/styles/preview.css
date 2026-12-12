@@ -257,7 +257,7 @@
   flex: 1;
   display: flex;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: safe center;
   width: 100%;
   min-width: 0;
   min-height: 0;
@@ -271,9 +271,8 @@
 }
 
 .preview-frame-container iframe {
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: 100%;
+  flex: none;
+  max-width: none;
   height: calc(100vh - 180px);
   min-height: 600px;
   border: 0;
@@ -282,7 +281,7 @@
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.14),
     0 24px 48px -16px rgba(0, 0, 0, 0.6);
-  transition: opacity 0.3s ease, width 0.3s ease;
+  transition: opacity 0.3s ease;
 }
 
 .preview-loading {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import {
   AlertCircle,
   ArrowLeft,
@@ -12,7 +12,7 @@ import {
   Smartphone,
   Tablet,
 } from "lucide-react";
-import { categoryLabel, demoUrl, getById, isHeavyCategory, readmeUrl } from "../lib/catalog";
+import { categoryLabel, demoUrl, getById, isHeavyCategory } from "../lib/catalog";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { usePageReady } from "../hooks/usePageReady";
 import { useI18n } from "../i18n";
@@ -42,7 +42,6 @@ export function Preview() {
 
 function PreviewContent({ id }: { id: string }) {
   const { t, locale } = useI18n();
-  const navigate = useNavigate();
   const iframeContainerRef = useRef<HTMLDivElement>(null);
   const item = useMemo(() => getById(id), [id]);
   const isHeavy = item ? isHeavyCategory(item.category) : false;
@@ -87,13 +86,6 @@ function PreviewContent({ id }: { id: string }) {
     }
   };
 
-  // 站内进入时后退一步即可恢复来源页的滚动位置；直接打开本页则回到 Gallery
-  const historyIndex = window.history.state?.idx;
-  const goBack = () => {
-    if (typeof historyIndex === "number" && historyIndex > 0) navigate(-1);
-    else navigate("/");
-  };
-
   const startLoading = () => {
     setClickedToLoad(true);
     setLoadState("loading");
@@ -108,10 +100,10 @@ function PreviewContent({ id }: { id: string }) {
     <div className="page-surface preview">
       <SkipLink />
       <header className="preview-header">
-        <button type="button" className="preview-back" onClick={goBack} aria-label={t("preview.back")}>
+        <Link to="/" className="preview-back" aria-label={t("preview.back")}>
           <ArrowLeft size={18} aria-hidden="true" />
           <span>{t("preview.back")}</span>
-        </button>
+        </Link>
         <div className="preview-title">
           <h1>{item.title}</h1>
           <span>{categoryLabel(item.category, locale)}</span>
@@ -210,14 +202,6 @@ function PreviewContent({ id }: { id: string }) {
                   {item.source.upstreamLabel ?? t("preview.viewOriginal")}
                 </a>
               )}
-              <a
-                href={readmeUrl(item)}
-                target="_blank"
-                rel="noreferrer"
-                className="preview-readme"
-              >
-                {t("preview.viewReadme")}
-              </a>
             </div>
           </div>
         </aside>
@@ -230,7 +214,11 @@ function PreviewContent({ id }: { id: string }) {
                   type="button"
                   key={value}
                   className={viewport === value ? "active" : ""}
-                  onClick={() => setViewport(value)}
+                  onClick={() => {
+                    const stage = iframeContainerRef.current;
+                    if (stage) stage.scrollLeft = 0;
+                    setViewport(value);
+                  }}
                   aria-label={t(label)}
                   aria-pressed={viewport === value}
                 >

@@ -37,12 +37,7 @@ test("detail page shows the work's metadata, actions and sources", () => {
     `/preview/${item.id}`,
   );
   expect(screen.getByRole("link", { name: "查看项目源码" }).getAttribute("href")).toBe(item.source.repository);
-  // 来源列表与 README 分节标题各有一个指向原始 README 的链接
-  const readmeLinks = screen.getAllByRole("link", { name: /查看项目 README/ });
-  expect(readmeLinks.length).toBeGreaterThanOrEqual(1);
-  for (const link of readmeLinks) {
-    expect(link.getAttribute("href")).toBe(`/projects/${item.id}/README.md`);
-  }
+  expect(document.querySelector('a[href$="/README.md"]')).toBeNull();
   for (const tech of item.technologies) {
     expect(screen.getByText(tech)).toBeTruthy();
   }

@@ -12,6 +12,7 @@ function renderPreview(id = "background-paths-hero") {
   const router = createMemoryRouter(
     [
       { path: "/preview/:id", element: <Preview /> },
+      { path: "/projects/:id", element: <div>Detail</div> },
       { path: "/", element: <div>Gallery</div> },
     ],
     { initialEntries: [`/preview/${id}`] },
@@ -30,7 +31,15 @@ test("Preview applies the project sandbox, exposes source links and marks the se
   );
   expect(screen.getByRole("link", { name: "kokonutUI · MIT · 固定上游提交" })).toBeTruthy();
 
+  expect(document.querySelector('a[href$="/README.md"]')).toBeNull();
+  expect(frame.style.width).toBe("100%");
+  fireEvent.click(screen.getByRole("button", { name: "平板视图" }));
+  expect(frame.style.width).toBe("820px");
+  const stage = frame.parentElement!;
+  stage.scrollLeft = 144;
   fireEvent.click(screen.getByRole("button", { name: "移动视图" }));
+  expect(frame.style.width).toBe("390px");
+  expect(stage.scrollLeft).toBe(0);
   expect(screen.getByRole("button", { name: "移动视图" }).getAttribute("aria-pressed")).toBe("true");
   expect(screen.getByRole("button", { name: "桌面视图" }).getAttribute("aria-pressed")).toBe("false");
   fireEvent.load(frame);
@@ -140,4 +149,35 @@ test("Preview opens an external href in the iframe and skips the iframe when emb
   } finally {
     rawCatalog.length = originalLength;
   }
+});
+
+test.each([
+  ["返回 Gallery", "/"],
+  ["查看项目详情", "/projects/poco-landing"],
+])("Preview routes %s consistently on direct entry and after visiting details", async (name, path) => {
+  const router = renderPreview("poco-landing");
+  const follow = async () => {
+    await act(async () => {
+      fireEvent.click(screen.getByRole("link", { name }));
+    });
+    expect(router.state.location.pathname).toBe(path);
+  };
+  await follow();
+  await act(async () => {
+    await router.navigate("/projects/poco-landing");
+    await router.navigate("/preview/poco-landing");
+  });
+  await follow();
+});
+
+test("Preview requests fullscreen on the stage and opens the same demo separately", () => {
+  renderPreview();
+  const frame = screen.getByTitle("Background Paths Hero 预览");
+  const stage = frame.parentElement!;
+  stage.requestFullscreen = vi.fn().mockResolvedValue(undefined);
+  fireEvent.click(screen.getByRole("button", { name: "全屏预览" }));
+  expect(stage.requestFullscreen).toHaveBeenCalledOnce();
+  const link = screen.getByRole("link", { name: "在新标签页打开 Demo" });
+  expect(link.getAttribute("href")).toBe(frame.getAttribute("src"));
+  expect(link.getAttribute("target")).toBe("_blank");
 });

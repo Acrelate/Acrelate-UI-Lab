@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, FileText, Play } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 import type { CatalogItem } from "../types";
 import {
   categoryLabel,
@@ -166,23 +166,12 @@ function DetailContent({ item }: { item: CatalogItem }) {
                   </a>
                 </li>
               )}
-              <li>
-                <a href={readmeUrl(item)} target="_blank" rel="noreferrer" className="text-link">
-                  <FileText size={14} aria-hidden="true" />
-                  {t("detail.viewReadme")}
-                </a>
-              </li>
             </ul>
           </div>
         </section>
 
         <section className="detail-section" aria-labelledby="detail-readme-title">
-          <SectionHeading id="detail-readme-title" index="01" title={t("detail.readmeTitle")}>
-            <a href={readmeUrl(item)} target="_blank" rel="noreferrer" className="text-link">
-              {t("detail.viewReadme")}
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </SectionHeading>
+          <SectionHeading id="detail-readme-title" index="01" title={t("detail.readmeTitle")} />
           <div className="detail-readme" onClick={handleReadmeClick}>
             {readme.status === "loading" && (
               <p className="detail-status" role="status">
