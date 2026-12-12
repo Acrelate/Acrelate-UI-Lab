@@ -1,0 +1,37 @@
+{
+  "id": "pehtheme-hugo",
+  "title": "Pehtheme Hugo",
+  "description": "Fauzan My 的天文博客主题与完整示例站，保留八篇文章、分类、标签和分页导航。",
+  "category": "landing-pages",
+  "tags": [
+    "blog",
+    "astronomy",
+    "hugo",
+    "tailwind",
+    "multi-page"
+  ],
+  "technologies": [
+    "Hugo",
+    "HTML",
+    "Tailwind CSS",
+    "JavaScript"
+  ],
+  "thumbnail": "images/tn.png",
+  "featured": false,
+  "status": "published",
+  "responsive": true,
+  "theme": [
+    "light"
+  ],
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/Acrelate/Acrelate-UI-Lab/tree/main/projects/pehtheme-hugo",
+    "upstream": "https://github.com/fauzanmy/pehtheme-hugo/commit/28d138580ffc749353ccd753ffe63b2ca11a0d10",
+    "upstreamLabel": "fauzanmy/pehtheme-hugo · MIT · 28d1385"
+  },
+  "preview": {
+    "trust": "isolated",
+    "allowPopups": true,
+    "timeoutMs": 20000
+  }
+}

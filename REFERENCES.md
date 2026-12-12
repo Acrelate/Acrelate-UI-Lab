@@ -12,6 +12,7 @@
 | [shadermate](./projects/shadermate/) | [Tezumie/ShaderMate @ `e176473`](https://github.com/Tezumie/ShaderMate/commit/e1764736e10fb1521b70788bbf222e53bfe19a3c) | 收录该提交的库、类型、测试和官方网站。构建执行上游 `build:site`，再将 `_site/` 作为发布目录。保留 LICENSE 与 THIRD_PARTY_NOTICES.txt。 |
 | [threeui-demo](./projects/threeui-demo/) | [MengTo/threeui](https://github.com/MengTo/threeui/commit/68802d5428071ada5c20db8094b1649e6bb770ed) | Community 完整站点，MIT，字体 OFL。保留三个版本的 Three.js、上游源码和授权清单。目录媒体由上游提供，未打包。 |
 | [hello-hero](./projects/hello-hero/) | — | 完全原创示例作品，无第三方素材。 |
+| [pehtheme-hugo](./projects/pehtheme-hugo/) | [fauzanmy/pehtheme-hugo @ `28d1385`](https://github.com/fauzanmy/pehtheme-hugo/commit/28d138580ffc749353ccd753ffe63b2ca11a0d10) | README、theme.toml、示例包均声明 MIT。保留 LICENSE 原占位行，作者见 theme.toml。示例站八张 Unsplash 配图见第三方声明，头像和侧栏图片由原站提供。 |
 | [hugo-saasify](./projects/hugo-saasify/) | [chaoming/hugo-saasify-theme @ `582b152`](https://github.com/chaoming/hugo-saasify-theme/commit/582b152e7b28d4cc30b1a2115cd7a7443fe5a2af) | 收录该提交的主题与 exampleSite。示例内容、图片和菜单保持原样。只修正子路径样式与图标地址，并关闭 Git 信息。Google Fonts、Formspree 占位和缺失的 signin / get-started / demo 页面仍按上游保留。 |
 
 ## 不收录的上游来源
@@ -21,7 +22,6 @@
 | [rishabdesigns/vive](https://github.com/rishabdesigns/vive) | 自定义限制性许可证：允许查看、学习和运行，但明确禁止复制、再发布或修改后发布代码。不收录其代码；仅可作为设计与技术研究参考。 |
 | [arhamkhnz/next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/commit/a9258e60c8905df81ed33b3541b7f4251fee3cd9) | 完整后台依赖 cookie、Server Actions 和远程素材。不能拆成静态页来冒充原体验，目前也没有独立部署地址。本地改编已撤下。 |
 | [Naresh-Khatri/3d-portfolio](https://github.com/Naresh-Khatri/3d-portfolio/commit/0e9698831d68cbc5c1bab3d48a6de884fbe6a270) | 创意交互的原体验依赖未确认授权的模型、GIF 和音频，官方站点禁止被嵌入。程序化键盘改编已撤下。 |
-| [fauzanmy/pehtheme-hugo](https://github.com/fauzanmy/pehtheme-hugo/commit/28d138580ffc749353ccd753ffe63b2ca11a0d10) | 上游许可证版权行仍是占位符，不能复制源码。独立仿制版已撤下。 |
 | [Sofiane-Bahmed/portfolio-template](https://github.com/Sofiane-Bahmed/portfolio-template/commit/2672e7eea69f58ba00703d82735e1e458a66f0f8) | 代码是 MIT，但 HeroUI / Cloudinary 图片、示例简历和 Iconify 图标套件的再分发许可未解决。本地动效改编已撤下。 |
 | [launch-ui/launch-ui](https://github.com/launch-ui/launch-ui/commit/9387bec9436335ef9a109a2efe7fbe7631976158) | 公开页面与精选改编都已撤出 Gallery。 |
 

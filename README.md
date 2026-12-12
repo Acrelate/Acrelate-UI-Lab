@@ -16,9 +16,10 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 作品收藏和展示�
 | [ThreeUI Community](./projects/threeui-demo/) | `published` | MIT；官方 Community 完整站点，43 组组件、104 条组件路由 |
 | [Poco Landing](./projects/poco-landing/) | `published` | MIT；Poco HTML 提交 `4394cbe` 的完整站点，与线上演示同一套页面、样式和脚本 |
 | [Timer Hugo](./projects/timer-hugo/) | `published` | MIT；Timer Hugo 提交 `b34f1ca` 的主题与 exampleSite，演示图已换成 Unsplash 许可图片 |
+| [Pehtheme Hugo](./projects/pehtheme-hugo/) | `published` | MIT；Fauzan My 的原主题和天文博客示例站，配图来源见项目说明 |
 | [Hugo Saasify](./projects/hugo-saasify/) | `published` | MIT；Hugo Saasify 提交 `582b152` 的主题与 exampleSite，只修正子路径资源地址 |
 
-当前 Gallery 有 7 份作品，覆盖 UI Components、Hero Sections、Landing Pages 和 Creative Web。SaaS Dashboard、Interactions 与 Web Applications 仍空。完整网页收录原项目；不能保留原体验的改编不进入 Gallery。外部预览可在 `preview.href` 写入绝对 https 地址；`preview.embed` 为 `link` 时只提供新标签页，不挂 iframe。`rishabdesigns/vive` 经评估因其自定义限制性许可证（禁止复制与再发布代码）不收录，仅作为设计研究参考。
+当前 Gallery 有 8 份作品，覆盖 UI Components、Hero Sections、Landing Pages 和 Creative Web。SaaS Dashboard、Interactions 与 Web Applications 仍空。完整网页收录原项目；不能保留原体验的改编不进入 Gallery。外部预览可在 `preview.href` 写入绝对 https 地址；`preview.embed` 为 `link` 时只提供新标签页，不挂 iframe。`rishabdesigns/vive` 经评估因其自定义限制性许可证（禁止复制与再发布代码）不收录，仅作为设计研究参考。
 
 已实现：
 
@@ -39,7 +40,7 @@ Acrelate UI Lab 是 Acrelate 的网页界面与创意 Web 作品收藏和展示�
 
 尚未完成，不在本文中提前标记：
 
-- 内容多样性：已发布作品 7 个。SaaS Dashboard、Interactions 与 Web Applications 仍空。Studio Admin、TailAdmin、Startup、3D Portfolio、Pehtheme、Portfolio Template 与 Launch UI 已撤出 Gallery。
+- 内容多样性：已发布作品 8 个。SaaS Dashboard、Interactions 与 Web Applications 仍空。Studio Admin、TailAdmin、Startup、3D Portfolio、Portfolio Template 与 Launch UI 已撤出 Gallery。
 - 逐路由的分享摘要：站点使用 HashRouter，不执行脚本的爬虫只能看到站点级摘要。
 - 真实设备、Safari / Firefox 与读屏器的实测；动效与布局目前只在桌面版 Chromium 的多种视口宽度下验证过。
 

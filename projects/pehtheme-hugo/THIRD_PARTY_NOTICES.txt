@@ -1,0 +1,66 @@
+Pehtheme Hugo by Fauzan My
+https://github.com/fauzanmy/pehtheme-hugo/commit/28d138580ffc749353ccd753ffe63b2ca11a0d10
+Theme and bundled exampleSite content under the repository MIT declaration.
+Original LICENSE retained verbatim, including its unfilled copyright line.
+Author and license are identified separately in theme.toml.
+
+Example article and About images, under https://unsplash.com/license
+brent-cox — https://unsplash.com/photos/ydGRmobx5jA
+daniele-colucci — https://unsplash.com/photos/OtXJhYjbKeg
+daniele-colucci — https://unsplash.com/photos/Smeer5L0tXM
+javardh — https://unsplash.com/photos/2q6C5zDJOsg
+lionel-hesry — https://unsplash.com/photos/UNd3lRKhwSw
+nadine-shaabana — https://unsplash.com/photos/ZPP-zP8HYG0
+nasa — https://unsplash.com/photos/Ed2AELHKYBw
+nasa — https://unsplash.com/photos/rTZW4f02zY8
+
+Remote author portrait and sidebar image served by pehtheme-hugo.netlify.app.
+The upstream credits Muhammad Ribkhan for the banner, Pixabay 3249062.
+https://pixabay.com/vectors/email-newsletter-email-marketing-3249062/
+
+Bootstrap Icons (including Egg Fried)
+https://github.com/twbs/icons/blob/v1.11.3/LICENSE
+The MIT License (MIT)
+
+Copyright (c) 2019-2024 The Bootstrap Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Tailwind CSS
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

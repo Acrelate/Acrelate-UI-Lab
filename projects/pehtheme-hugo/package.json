@@ -1,0 +1,16 @@
+{
+  "name": "pehtheme-hugo",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "hugo-bin": "0.149.2"
+  },
+  "hugo-bin": {
+    "buildTags": "extended"
+  }
+}
