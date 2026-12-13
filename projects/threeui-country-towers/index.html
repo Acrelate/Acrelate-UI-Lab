@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Country Towers</title>
+<link rel="icon" href="./tower.svg">
+<link rel="stylesheet" href="./src/style.css">
+<script type="module" src="./src/towers.js"></script>
+</head>
+<body>
+  <main>
+    <div class="bg-wash"></div>
+    <canvas id="stage" aria-label="Country Towers. Drag to orbit, scroll to zoom, double-click to reset."></canvas>
+    <div class="flash" id="flash"></div>
+  </main>
+  <div role="group" aria-label="Scene controls" class="controls">
+    <button class="tbtn" id="styleBtn" aria-label="STYLE: JAPAN"><b>STYLE</b><span>JAPAN</span></button>
+    <button class="tbtn" id="wxBtn" aria-label="WEATHER: CLEAR"><b>WEATHER</b><span>CLEAR</span></button>
+    <button class="tbtn" id="timeBtn" aria-label="TIME: MORNING"><b>TIME</b><span>MORNING</span></button>
+    <button class="tbtn" id="rebuildBtn">↻ REBUILD</button>
+  </div>
+</body>
+</html>
